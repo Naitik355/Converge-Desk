@@ -1,0 +1,7 @@
+myenv/
+venv/
+.venv/
+.env
+media/
+__pycache__/
+*.pyc
