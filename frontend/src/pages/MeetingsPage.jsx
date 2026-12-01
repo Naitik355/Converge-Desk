@@ -178,7 +178,7 @@ export const MeetingsPage = () => {
       {meeting && (
         <div className="flex flex-col justify-between gap-3 rounded-[var(--radius-card)] border border-[var(--success)]/25 bg-[var(--success-soft)] p-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--success)] text-white">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--success)] text-[var(--accent-contrast)]">
               <Radio className="h-4 w-4" />
             </span>
             <div>

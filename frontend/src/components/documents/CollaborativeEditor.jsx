@@ -7,20 +7,19 @@ import 'quill/dist/quill.snow.css';
 import { Wifi, WifiOff, Users, Loader2, Copy, Check, Clock, FileText } from 'lucide-react';
 import { getDocumentCollabToken } from '../../api/documents';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 
-// Curated non-agent color palette (Emerald, Teal, Cyan, Amber, Orange, Coral Red, Lime, Warm Gold)
-const USER_COLORS = [
-  '#10b981', '#14b8a6', '#06b6d4', '#f59e0b',
-  '#f97316', '#ef4444', '#84cc16', '#eab308'
-];
+const LIGHT_USER_COLORS = ['#30364F', '#ACBAC4', '#E1D9BC', '#30364F'];
+const DARK_USER_COLORS = ['#222831', '#393E46', '#948979', '#DFD0B8'];
 
-function getRandomColor(name = '') {
+function getRandomColor(name = '', isDark = false) {
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = name.charCodeAt(i) + ((hash << 5) - hash);
   }
-  const index = Math.abs(hash) % USER_COLORS.length;
-  return USER_COLORS[index];
+  const colors = isDark ? DARK_USER_COLORS : LIGHT_USER_COLORS;
+  const index = Math.abs(hash) % colors.length;
+  return colors[index];
 }
 
 export const CollaborativeEditor = ({
@@ -31,6 +30,7 @@ export const CollaborativeEditor = ({
 }) => {
   const containerRef = useRef(null);
   const { user } = useAuth();
+  const { isDark } = useTheme();
   const [status, setStatus] = useState('connecting');
   const [synced, setSynced] = useState(false);
   const [collaborators, setCollaborators] = useState([]);
@@ -113,7 +113,7 @@ export const CollaborativeEditor = ({
       },
     });
 
-    const userColor = getRandomColor(user?.username || 'Guest');
+    const userColor = getRandomColor(user?.username || 'Guest', isDark);
     provider.awareness.setLocalStateField('user', {
       name: user?.username || 'Collaborator',
       color: userColor,
@@ -128,7 +128,7 @@ export const CollaborativeEditor = ({
           list.push({
             clientId,
             name: state.user.name || 'Anonymous',
-            color: state.user.color || '#10b981',
+            color: state.user.color || '#30364F',
           });
         }
       });
@@ -224,7 +224,7 @@ export const CollaborativeEditor = ({
         containerRef.current.innerHTML = '';
       }
     };
-  }, [documentId, readOnly, user?.username, initialContent]);
+  }, [documentId, readOnly, user?.username, initialContent, isDark]);
 
   const copyRoomName = () => {
     navigator.clipboard.writeText(`convergedesk-document-${documentId}`);
@@ -300,7 +300,7 @@ export const CollaborativeEditor = ({
                 key={c.clientId}
                 title={c.name}
                 style={{ backgroundColor: c.color }}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-[var(--surface-card)] shadow-sm transform hover:scale-110 transition-transform cursor-default"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-[var(--accent-contrast)] ring-2 ring-[var(--surface-card)] shadow-sm transform hover:scale-110 transition-transform cursor-default"
               >
                 {(c?.name?.[0] || 'U').toUpperCase()}
               </span>

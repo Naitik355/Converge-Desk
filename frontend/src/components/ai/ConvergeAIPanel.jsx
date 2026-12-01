@@ -110,7 +110,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
               <div
                 className={`max-w-[85%] rounded-[12px] px-3.5 py-2.5 text-[12.5px] leading-relaxed whitespace-pre-wrap ${
                   message.role === 'user'
-                    ? 'bg-[var(--accent)] text-[var(--accent-contrast,white)]'
+                    ? 'bg-[var(--accent)] text-[var(--accent-contrast)]'
                     : message.role === 'error'
                       ? 'border border-[var(--error)]/30 bg-[var(--error-soft)] text-[var(--error)]'
                       : 'border border-[var(--border-subtle)] bg-[var(--surface-raised)] text-[var(--text-primary)]'

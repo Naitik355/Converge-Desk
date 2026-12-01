@@ -21,12 +21,12 @@ import { CreateProjectModal } from '../projects/CreateProjectModal';
 const PAGE_META = {
   '/': { title: 'Dashboard', parent: 'Workspace' },
   '/dashboard': { title: 'Dashboard', parent: 'Workspace' },
-  '/projects': { title: 'Projects', parent: 'Workspace' },
-  '/tasks': { title: 'Tasks', parent: 'Workspace' },
-  '/documents': { title: 'Documents', parent: 'Workspace' },
-  '/whiteboards': { title: 'Whiteboards', parent: 'Studio' },
-  '/code': { title: 'Code workspace', parent: 'Studio' },
-  '/meetings': { title: 'Team & meetings', parent: 'Studio' },
+  '/projects': { title: 'Classrooms', parent: 'My classroom' },
+  '/tasks': { title: 'Lesson tasks', parent: 'My classroom' },
+  '/documents': { title: 'Plans & resources', parent: 'My classroom' },
+  '/whiteboards': { title: 'Idea boards', parent: 'Teaching tools' },
+  '/code': { title: 'Activities', parent: 'Teaching tools' },
+  '/meetings': { title: 'Team & meetings', parent: 'Teaching tools' },
   '/settings': { title: 'Settings', parent: 'Account' },
   '/collaborative-editor-test': { title: 'Documents', parent: 'Workspace' },
 };
@@ -56,7 +56,7 @@ export const Navbar = ({ onOpenMobileMenu }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] px-4 backdrop-blur-xl md:px-6 select-none">
+      <header className="app-navbar sticky top-0 z-30 flex h-16 shrink-0 items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] px-4 backdrop-blur-xl md:px-6 select-none">
         {/* Left: menu + breadcrumb */}
         <div className="flex min-w-0 items-center gap-2">
           <button
@@ -118,7 +118,7 @@ export const Navbar = ({ onOpenMobileMenu }) => {
               onClick={() => setIsCreateProjectOpen(true)}
               className="hidden sm:inline-flex"
             >
-              New project
+              New classroom
             </Button>
           )}
 

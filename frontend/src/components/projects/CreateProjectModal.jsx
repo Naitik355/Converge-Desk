@@ -20,7 +20,7 @@ export const CreateProjectModal = ({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim()) {
-      setError('Project name is required');
+      setError('Please enter a classroom name');
       return;
     }
     setError('');
@@ -31,7 +31,7 @@ export const CreateProjectModal = ({
         name: name.trim(),
         description: description.trim(),
       });
-      success('Project Created', `Project "${created.name}" is ready.`);
+      success('Classroom ready', `${created.name} is ready for your team.`);
       setName('');
       setDescription('');
       onClose();
@@ -49,23 +49,23 @@ export const CreateProjectModal = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="Create New Project"
-      description="Start a collaborative workspace for tasks, whiteboards, and code."
+      title="Create a classroom"
+      description="Give your teaching team a shared space for plans, resources and day-to-day tasks."
       footer={
         <>
           <Button variant="ghost" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>
           <Button onClick={handleSubmit} isLoading={isLoading}>
-            Create Project
+            Create classroom
           </Button>
         </>
       }
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          label="Project Name"
-          placeholder="e.g. Next-Gen Mobile App"
+          label="Classroom name"
+          placeholder="e.g. Grade 5 science team"
           value={name}
           onChange={(e) => setName(e.target.value)}
           error={error}
@@ -73,8 +73,8 @@ export const CreateProjectModal = ({
           required
         />
         <Textarea
-          label="Description (Optional)"
-          placeholder="Summarize project goals, scope, and key deliverables..."
+          label="A little context (optional)"
+          placeholder="What is this teaching team working on?"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}

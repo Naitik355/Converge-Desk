@@ -95,8 +95,8 @@ export function LiveMeetingLayer() {
 
   const header = (
     <div
-      className={`flex items-center justify-between gap-2 px-3 py-2 bg-[#090d14] text-white border-b border-slate-800 shrink-0 select-none ${
-        !showFull ? 'cursor-pointer hover:bg-slate-900/90' : ''
+      className={`flex items-center justify-between gap-2 px-3 py-2 bg-[var(--canvas)] text-[var(--text-primary)] border-b border-[var(--border-subtle)] shrink-0 select-none ${
+        !showFull ? 'cursor-pointer hover:bg-[var(--surface-hover)]' : ''
       }`}
       onDoubleClick={!showFull ? handleMaximize : undefined}
     >
@@ -105,7 +105,7 @@ export function LiveMeetingLayer() {
           <Video className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
           <span className="truncate">{meeting.title}</span>
         </div>
-        <p className="text-[10px] text-slate-400 font-mono truncate">Room: {meeting.roomName}</p>
+        <p className="text-[10px] text-[var(--text-muted)] font-mono truncate">Room: {meeting.roomName}</p>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         {showFull ? (
@@ -113,7 +113,7 @@ export function LiveMeetingLayer() {
             type="button"
             onClick={handleMinimize}
             title="Minimize to floating window"
-            className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 transition-colors border border-slate-700"
+            className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--surface-raised)] hover:bg-[var(--surface-hover)] transition-colors border border-[var(--border-subtle)]"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span>Minimize</span>
@@ -123,7 +123,7 @@ export function LiveMeetingLayer() {
             type="button"
             onClick={handleMaximize}
             title="Maximize meeting to full screen"
-            className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent-strong)] hover:text-white transition-all border border-[var(--accent)]/30"
+            className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold bg-[var(--accent-soft)] text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-contrast)] transition-all border border-[var(--accent)]/30"
           >
             <Maximize2 className="w-3.5 h-3.5" />
             <span>Maximize</span>
@@ -133,7 +133,7 @@ export function LiveMeetingLayer() {
           type="button"
           onClick={handleEnd}
           title="Leave meeting"
-          className="rounded-lg bg-[var(--error)] px-2 py-1 text-xs font-medium text-white hover:opacity-90 transition-colors flex items-center gap-1"
+          className="rounded-lg bg-[var(--error-soft)] px-2 py-1 text-xs font-medium text-[var(--text-primary)] hover:bg-[var(--warning-soft)] transition-colors flex items-center gap-1"
         >
           <PhoneOff className="w-3.5 h-3.5" />
           <span className="hidden sm:inline">End</span>
@@ -143,13 +143,13 @@ export function LiveMeetingLayer() {
   );
 
   const body = loading ? (
-    <div className="flex h-full items-center justify-center bg-slate-950 text-xs text-slate-300">
+    <div className="flex h-full items-center justify-center bg-[var(--canvas)] text-xs text-[var(--text-secondary)]">
       Connecting to meeting…
     </div>
   ) : error ? (
-    <div className="flex h-full flex-col items-center justify-center gap-2 bg-slate-950 p-4 text-center text-xs text-white">
+    <div className="flex h-full flex-col items-center justify-center gap-2 bg-[var(--canvas)] p-4 text-center text-xs text-[var(--text-primary)]">
       <p className="font-semibold text-[var(--error)]">Could not start video meeting</p>
-      <p className="max-w-xs text-[11px] text-slate-400">{error}</p>
+      <p className="max-w-xs text-[11px] text-[var(--text-muted)]">{error}</p>
     </div>
   ) : credentials ? (
     <LiveKitRoom
@@ -168,7 +168,7 @@ export function LiveMeetingLayer() {
 
   if (showFull) {
     return (
-      <div className="fixed inset-0 z-[999999] flex flex-col bg-slate-950 text-white animate-in fade-in duration-150">
+      <div className="fixed inset-0 z-[999999] flex flex-col bg-[var(--canvas)] text-[var(--text-primary)] animate-in fade-in duration-200">
         {header}
         <div className="min-h-0 flex-1">{body}</div>
       </div>
@@ -176,7 +176,7 @@ export function LiveMeetingLayer() {
   }
 
   return (
-    <div className="mini-meeting-layer fixed bottom-4 right-4 z-[9995] flex h-[340px] w-[360px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[var(--radius-card)] border border-slate-700/80 bg-slate-950 shadow-2xl transition-all">
+    <div className="mini-meeting-layer fixed bottom-4 right-4 z-[9995] flex h-[340px] w-[360px] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-strong)] bg-[var(--canvas)] shadow-[var(--shadow-menu)] transition-all">
       {header}
       <div className="min-h-0 flex-1 overflow-hidden">{body}</div>
     </div>

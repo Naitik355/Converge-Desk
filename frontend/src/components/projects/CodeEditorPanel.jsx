@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useToast } from '../../context/ToastContext';
+import { configurePaletteEditor } from '../../utils/monacoTheme';
+import { useTheme } from '../../context/ThemeContext';
 import {
   createProjectCodeFile,
   getProjectCodeFile,
@@ -87,6 +89,7 @@ const buildFileTree = (files) => {
 };
 
 export const CodeEditorPanel = ({ projectId, canEdit }) => {
+  const { isDark } = useTheme();
   const [files, setFiles] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
   const [content, setContent] = useState('');
@@ -502,7 +505,8 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
               <Editor
                 height="62vh"
                 language={language}
-                theme="vs-dark"
+                theme={isDark ? 'converge-palette-dark' : 'converge-palette-light'}
+                onMount={configurePaletteEditor}
                 value={content}
                 onChange={(value) => setContent(value ?? '')}
                 options={{

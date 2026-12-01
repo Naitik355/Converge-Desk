@@ -98,7 +98,7 @@ export const CollaborativeEditorTestPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070b10] text-slate-100 p-6 md:p-8">
+    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] p-6 md:p-8">
       <input
         ref={fileInputRef}
         type="file"
@@ -178,7 +178,7 @@ export const CollaborativeEditorTestPage = () => {
                 <button
                   type="submit"
                   disabled={creating || !newTitle.trim()}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-[var(--btn-radius)] bg-[var(--signal-teal)] px-3 py-1.5 text-xs font-mono font-bold text-black hover:opacity-90 disabled:opacity-50 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-[var(--btn-radius)] bg-[var(--signal-teal)] px-3 py-1.5 text-xs font-mono font-bold text-[var(--text-primary)] hover:opacity-90 disabled:opacity-50 transition-colors"
                 >
                   {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />}
                   <span>Create Document</span>

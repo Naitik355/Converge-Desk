@@ -38,7 +38,7 @@ export const AuthLayout = ({ eyebrow, title, description, children, footer }) =>
               'An in-browser IDE with context',
             ].map((item) => (
               <li key={item} className="flex items-center gap-2.5 text-[12.5px] text-[var(--on-ink)]/75">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-white">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-contrast)]">
                   <Check className="h-2.5 w-2.5" />
                 </span>
                 {item}

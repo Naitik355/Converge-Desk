@@ -288,7 +288,7 @@ export const ProjectMembersPanel = ({ projectId, isOwner }) => {
                       invitation.status === "pending"
                         ? "bg-[var(--warning-soft)] text-[var(--warning)] border-[var(--warning)]/30"
                         : invitation.status === "accepted"
-                          ? "bg-[var(--accent-soft)] text-[var(--accent)] border-emerald-800"
+                          ? "bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--border-strong)]"
                           : "bg-[var(--surface-hover)] text-[var(--text-muted)] border-[var(--border-subtle)]"
                     }`}
                   >

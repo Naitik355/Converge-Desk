@@ -39,7 +39,7 @@ export const ProjectCard = ({ project, onEdit, onDelete }) => {
               {(project.name?.[0] || 'P').toUpperCase()}
             </span>
             <div className="min-w-0">
-              <p className="sx-eyebrow">Project</p>
+              <p className="sx-eyebrow">Classroom</p>
               <RoleBadge role={project.role} />
             </div>
           </div>
@@ -93,14 +93,14 @@ export const ProjectCard = ({ project, onEdit, onDelete }) => {
           {project.name}
         </h3>
         <p className="mt-1 min-h-[32px] text-[12px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
-          {project.description || 'No description yet — open the project to add context.'}
+          {project.description || 'A shared space for your team’s plans and resources.'}
         </p>
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3">
         <span className="flex items-center gap-1.5 text-[10.5px] text-[var(--text-muted)]">
           <FolderKanban className="h-3 w-3" />
-          {formattedDate ? `Created ${formattedDate}` : 'Active workspace'}
+          {formattedDate ? `Started ${formattedDate}` : 'Teaching team'}
         </span>
         <span className="flex items-center gap-1 font-display text-[11px] font-semibold text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent)]">
           Open

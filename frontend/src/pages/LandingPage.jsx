@@ -1,622 +1,95 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import {
-  ArrowRight,
-  Check,
-  Moon,
-  Sun,
-  FileText,
-  ListChecks,
-  Shapes,
-  Code2,
-  Video,
-  FolderKanban,
-  Users,
-  Plus,
-  Sparkles,
-  MoveUpRight,
-  Circle,
+  ArrowRight, BookOpen, Check, ChevronRight, CircleHelp, FileText,
+  LayoutDashboard, ListChecks, Menu, Moon, Play, Shapes, Sparkles, Sun, Users,
+  WandSparkles, X,
 } from 'lucide-react';
 
-const MODULES = [
-  {
-    icon: FileText,
-    label: 'Documents',
-    title: 'Writing that stays in the room',
-    body: 'Specs, decisions and meeting notes live beside the work — edited together in real time, never lost in a thread.',
-  },
-  {
-    icon: ListChecks,
-    label: 'Tasks',
-    title: 'A plan everyone can act on',
-    body: 'Board or list, priority or deadline. Move work forward without exporting a single spreadsheet.',
-  },
-  {
-    icon: Shapes,
-    label: 'Whiteboards',
-    title: 'Think before the ticket exists',
-    body: 'Sketch the system, argue about the shape of it, then turn the diagram into the thing you ship.',
-  },
-  {
-    icon: Code2,
-    label: 'Code',
-    title: 'An IDE with the context attached',
-    body: 'Files, tabs and a live editor in the browser, next to the spec that explains why the code exists.',
-  },
-];
-
-const WORKFLOW = [
-  {
-    step: '01',
-    title: 'Capture',
-    body: 'Start with the raw thought. A note, a canvas, a half-formed idea. No template required.',
-  },
-  {
-    step: '02',
-    title: 'Shape',
-    body: 'Turn the thought into a document the team can read, comment on and trust.',
-  },
-  {
-    step: '03',
-    title: 'Plan',
-    body: 'Break the decision into tasks with owners, priorities and dates the team can see.',
-  },
-  {
-    step: '04',
-    title: 'Build',
-    body: 'Move into the code workspace while the plan stays one click away.',
-  },
+const features = [
+  { icon: BookOpen, title: 'Plan lessons together', text: 'Turn a good idea into a clear lesson plan your whole team can build on.' },
+  { icon: FileText, title: 'Keep resources close', text: 'Share notes, handouts and decisions right beside the work they support.' },
+  { icon: ListChecks, title: 'See what needs doing', text: 'Give every task an owner and a due date. Know what is ready at a glance.' },
+  { icon: Shapes, title: 'Make ideas visible', text: 'Map a unit, sketch a concept and think together on a shared canvas.' },
 ];
 
 export const LandingPage = () => {
   const navigate = useNavigate();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { isDark, cycleTheme } = useTheme();
-
-  const [docText, setDocText] = useState(
-    '## Release 2.4\n\n- Ship the collaborative editor\n- Tighten the review flow\n- Invite the design team'
-  );
-  const [tasks, setTasks] = useState([
-    { id: 1, text: 'Finalise the workspace spec', done: true },
-    { id: 2, text: 'Review the editor prototype', done: false },
-    { id: 3, text: 'Prep the launch checklist', done: false },
-  ]);
-  const [newTask, setNewTask] = useState('');
-
+  const [menuOpen, setMenuOpen] = React.useState(false);
+  const go = (path) => navigate(path);
   const startPath = isAuthenticated ? '/projects' : '/signup';
 
-  const toggleTask = (id) =>
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
-
-  const addTask = (e) => {
-    e.preventDefault();
-    if (!newTask.trim()) return;
-    setTasks((prev) => [...prev, { id: Date.now(), text: newTask.trim(), done: false }]);
-    setNewTask('');
-  };
-
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-soft)]">
-      {/* ============ NAV ============ */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-6">
-          <button onClick={() => navigate('/')} className="flex items-center gap-2.5 cursor-pointer">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--ink)] text-[var(--on-ink)]">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 5.5h7.5M3 10.5h5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="12.25" cy="10.5" r="1.6" fill="var(--accent)" />
-              </svg>
-            </span>
-            <span className="font-display text-[15px] font-bold tracking-[-0.03em]">ConvergeDesk</span>
+    <div className="landing-page min-h-screen overflow-hidden bg-[var(--canvas)] text-[var(--text-primary)]">
+      <header className="landing-nav sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+          <button onClick={() => go('/')} className="flex items-center gap-3" aria-label="ConvergeDesk home">
+            <span className="brand-mark flex h-10 w-10 items-center justify-center rounded-[14px] bg-[var(--accent)] text-[var(--accent-contrast)] shadow-lg"><BookOpen size={19} /></span>
+            <span className="text-left"><span className="block font-display text-[16px] font-bold tracking-[-.04em]">Converge<span className="text-[var(--accent)]">Desk</span></span><span className="block text-[10px] font-semibold uppercase tracking-[.16em] text-[var(--text-muted)]">Classroom, connected</span></span>
           </button>
-
-          <nav className="hidden items-center gap-7 md:flex">
-            {[
-              ['Modules', '#modules'],
-              ['Workflow', '#workflow'],
-              ['Try it', '#demo'],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="font-display text-[12.5px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                {label}
-              </a>
-            ))}
+          <nav className="hidden items-center gap-8 md:flex">
+            <a href="#how-it-works" className="landing-link">How it works</a><a href="#features" className="landing-link">For your team</a><a href="#about" className="landing-link">Our approach</a>
           </nav>
-
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              onClick={cycleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
-            {isAuthenticated ? (
-              <button
-                onClick={() => navigate('/projects')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 font-display text-[12px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-              >
-                Open workspace <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            ) : (
-              <>
-                <button
-                  onClick={() => navigate('/login')}
-                  className="hidden h-9 items-center rounded-full px-3.5 font-display text-[12px] font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] sm:inline-flex cursor-pointer"
-                >
-                  Sign in
-                </button>
-                <button
-                  onClick={() => navigate('/signup')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 font-display text-[12px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-                >
-                  Start free
-                </button>
-              </>
-            )}
+          <div className="flex items-center gap-2">
+            <button onClick={cycleTheme} className="icon-button" aria-label="Toggle color theme">{isDark ? <Moon size={17} /> : <Sun size={17} />}</button>
+            <button onClick={() => go('/login')} className="hidden rounded-xl px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] sm:inline-flex">Sign in</button>
+            <button onClick={() => go(startPath)} className="hidden items-center gap-2 rounded-xl bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] shadow-md shadow-[var(--accent)]/20 transition hover:-translate-y-0.5 hover:bg-[var(--accent-strong)] sm:inline-flex">Get started <ArrowRight size={15} /></button>
+            <button onClick={() => setMenuOpen(!menuOpen)} className="icon-button md:hidden" aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
           </div>
         </div>
+        {menuOpen && <div className="mobile-nav md:hidden"><a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a><a href="#features" onClick={() => setMenuOpen(false)}>For your team</a><button onClick={() => go(startPath)}>Get started <ArrowRight size={16} /></button></div>}
       </header>
 
       <main>
-        {/* ============ HERO ============ */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] sx-marketing-grid opacity-60" />
-          <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-16 sm:px-6 sm:pt-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 shadow-[var(--shadow-xs)]">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.02em] text-[var(--text-secondary)]">
-                  Docs, tasks, boards and code — one workspace
-                </span>
+        <section className="hero-section relative mx-auto max-w-[1240px] px-5 pb-20 pt-14 sm:px-8 sm:pb-28 sm:pt-20">
+          <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
+          <div className="relative grid items-center gap-12 lg:grid-cols-[.92fr_1.08fr] lg:gap-10">
+            <div className="hero-copy relative z-10 mx-auto max-w-[600px] text-center lg:mx-0 lg:text-left">
+              <div className="eyebrow-pill mx-auto mb-6 w-fit lg:mx-0"><Sparkles size={14} /> A calmer way to work together</div>
+              <h1 className="font-display text-[clamp(3rem,7vw,5.6rem)] font-bold leading-[.99] tracking-[-.065em]">More time for <span className="hero-highlight">the moments<br className="hidden sm:block" /> that matter.</span></h1>
+              <p className="mx-auto mt-6 max-w-[510px] text-[17px] leading-[1.75] text-[var(--text-secondary)] lg:mx-0">Bring lesson planning, shared resources and team conversations into one welcoming space—so the important work feels easier to see and do.</p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
+                <button onClick={() => go(startPath)} className="primary-cta">Create your workspace <ArrowRight size={17} /></button>
+                <a href="#how-it-works" className="secondary-cta"><span className="play-icon"><Play size={13} fill="currentColor" /></span> Take a quick look</a>
               </div>
-
-              <h1 className="sx-display-xl mt-6">
-                From the first idea
-                <br />
-                to the{' '}
-                <span className="relative whitespace-nowrap text-[var(--accent)]">
-                  shipped work
-                  <svg
-                    className="absolute -bottom-2 left-0 h-2 w-full text-[var(--accent)] opacity-40"
-                    viewBox="0 0 300 8"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 6C60 2 180 1 298 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-                  </svg>
-                </span>
-                .
-              </h1>
-
-              <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.65] text-[var(--text-secondary)]">
-                ConvergeDesk keeps the thinking, the plan and the build in the same place — so your
-                team spends less time switching tools and more time making progress.
-              </p>
-
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  onClick={() => navigate(startPath)}
-                  className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-7 font-display text-[13.5px] font-semibold text-white shadow-[var(--shadow-lift)] transition-all hover:bg-[var(--accent-strong)] active:translate-y-[1px] sm:w-auto cursor-pointer"
-                >
-                  Start building free <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => navigate(isAuthenticated ? '/projects' : '/code')}
-                  className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 font-display text-[13.5px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)] sm:w-auto cursor-pointer"
-                >
-                  Explore the workspace
-                </button>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11.5px] text-[var(--text-muted)]">
-                {['No setup required', 'Real-time by default', 'Free for small teams'].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[var(--success)]" /> {item}
-                  </span>
-                ))}
-              </div>
+              <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-[12px] font-medium text-[var(--text-muted)] lg:justify-start">{['Easy to get started', 'Made for teamwork', 'Everything in one place'].map((x) => <span key={x} className="inline-flex items-center gap-1.5"><Check size={14} className="text-[var(--success)]" />{x}</span>)}</div>
             </div>
 
-            {/* Product mock */}
-            <div className="relative mx-auto mt-14 max-w-5xl">
-              <div className="absolute -inset-x-6 -bottom-6 top-10 rounded-[28px] bg-[var(--accent-soft)] blur-2xl opacity-70" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-menu)]">
-                <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                  </div>
-                  <div className="mx-auto hidden items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 sm:flex">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">ConvergeDesk.app/workspace</span>
-                  </div>
-                  <span className="ml-auto rounded-full bg-[var(--success-soft)] px-2 py-0.5 font-display text-[10px] font-semibold text-[var(--success)]">
-                    3 online
-                  </span>
-                </div>
-
-                <div className="flex min-h-[360px]">
-                  {/* mini rail */}
-                  <div className="hidden w-[52px] shrink-0 flex-col items-center gap-3 border-r border-[var(--border-subtle)] bg-[var(--surface-raised)] py-4 sm:flex">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)]">
-                      <span className="font-display text-[10px] font-bold">S</span>
-                    </span>
-                    {[FolderKanban, ListChecks, FileText, Shapes, Code2].map((Icon, i) => (
-                      <span
-                        key={i}
-                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] ${
-                          i === 1 ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--text-muted)]'
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* main */}
-                  <div className="min-w-0 flex-1 p-4 sm:p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-display text-[13px] font-semibold">Sprint 14</p>
-                        <p className="text-[10.5px] text-[var(--text-muted)]">Product team · 8 tasks</p>
-                      </div>
-                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2.5 py-1 text-[10px] font-medium text-[var(--text-muted)]">
-                        This week
-                      </span>
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-3 gap-2">
-                      {[
-                        ['In progress', '4', 'var(--warning)'],
-                        ['In review', '2', 'var(--accent)'],
-                        ['Done', '6', 'var(--success)'],
-                      ].map(([label, value, color]) => (
-                        <div key={label} className="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-2.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
-                            <span className="text-[9.5px] text-[var(--text-muted)]">{label}</span>
-                          </div>
-                          <p className="mt-1 font-display text-[17px] font-bold tracking-tight">{value}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                      {[
-                        ['To do', ['Draft API contract', 'Review empty states']],
-                        ['In progress', ['Editor presence layer']],
-                        ['Done', ['Workspace shell']],
-                      ].map(([label, items]) => (
-                        <div key={label} className="rounded-[9px] bg-[var(--surface-inset)] p-2">
-                          <p className="px-0.5 pb-1.5 font-display text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                            {label}
-                          </p>
-                          <div className="space-y-1.5">
-                            {items.map((item) => (
-                              <div key={item} className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface)] p-2">
-                                <p className="text-[10px] font-medium leading-snug text-[var(--text-primary)]">{item}</p>
-                                <div className="mt-1.5 flex items-center justify-between">
-                                  <span className="h-1 w-6 rounded-full bg-[var(--border-strong)]" />
-                                  <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[7px] font-bold text-[var(--accent)]">
-                                    A
-                                  </span>
-                                </div>
-                              </div>
-                            ))}
-                            <div className="flex items-center justify-center gap-1 rounded-[7px] border border-dashed border-[var(--border-strong)] py-1.5 text-[9px] text-[var(--text-muted)]">
-                              <Plus className="h-2.5 w-2.5" /> Add
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* right rail */}
-                  <div className="hidden w-[190px] shrink-0 border-l border-[var(--border-subtle)] p-4 lg:block">
-                    <p className="sx-eyebrow">Activity</p>
-                    <div className="mt-3 space-y-3.5">
-                      {[
-                        ['Maya', 'edited the release doc', '2m'],
-                        ['Arun', 'moved a task to review', '14m'],
-                        ['Design', 'added 3 frames to the board', '1h'],
-                      ].map(([who, what, when]) => (
-                        <div key={what} className="flex gap-2">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset)] text-[8px] font-bold text-[var(--text-secondary)]">
-                            {who[0]}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[9.5px] leading-snug text-[var(--text-secondary)]">
-                              <span className="font-semibold text-[var(--text-primary)]">{who}</span> {what}
-                            </p>
-                            <p className="mt-0.5 text-[9px] text-[var(--text-muted)]">{when} ago</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-5 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <Video className="h-3 w-3 text-[var(--accent)]" />
-                        <span className="text-[9.5px] font-semibold">Huddle live</span>
-                      </div>
-                      <p className="mt-1 text-[9px] text-[var(--text-muted)]">3 people in the room</p>
-                    </div>
+            <div id="how-it-works" className="hero-visual relative mx-auto w-full max-w-[600px] lg:mr-0">
+              <div className="visual-glow" />
+              <div className="workspace-preview relative overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-menu)]">
+                <div className="flex h-12 items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 sm:px-5"><div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full bg-[var(--ink)]"/><span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]"/><span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-soft)]"/></div><span className="rounded-full bg-[var(--surface)] px-3 py-1 text-[10px] font-medium text-[var(--text-muted)]">Grade 5 · Science unit</span><span className="h-7 w-7 rounded-full bg-[var(--cta-action)] text-center text-[11px] font-bold leading-7 text-[var(--cta-text)]">M</span></div>
+                <div className="grid min-h-[350px] sm:grid-cols-[145px_1fr]">
+                  <aside className="hidden border-r border-[var(--border-subtle)] bg-[var(--surface-raised)] p-3 sm:block"><div className="mb-4 flex items-center gap-2 px-2 py-2"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]"><BookOpen size={14}/></span><span className="text-[11px] font-bold">My classroom</span></div>{[['Overview',LayoutDashboard],['Lesson plans',BookOpen],['Resources',FileText],['Team tasks',ListChecks]].map(([label,Icon],i)=><div key={label} className={`mb-1 flex items-center gap-2 rounded-lg px-2 py-2 text-[10px] font-medium ${i===1?'bg-[var(--accent-soft)] text-[var(--accent)]':'text-[var(--text-muted)]'}`}><Icon size={13}/>{label}</div>)}<div className="mt-6 rounded-xl bg-[var(--warning-soft)] p-3 text-[10px] leading-relaxed text-[var(--text-primary)]"><Sparkles size={13} className="mb-2"/><b>Small steps count.</b><br/>Your team is 3 of 4 lessons ready.</div></aside>
+                  <div className="p-4 sm:p-6">
+                    <div className="flex items-start justify-between gap-3"><div><div className="text-[10px] font-semibold uppercase tracking-[.14em] text-[var(--accent)]">Tuesday, October 14</div><h2 className="mt-1 font-display text-[20px] font-bold tracking-[-.04em] sm:text-[24px]">Good morning, Maya <span className="inline-block origin-bottom animate-wave">☀️</span></h2><p className="mt-1 text-[11px] text-[var(--text-muted)]">Here’s what your team is working on.</p></div><span className="hidden items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-1.5 text-[10px] font-semibold text-[var(--success)] sm:inline-flex"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-current"/>Team is active</span></div>
+                    <div className="mt-5 grid grid-cols-3 gap-2.5">{[['4','Lessons this week','var(--surface-raised)'],['3','Ready to teach','var(--success-soft)'],['2','Need a review','var(--warning-soft)']].map(([n,label,bg])=><div key={label} className="rounded-xl border border-[var(--border-subtle)] p-3" style={{background:bg}}><div className="font-display text-[22px] font-bold tracking-[-.05em]">{n}</div><div className="mt-1 text-[9px] font-medium text-[var(--text-secondary)] sm:text-[10px]">{label}</div></div>)}</div>
+                    <div className="mt-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5 sm:p-4"><div className="flex items-center justify-between"><div><p className="text-[11px] font-bold">Up next</p><p className="mt-0.5 text-[9px] text-[var(--text-muted)]">A shared plan your team can shape</p></div><span className="rounded-lg bg-[var(--info-soft)] px-2 py-1 text-[9px] font-semibold text-[var(--text-primary)]">Science</span></div><div className="mt-3 flex items-center gap-3 rounded-xl bg-[var(--surface-raised)] p-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]"><WandSparkles size={18}/></span><div className="min-w-0 flex-1"><p className="truncate text-[11px] font-bold">How do plants grow?</p><p className="mt-1 text-[9px] text-[var(--text-muted)]">Explore · Observe · Share</p></div><div className="flex -space-x-2"><span className="avatar-dot">A</span><span className="avatar-dot">J</span><span className="avatar-dot">M</span></div></div><div className="mt-3 flex items-center gap-2 text-[9px] text-[var(--text-muted)]"><span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--surface-inset)]"><span className="block h-full w-3/4 rounded-full bg-[var(--accent)]"/></span>3 of 4 steps ready</div></div>
+                    <div className="mt-3 flex items-center justify-between rounded-xl border border-dashed border-[var(--border-strong)] px-3 py-2.5"><span className="flex items-center gap-2 text-[10px] font-semibold"><span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]"><Users size={13}/></span>Team check-in</span><span className="text-[9px] text-[var(--text-muted)]">Today, 2:30 PM <ChevronRight size={12} className="inline"/></span></div>
                   </div>
                 </div>
               </div>
+              <div className="float-card float-card-top"><span className="float-icon"><Check size={15}/></span><span><b>Plan ready</b><small>Your team is all set</small></span></div>
+              <div className="float-card float-card-bottom"><span className="float-icon"><CircleHelp size={15}/></span><span><b>One shared space</b><small>Less searching, more teaching</small></span></div>
             </div>
           </div>
         </section>
 
-        {/* ============ MODULE STRIP ============ */}
-        <section className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-[1120px] grid-cols-2 divide-x divide-[var(--border-subtle)] px-5 sm:grid-cols-4 sm:px-6">
-            {[
-              [FileText, 'Documents', 'Live, linked and readable'],
-              [ListChecks, 'Tasks', 'Boards and lists that agree'],
-              [Shapes, 'Whiteboards', 'Canvas for the messy part'],
-              [Code2, 'Code', 'Editor with context'],
-            ].map(([Icon, name, note]) => (
-              <div key={name} className="flex items-center gap-3 px-4 py-5 first:pl-0 last:pr-0 sm:px-6">
-                <Icon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <div>
-                  <p className="font-display text-[12px] font-semibold">{name}</p>
-                  <p className="text-[10.5px] text-[var(--text-muted)]">{note}</p>
-                </div>
-              </div>
-            ))}
+        <section id="features" className="feature-section px-5 py-20 sm:px-8 sm:py-24">
+          <div className="mx-auto max-w-[1240px]"><div className="mx-auto max-w-[650px] text-center"><span className="section-kicker">A little less juggling</span><h2 className="section-title">Your team’s work, <span>all in rhythm.</span></h2><p className="mt-4 text-[15px] leading-7 text-[var(--text-secondary)]">The pieces teachers use every day belong together. ConvergeDesk gives your team a shared place to plan, prepare and follow through.</p></div>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{features.map(({icon:Icon,title,text},i)=><article key={title} className="feature-card" style={{'--stagger':`${i*90}ms`}}><span className={`feature-icon feature-icon-${i}`}><Icon size={20}/></span><h3>{title}</h3><p>{text}</p><span className="feature-arrow"><ArrowRight size={15}/></span></article>)}</div>
           </div>
         </section>
 
-        {/* ============ WORKFLOW ============ */}
-        <section id="workflow" className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="max-w-2xl">
-            <p className="sx-eyebrow">One continuous workflow</p>
-            <h2 className="sx-display-l mt-3">The handoffs were the problem.</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              Every tool switch loses a little context. ConvergeDesk removes the switch, so a decision
-              made in a document is still visible when the code gets written.
-            </p>
-          </div>
+        <section id="about" className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:py-24"><div className="relative mx-auto w-full max-w-[520px]"><div className="note-board"><span className="section-kicker">The work behind a great day</span><div className="mt-5 space-y-3"><div className="note-row"><span className="note-check checked"><Check size={13}/></span><span><b>Share the lesson outline</b><small>With the grade 5 team</small></span><span className="note-tag tag-green">Ready</span></div><div className="note-row"><span className="note-check"><span/></span><span><b>Gather the class materials</b><small>Worksheet and activity cards</small></span><span className="note-tag tag-lilac">In progress</span></div><div className="note-row"><span className="note-check"><span/></span><span><b>Leave notes for tomorrow</b><small>Two quick reflections</small></span><span className="note-tag tag-peach">Next up</span></div></div><div className="mt-5 flex items-center gap-2 border-t border-[var(--border-subtle)] pt-4 text-[11px] text-[var(--text-muted)]"><Users size={15} className="text-[var(--accent)]"/> Shared with your teaching team</div></div></div><div><span className="section-kicker">Built around real teamwork</span><h2 className="section-title text-left">A clearer plan.<br/><span>A more present you.</span></h2><p className="mt-5 max-w-[490px] text-[15px] leading-7 text-[var(--text-secondary)]">Good teaching takes a lot of behind-the-scenes coordination. Keep the plans, small details and team handoffs together, so your attention can stay where it matters.</p><button onClick={() => go(startPath)} className="primary-cta mt-7">Bring your team together <ArrowRight size={17}/></button></div></section>
 
-          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-4">
-            {WORKFLOW.map((item) => (
-              <div key={item.step} className="group bg-[var(--surface)] p-6 transition-colors hover:bg-[var(--surface-raised)]">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] font-mono text-[10px] text-[var(--text-muted)]">
-                    {item.step}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[var(--border-strong)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                </div>
-                <h3 className="mt-5 font-display text-[15px] font-semibold">{item.title}</h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--text-muted)]">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ MODULES BENTO ============ */}
-        <section id="modules" className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-xl">
-                <p className="sx-eyebrow">The modules</p>
-                <h2 className="sx-display-l mt-3">Everything the work touches.</h2>
-              </div>
-              <p className="max-w-sm text-[13px] leading-relaxed text-[var(--text-muted)]">
-                Four focused surfaces, one shared language. Each one is useful alone; together they
-                close the gap between thinking and building.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {MODULES.map((module, index) => (
-                <article
-                  key={module.label}
-                  className={`group relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-subtle)] p-6 transition-colors hover:border-[var(--border-strong)] ${
-                    index === 0 ? 'bg-[var(--accent-soft)] border-transparent' : 'bg-[var(--surface-raised)]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-[10px] border ${
-                        index === 0
-                          ? 'border-transparent bg-[var(--accent)] text-white'
-                          : 'border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)]'
-                      }`}
-                    >
-                      <module.icon className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                      0{index + 1} — {module.label}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 max-w-sm font-display text-[19px] font-semibold leading-snug tracking-[-0.025em]">
-                    {module.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-                    {module.body}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-[var(--accent)]">
-                    Included in every workspace
-                    <MoveUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ INTERACTIVE DEMO ============ */}
-        <section id="demo" className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4">
-              <p className="sx-eyebrow">Try the surfaces</p>
-              <h2 className="sx-display-m mt-3">Two of the four, live.</h2>
-              <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">
-                Write a line in the document and check off a task. This is the same editing and
-                task-state behaviour the real workspace uses.
-              </p>
-              <button
-                onClick={() => navigate(startPath)}
-                className="mt-6 inline-flex items-center gap-1.5 font-display text-[12.5px] font-semibold text-[var(--accent)] hover:text-[var(--accent-strong)] cursor-pointer"
-              >
-                Open the full workspace <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)]">
-                <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="font-display text-[11.5px] font-semibold">Release notes</span>
-                  <span className="ml-auto rounded-full bg-[var(--success-soft)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--success)]">
-                    Live
-                  </span>
-                </div>
-                <textarea
-                  value={docText}
-                  onChange={(e) => setDocText(e.target.value)}
-                  rows={7}
-                  className="w-full resize-none bg-transparent p-4 font-mono text-[11.5px] leading-relaxed text-[var(--text-primary)] focus:outline-none"
-                  aria-label="Try the document editor"
-                />
-                <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 text-[10px] text-[var(--text-muted)]">
-                  <span>{docText.length} characters</span>
-                  <span className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" /> Saved
-                  </span>
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)]">
-                <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <ListChecks className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="font-display text-[11.5px] font-semibold">Sprint tasks</span>
-                  <span className="ml-auto text-[10px] text-[var(--text-muted)]">
-                    {tasks.filter((t) => t.done).length}/{tasks.length} done
-                  </span>
-                </div>
-                <div className="space-y-1 p-2.5">
-                  {tasks.map((task) => (
-                    <button
-                      key={task.id}
-                      onClick={() => toggleTask(task.id)}
-                      className="flex w-full items-center gap-2.5 rounded-[7px] px-2 py-2 text-left transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
-                    >
-                      <span
-                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${
-                          task.done
-                            ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
-                            : 'border-[var(--border-strong)]'
-                        }`}
-                      >
-                        {task.done && <Check className="h-2.5 w-2.5" />}
-                      </span>
-                      <span
-                        className={`text-[11.5px] ${
-                          task.done ? 'text-[var(--text-muted)] line-through' : 'text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {task.text}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-                <form onSubmit={addTask} className="flex gap-1.5 border-t border-[var(--border-subtle)] p-2.5">
-                  <input
-                    value={newTask}
-                    onChange={(e) => setNewTask(e.target.value)}
-                    placeholder="Add a task…"
-                    className="h-8 flex-1 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="flex h-8 w-8 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-                    aria-label="Add task"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
-                </form>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ============ AUDIENCE ============ */}
-        <section className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 px-5 py-16 sm:px-6 md:grid-cols-3 sm:py-20">
-            {[
-              [Users, 'Student teams', 'Keep a semester project legible to everyone, even when the team meets twice a week.'],
-              [Circle, 'Hackathon crews', 'Plan, sketch and build in the same window. No onboarding, no environment to install.'],
-              [FolderKanban, 'Product squads', 'Carry the decision from the doc to the board to the code without repeating yourself.'],
-            ].map(([Icon, title, body]) => (
-              <div key={title}>
-                <Icon className="h-5 w-5 text-[var(--accent)]" />
-                <h3 className="mt-4 font-display text-[15px] font-semibold">{title}</h3>
-                <p className="mt-2 max-w-xs text-[12.5px] leading-relaxed text-[var(--text-muted)]">{body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ CLOSING CTA ============ */}
-        <section className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="relative overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--ink)] px-6 py-14 text-center sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute inset-0 sx-dot-grid opacity-[0.18]" />
-            <div className="relative">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--accent)]">
-                Less switching. More building.
-              </p>
-              <h2 className="mx-auto mt-4 max-w-2xl sx-display-l text-[var(--on-ink)]">
-                {isAuthenticated
-                  ? `Welcome back, ${user?.username || 'builder'}. Your workspace is ready.`
-                  : 'Bring the whole idea into one workspace.'}
-              </h2>
-              <p className="mx-auto mt-4 max-w-md text-[13px] leading-relaxed text-[var(--on-ink)]/60">
-                Documents, tasks, whiteboards and code — already connected, already yours.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  onClick={() => navigate(isAuthenticated ? '/projects' : '/signup')}
-                  className="inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--on-ink)] px-6 font-display text-[13px] font-semibold text-[var(--ink)] transition-opacity hover:opacity-90 sm:w-auto cursor-pointer"
-                >
-                  {isAuthenticated ? 'Open workspace' : 'Create your workspace'}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => navigate('/login')}
-                  className="inline-flex h-[48px] w-full items-center justify-center rounded-full border border-white/20 px-6 font-display text-[13px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-white/10 sm:w-auto cursor-pointer"
-                >
-                  Sign in
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <section className="bottom-cta mx-5 mb-16 rounded-[28px] px-6 py-14 text-center sm:mx-8 sm:px-10 sm:py-16"><span className="cta-spark"><Sparkles size={17}/></span><h2 className="mx-auto mt-4 max-w-[650px] font-display text-[clamp(2rem,4vw,3.3rem)] font-bold leading-[1.08] tracking-[-.055em]">Make room for the work<br className="hidden sm:block"/> that makes a difference.</h2><p className="mx-auto mt-4 max-w-[470px] text-sm leading-6 text-[var(--accent-contrast)]/75">Start with one team, one plan and a little more breathing room in your day.</p><button onClick={() => go(startPath)} className="cta-light-button mt-7">Get started with ConvergeDesk <ArrowRight size={16}/></button></section>
       </main>
-
-      <footer className="border-t border-[var(--border-subtle)]">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)]">
-              <span className="font-display text-[9px] font-bold">S</span>
-            </span>
-            <span className="font-display text-[12px] font-semibold">ConvergeDesk</span>
-            <span className="text-[11px] text-[var(--text-muted)]">Studio workspace</span>
-          </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            Built for teams that think, plan and build in the same place.
-          </p>
-        </div>
-      </footer>
+      <footer className="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-4 border-t border-[var(--border-subtle)] px-5 py-7 text-xs text-[var(--text-muted)] sm:flex-row sm:px-8"><span className="flex items-center gap-2 font-semibold text-[var(--text-secondary)]"><span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)]"><BookOpen size={14}/></span>ConvergeDesk</span><span>A little more room for great teaching.</span><div className="flex gap-4"><button onClick={() => go('/login')} className="hover:text-[var(--text-primary)]">Sign in</button><button onClick={() => go('/signup')} className="hover:text-[var(--text-primary)]">Get started</button></div></footer>
     </div>
   );
 };

@@ -72,7 +72,7 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
         </button>
       </div>
 
-      <div className="relative h-full w-full flex-1 overflow-hidden bg-white">
+      <div className="relative h-full w-full flex-1 overflow-hidden bg-[var(--surface)]">
         <TldrawCollaborativeCanvas roomId={tldrawRoomId} onEditorMount={setTldrawEditor} />
       </div>
 

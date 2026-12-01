@@ -56,7 +56,7 @@ export const AppShell = ({ children }) => {
         {isMobileOpen && (
           <div className="fixed inset-0 z-50 flex md:hidden" role="dialog" aria-modal="true">
             <div
-              className="fixed inset-0 bg-[#0a0b0d]/60 backdrop-blur-[2px] animate-in fade-in duration-150"
+              className="fixed inset-0 bg-[var(--ink)]/60 backdrop-blur-[3px] animate-in fade-in duration-200"
               onClick={() => setIsMobileOpen(false)}
             />
             <div className="relative z-50 flex w-[270px] max-w-[85vw] flex-col border-r border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-menu)] animate-in slide-in-from-left duration-200">
@@ -78,7 +78,7 @@ export const AppShell = ({ children }) => {
 
         <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
           <Navbar onOpenMobileMenu={() => setIsMobileOpen(true)} />
-          <main className="relative flex-1 overflow-y-auto animate-in fade-in duration-200">
+          <main className="app-main relative flex-1 overflow-y-auto">
             {children || <Outlet />}
           </main>
         </div>

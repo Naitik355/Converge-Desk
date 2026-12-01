@@ -65,13 +65,13 @@ export const ProjectsPage = () => {
   return (
     <div className="mx-auto w-full max-w-[1440px] p-5 md:p-8 space-y-6 text-[var(--text-primary)]">
       <PageHeader
-        eyebrow="Workspace"
-        title="Projects"
-        description="Every shared workspace you belong to, with its tasks, documents, canvases and code in one place."
+        eyebrow="My classroom"
+        title="Classrooms"
+        description="Shared spaces for your teaching teams, lesson plans, resources and day-to-day coordination."
         meta={
           <>
             <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]">
-              {projects.length} {projects.length === 1 ? 'project' : 'projects'}
+              {projects.length} {projects.length === 1 ? 'classroom' : 'classrooms'}
             </span>
             <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]">
               {counts.owner} owned
@@ -94,7 +94,7 @@ export const ProjectsPage = () => {
               onClick={() => setIsCreateOpen(true)}
               leftIcon={<Plus className="w-3.5 h-3.5" />}
             >
-              New project
+              New classroom
             </Button>
           </>
         }
@@ -118,7 +118,7 @@ export const ProjectsPage = () => {
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]" />
           <input
             type="text"
-            placeholder="Search projects…"
+            placeholder="Search classrooms…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
@@ -167,11 +167,11 @@ export const ProjectsPage = () => {
       ) : filteredProjects.length === 0 ? (
         <EmptyState
           icon={<FolderKanban className="w-5 h-5" />}
-          title={search || roleFilter !== 'all' ? 'No matching projects' : 'No projects yet'}
+          title={search || roleFilter !== 'all' ? 'No matching classrooms' : 'No classrooms yet'}
           description={
             search || roleFilter !== 'all'
               ? 'Try a different search or role filter.'
-              : 'Create your first project to connect tasks, documents, whiteboards and code.'
+              : 'Create a shared home for your teaching team’s plans, resources and ideas.'
           }
           action={
             <Button
@@ -180,7 +180,7 @@ export const ProjectsPage = () => {
               onClick={() => setIsCreateOpen(true)}
               leftIcon={<Plus className="w-3.5 h-3.5" />}
             >
-              Create project
+              Create classroom
             </Button>
           }
         />

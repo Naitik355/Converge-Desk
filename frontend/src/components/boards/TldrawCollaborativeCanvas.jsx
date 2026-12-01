@@ -15,7 +15,7 @@ export const TldrawCollaborativeCanvas = ({ roomId,onEditorMount}) => {
   const remote = useSyncDemo({ roomId });
 
   return (
-    <div className="relative h-full min-h-[480px] w-full bg-white">
+    <div className="relative h-full min-h-[480px] w-full bg-[var(--surface)]">
       <Tldraw store={remote} onMount={(editor)=>{onEditorMount?.(editor);}} />
     </div>
   );

@@ -15,22 +15,23 @@ import {
   Plus,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { CreateProjectModal } from '../projects/CreateProjectModal';
 
 const NAV_GROUPS = [
   {
-    label: 'Workspace',
+    label: 'My classroom',
     items: [
       { name: 'Dashboard', href: '/', icon: LayoutDashboard, end: true },
-      { name: 'Projects', href: '/projects', icon: FolderKanban },
-      { name: 'Tasks', href: '/tasks', icon: ListChecks },
-      { name: 'Documents', href: '/documents', icon: FileText },
+      { name: 'Classrooms', href: '/projects', icon: FolderKanban },
+      { name: 'Lesson tasks', href: '/tasks', icon: ListChecks },
+      { name: 'Plans & resources', href: '/documents', icon: FileText },
     ],
   },
   {
-    label: 'Studio',
+    label: 'Teaching tools',
     items: [
-      { name: 'Whiteboards', href: '/whiteboards', icon: Shapes },
-      { name: 'Code workspace', href: '/code', icon: Code2 },
+      { name: 'Idea boards', href: '/whiteboards', icon: Shapes },
+      { name: 'Activities', href: '/code', icon: Code2 },
       { name: 'Team & meetings', href: '/meetings', icon: Video },
     ],
   },
@@ -43,6 +44,7 @@ const NAV_GROUPS = [
 export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const [isCreateOpen, setIsCreateOpen] = React.useState(false);
 
   const handleSignOut = async () => {
     await logout();
@@ -50,8 +52,9 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
   };
 
   return (
-    <aside
-      className={`relative flex h-screen flex-col border-r border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-secondary)] transition-[width] duration-200 select-none z-20 ${
+      <>
+      <aside
+      className={`app-sidebar relative flex h-screen flex-col border-r border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-secondary)] transition-[width] duration-200 select-none z-20 ${
         isCollapsed ? 'w-[78px]' : 'w-[264px]'
       }`}
     >
@@ -77,8 +80,8 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
               <span className="font-display text-[14px] font-bold tracking-[-0.03em] text-[var(--text-primary)]">
                 ConvergeDesk
               </span>
-              <span className="text-[10px] font-medium tracking-[0.06em] text-[var(--text-muted)]">
-                STUDIO WORKSPACE
+            <span className="text-[10px] font-medium tracking-[0.06em] text-[var(--text-muted)]">
+                CLASSROOM SPACE
               </span>
             </span>
           )}
@@ -113,16 +116,15 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
       <div className={isCollapsed ? 'p-2.5' : 'px-3 pt-3.5 pb-1'}>
         <button
           onClick={() => {
-            navigate('/projects');
-            onCloseMobile?.();
+            setIsCreateOpen(true);
           }}
           className={`flex w-full items-center gap-2 rounded-[var(--radius-control)] bg-[var(--ink)] text-[var(--on-ink)] font-display text-[12.5px] font-semibold transition-colors hover:bg-[var(--ink-hover)] cursor-pointer ${
             isCollapsed ? 'h-9 justify-center' : 'h-9 justify-center px-3'
           }`}
-          title="Go to projects"
+          title="Go to classrooms"
         >
           <Plus className="h-4 w-4 shrink-0" />
-          {!isCollapsed && <span>New project</span>}
+          {!isCollapsed && <span>New classroom</span>}
         </button>
       </div>
 
@@ -218,6 +220,16 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
           </button>
         )}
       </div>
-    </aside>
+      </aside>
+      <CreateProjectModal
+        isOpen={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        onCreated={() => {
+          setIsCreateOpen(false);
+          onCloseMobile?.();
+          navigate('/projects');
+        }}
+      />
+      </>
   );
 };

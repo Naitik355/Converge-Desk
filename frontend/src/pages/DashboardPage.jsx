@@ -41,8 +41,8 @@ const QUICK_ACTIONS = [
     icon: FileText,
   },
   {
-    title: 'Code workspace',
-    note: 'Open the browser IDE',
+    title: 'Activities',
+    note: 'Create a hands-on activity',
     path: '/code',
     icon: Code2,
   },
@@ -140,9 +140,9 @@ export const DashboardPage = () => {
   return (
     <div className="mx-auto w-full max-w-[1440px] p-5 md:p-8 space-y-6 text-[var(--text-primary)]">
       <PageHeader
-        eyebrow={`${today} · Workspace overview`}
+        eyebrow={`${today} · Classroom overview`}
         title={`${greeting}, ${user?.username || 'builder'}`}
-        description="Here's the state of your projects, sprint work and recent activity."
+      description="Your lesson plans, team tasks and shared classroom resources in one calm overview."
         actions={
           <>
             <Button
@@ -159,7 +159,7 @@ export const DashboardPage = () => {
               onClick={() => setIsCreateOpen(true)}
               leftIcon={<Plus className="w-3.5 h-3.5" />}
             >
-              New project
+              New classroom
             </Button>
           </>
         }
@@ -184,9 +184,9 @@ export const DashboardPage = () => {
         ) : (
           <>
             <StatTile
-              label="Projects"
+              label="Classrooms"
               value={projects.length}
-              hint="Shared workspaces"
+              hint="Your teaching teams"
               icon={FolderKanban}
               accent="accent"
             />
@@ -205,7 +205,7 @@ export const DashboardPage = () => {
             <StatTile
               label="Completion"
               value={`${completion}%`}
-              hint="Across all projects"
+              hint="Across your classrooms"
               icon={Activity}
               accent={completion >= 70 ? 'success' : 'warning'}
             />
@@ -218,9 +218,9 @@ export const DashboardPage = () => {
         <div className="space-y-6 xl:col-span-8">
           {/* Projects */}
           <Panel
-            eyebrow="Workspaces"
-            title="Your projects"
-            description="Jump back into active project rooms."
+            eyebrow="Your teaching teams"
+            title="Your classrooms"
+            description="Pick up where your teaching team left off."
             bodyClassName="p-4"
             actions={
               <Button
@@ -241,8 +241,8 @@ export const DashboardPage = () => {
             ) : projects.length === 0 ? (
               <EmptyState
                 icon={<FolderKanban className="w-5 h-5" />}
-                title="No projects yet"
-                description="Create your first workspace to bring tasks, documents and canvases together."
+                title="Start with a classroom"
+                description="Bring lesson plans, team tasks and shared resources together for your first teaching team."
                 action={
                   <Button
                     size="sm"
@@ -250,7 +250,7 @@ export const DashboardPage = () => {
                     onClick={() => setIsCreateOpen(true)}
                     leftIcon={<Plus className="w-3.5 h-3.5" />}
                   >
-                    Create project
+                    Create classroom
                   </Button>
                 }
               />
@@ -273,7 +273,7 @@ export const DashboardPage = () => {
             flush
             eyebrow="Sprint work"
             title="Needs attention"
-            description={`${activeTasks.length} open across your projects`}
+                description={`${activeTasks.length} open across your classrooms`}
             bodyClassName="p-0"
             actions={
               <Button
@@ -297,7 +297,7 @@ export const DashboardPage = () => {
                 <CheckCircle2 className="mb-2 h-5 w-5 text-[var(--success)]" />
                 <p className="font-display text-[13px] font-semibold">Everything is closed out</p>
                 <p className="mt-1 text-[12px] text-[var(--text-muted)]">
-                  New tasks from your projects will surface here.
+                  Tasks for your teaching teams will surface here.
                 </p>
               </div>
             ) : (
@@ -343,7 +343,7 @@ export const DashboardPage = () => {
             <div className="flex items-center justify-between">
               <p className="sx-eyebrow">Sprint health</p>
               <span className="rounded-full bg-[var(--surface-inset)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-muted)]">
-                All projects
+                All classrooms
               </span>
             </div>
             <div className="mt-4 flex items-end justify-between gap-4">
@@ -376,7 +376,7 @@ export const DashboardPage = () => {
 
           {/* Quick actions */}
           <Panel
-            eyebrow="Studio"
+            eyebrow="Teaching tools"
             title="Quick actions"
             bodyClassName="p-2"
           >

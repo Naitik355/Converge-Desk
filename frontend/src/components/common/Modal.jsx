@@ -39,7 +39,7 @@ export const Modal = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
       <div
-        className="fixed inset-0 bg-[#0a0b0d]/55 backdrop-blur-[2px] animate-in fade-in duration-150"
+        className="fixed inset-0 bg-[var(--ink)]/55 backdrop-blur-[3px] animate-in fade-in duration-200"
         onClick={onClose}
         aria-hidden="true"
       />

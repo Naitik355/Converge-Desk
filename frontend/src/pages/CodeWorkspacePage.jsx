@@ -20,6 +20,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { useToast } from '../context/ToastContext';
+import { configurePaletteEditor } from '../utils/monacoTheme';
+import { useTheme } from '../context/ThemeContext';
 
 const initialFiles = [
   {
@@ -89,15 +91,16 @@ function loadSavedFiles() {
 const fileMeta = (name) => {
   const ext = name.split('.').pop()?.toLowerCase();
   if (ext === 'jsx' || ext === 'js')
-    return { label: 'React', color: '#e8c56a', short: 'JS' };
-  if (ext === 'py') return { label: 'Python', color: '#7ab6f5', short: 'PY' };
-  if (ext === 'sql') return { label: 'SQL', color: '#a5a4ff', short: 'SQL' };
-  if (ext === 'css') return { label: 'CSS', color: '#7dc9ff', short: 'CSS' };
-  if (ext === 'html') return { label: 'HTML', color: '#e8966a', short: 'HTM' };
-  return { label: 'File', color: '#9ba1a6', short: 'TXT' };
+    return { label: 'React', color: 'var(--warning)', short: 'JS' };
+  if (ext === 'py') return { label: 'Python', color: 'var(--info)', short: 'PY' };
+  if (ext === 'sql') return { label: 'SQL', color: 'var(--accent)', short: 'SQL' };
+  if (ext === 'css') return { label: 'CSS', color: 'var(--info)', short: 'CSS' };
+  if (ext === 'html') return { label: 'HTML', color: 'var(--warning)', short: 'HTM' };
+  return { label: 'File', color: 'var(--text-muted)', short: 'TXT' };
 };
 
 export const CodeWorkspacePage = () => {
+  const { isDark } = useTheme();
   const [files, setFiles] = useState(loadSavedFiles);
   const [runOutput, setRunOutput] = useState([]);
   const [isRunning, setIsRunning] = useState(false);
@@ -246,7 +249,7 @@ export const CodeWorkspacePage = () => {
 
   if (!currentFile) {
     return (
-      <div className="flex h-[calc(100vh-64px)] items-center justify-center bg-[#0b0c0e] text-[#9ba1a6]">
+      <div className="flex h-[calc(100vh-64px)] items-center justify-center bg-[var(--canvas)] text-[var(--text-muted)]">
         No files in this workspace.
       </div>
     );
@@ -255,28 +258,28 @@ export const CodeWorkspacePage = () => {
   const lineCount = currentFile.content.split('\n').length;
 
   return (
-    <div className="flex h-[calc(100vh-64px)] flex-col overflow-hidden bg-[#0b0c0e] text-[#d6d9dd]">
+    <div className="flex h-[calc(100vh-64px)] flex-col overflow-hidden bg-[var(--canvas)] text-[var(--text-primary)]">
       {/* Workspace toolbar */}
-      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] bg-[#101113] px-3">
+      <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface)] px-3">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             onClick={() => setIsExplorerOpen(!isExplorerOpen)}
-            className="flex h-7 w-7 items-center justify-center rounded-[6px] text-[#9ba1a6] hover:bg-white/[0.06] hover:text-white md:hidden"
+            className="flex h-7 w-7 items-center justify-center rounded-[6px] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] md:hidden"
             aria-label="Toggle file explorer"
           >
             <Files className="h-4 w-4" />
           </button>
-          <span className="font-display text-[12px] font-semibold text-[#f4f4f2]">
+          <span className="font-display text-[12px] font-semibold text-[var(--text-primary)]">
             Collaborative code
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-[#9ba1a6] sm:flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-muted)] sm:flex">
             <Command className="h-2.5 w-2.5" /> studio
           </span>
           <span
             className={`flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium ${
               isConnected
-                ? 'bg-[#2bd76b]/10 text-[#46d98a]'
-                : 'bg-[#ffd000]/10 text-[#ffc53d]'
+                ? 'bg-[var(--success)]/10 text-[var(--success)]'
+                : 'bg-[var(--warning)]/10 text-[var(--warning)]'
             }`}
           >
             {isConnected ? <Wifi className="h-2.5 w-2.5" /> : <WifiOff className="h-2.5 w-2.5" />}
@@ -285,7 +288,7 @@ export const CodeWorkspacePage = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2 py-1 text-[10px] text-[#9ba1a6] sm:flex">
+          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2 py-1 text-[10px] text-[var(--text-muted)] sm:flex">
             <Users className="h-3 w-3" /> 2 peers
           </span>
           <Button
@@ -293,9 +296,9 @@ export const CodeWorkspacePage = () => {
             variant="ghost"
             onClick={handleCopyCode}
             leftIcon={
-              copied ? <Check className="h-3.5 w-3.5 text-[#46d98a]" /> : <Copy className="h-3.5 w-3.5" />
+              copied ? <Check className="h-3.5 w-3.5 text-[var(--success)]" /> : <Copy className="h-3.5 w-3.5" />
             }
-            className="text-[#c3c7cc] hover:bg-white/[0.06] hover:text-white"
+            className="text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
           >
             <span className="hidden sm:inline">{copied ? 'Copied' : 'Copy'}</span>
           </Button>
@@ -304,7 +307,7 @@ export const CodeWorkspacePage = () => {
             variant="ghost"
             onClick={() => setIsOutputOpen(!isOutputOpen)}
             leftIcon={<PanelBottom className="h-3.5 w-3.5" />}
-            className="hidden text-[#c3c7cc] hover:bg-white/[0.06] hover:text-white sm:inline-flex"
+            className="hidden text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] sm:inline-flex"
           >
             Output
           </Button>
@@ -323,20 +326,20 @@ export const CodeWorkspacePage = () => {
 
       <div className="flex min-h-0 flex-1">
         {/* Activity rail */}
-        <div className="hidden w-11 shrink-0 flex-col items-center gap-2 border-r border-white/[0.07] bg-[#0c0d0f] py-3 sm:flex">
-          <span className="flex h-8 w-8 items-center justify-center rounded-[7px] bg-[#8b8aff]/15 text-[#a5a4ff]">
+        <div className="hidden w-11 shrink-0 flex-col items-center gap-2 border-r border-[var(--border-subtle)] bg-[var(--surface-inset)] py-3 sm:flex">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[7px] bg-[var(--accent)]/15 text-[var(--accent)]">
             <Files className="h-4 w-4" />
           </span>
           <button
             onClick={() => setIsOutputOpen(!isOutputOpen)}
-            className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#8f959c] hover:bg-white/[0.06] hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             title="Toggle output"
           >
             <Terminal className="h-4 w-4" />
           </button>
           <button
             onClick={handleRunCode}
-            className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[#8f959c] hover:bg-white/[0.06] hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             title="Run current file"
           >
             <Play className="h-4 w-4" />
@@ -347,24 +350,24 @@ export const CodeWorkspacePage = () => {
         <aside
           className={`${
             isExplorerOpen ? 'absolute inset-y-0 left-0 z-20 flex w-60' : 'hidden'
-          } shrink-0 flex-col border-r border-white/[0.07] bg-[#0f1011] md:static md:flex md:w-[232px]`}
+          } shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--surface-raised)] md:static md:flex md:w-[232px]`}
         >
-          <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3">
-            <span className="font-display text-[10px] font-bold uppercase tracking-[0.09em] text-[#9ba1a6]">
+          <div className="flex h-9 items-center justify-between border-b border-[var(--border-subtle)] px-3">
+            <span className="font-display text-[10px] font-bold uppercase tracking-[0.09em] text-[var(--text-muted)]">
               Explorer
             </span>
             <button
               onClick={handleAddFile}
-              className="rounded-[4px] p-1 text-[#8f959c] hover:bg-white/[0.06] hover:text-white"
+              className="rounded-[4px] p-1 text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
               title="New file"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-2 text-[10.5px] text-[#9ba1a6]">
+          <div className="flex items-center gap-1.5 px-3 py-2 text-[10.5px] text-[var(--text-muted)]">
             <ChevronDown className="h-3 w-3" />
-            <span className="font-medium text-[#c3c7cc]">PROJECT-SPRINT-ALPHA</span>
+            <span className="font-medium text-[var(--text-secondary)]">PROJECT-SPRINT-ALPHA</span>
           </div>
 
           <div className="flex-1 overflow-y-auto px-2 pb-3">
@@ -380,8 +383,8 @@ export const CodeWorkspacePage = () => {
                   }}
                   className={`group flex w-full items-center gap-2 rounded-[5px] px-2 py-[5px] text-left text-[11.5px] transition-colors ${
                     isActive
-                      ? 'bg-[#8b8aff]/12 text-[#f4f4f2]'
-                      : 'text-[#9ba1a6] hover:bg-white/[0.05] hover:text-[#f4f4f2]'
+                      ? 'bg-[var(--accent)]/12 text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   <span
@@ -391,7 +394,7 @@ export const CodeWorkspacePage = () => {
                     {fm.short}
                   </span>
                   <span className="truncate">{file.name}</span>
-                  {isActive && <Circle className="ml-auto h-1.5 w-1.5 fill-[#a5a4ff] text-[#a5a4ff]" />}
+                  {isActive && <Circle className="ml-auto h-1.5 w-1.5 fill-[var(--accent)] text-[var(--accent)]" />}
                 </button>
               );
             })}
@@ -399,7 +402,7 @@ export const CodeWorkspacePage = () => {
 
           <button
             onClick={handleAddFile}
-            className="flex items-center gap-1.5 border-t border-white/[0.06] px-3 py-2.5 text-[10.5px] text-[#9ba1a6] hover:text-white"
+            className="flex items-center gap-1.5 border-t border-[var(--border-subtle)] px-3 py-2.5 text-[10.5px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           >
             <Plus className="h-3 w-3" /> New file
           </button>
@@ -408,15 +411,15 @@ export const CodeWorkspacePage = () => {
         {/* Editor */}
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Mobile file strip */}
-          <div className="flex gap-1 overflow-x-auto border-b border-white/[0.06] bg-[#101113] px-2 py-1.5 md:hidden">
+          <div className="flex gap-1 overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-1.5 md:hidden">
             {files.map((file, idx) => (
               <button
                 key={`${file.name}-m-${idx}`}
                 onClick={() => setActiveFileIndex(idx)}
                 className={`shrink-0 rounded-[5px] px-2 py-1 font-mono text-[10px] ${
                   idx === activeFileIndex
-                    ? 'bg-white/[0.08] text-white'
-                    : 'text-[#8f959c]'
+                    ? 'bg-[var(--surface-hover)] text-[var(--text-primary)]'
+                    : 'text-[var(--text-muted)]'
                 }`}
               >
                 {file.name}
@@ -425,7 +428,7 @@ export const CodeWorkspacePage = () => {
           </div>
 
           {/* Tabs */}
-          <div className="hidden h-9 shrink-0 items-stretch overflow-x-auto border-b border-white/[0.07] bg-[#0f1011] md:flex">
+          <div className="hidden h-9 shrink-0 items-stretch overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] md:flex">
             {files.map((file, idx) => {
               const fm = fileMeta(file.name);
               const isActive = idx === activeFileIndex;
@@ -433,29 +436,29 @@ export const CodeWorkspacePage = () => {
                 <button
                   key={`tab-${file.name}-${idx}`}
                   onClick={() => setActiveFileIndex(idx)}
-                  className={`group relative flex shrink-0 items-center gap-2 border-r border-white/[0.06] px-3.5 text-[11px] transition-colors ${
+                  className={`group relative flex shrink-0 items-center gap-2 border-r border-[var(--border-subtle)] px-3.5 text-[11px] transition-colors ${
                     isActive
-                      ? 'bg-[#0b0c0e] text-[#f4f4f2]'
-                      : 'text-[#8f959c] hover:bg-white/[0.03] hover:text-[#c3c7cc]'
+                      ? 'bg-[var(--canvas)] text-[var(--text-primary)]'
+                      : 'text-[var(--text-muted)] hover:bg-[var(--surface-raised)] hover:text-[var(--text-secondary)]'
                   }`}
                 >
                   <span className="font-mono text-[8px] font-bold" style={{ color: fm.color }}>
                     {fm.short}
                   </span>
                   {file.name}
-                  {isActive && <span className="absolute inset-x-0 top-0 h-[2px] bg-[#8b8aff]" />}
+                  {isActive && <span className="absolute inset-x-0 top-0 h-[2px] bg-[var(--accent)]" />}
                 </button>
               );
             })}
           </div>
 
           {/* Breadcrumb */}
-          <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-white/[0.05] px-4 font-mono text-[10px] text-[#8f959c]">
+          <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-[var(--border-subtle)] px-4 font-mono text-[10px] text-[var(--text-muted)]">
             <span>project-sprint-alpha</span>
-            <span className="text-[#5c6166]">/</span>
-            <span className="text-[#c3c7cc]">{currentFile.name}</span>
+            <span className="text-[var(--text-muted)]">/</span>
+            <span className="text-[var(--text-secondary)]">{currentFile.name}</span>
             <span className="ml-auto flex items-center gap-1.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#46d98a]" /> Saved
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" /> Saved
             </span>
           </div>
 
@@ -463,7 +466,8 @@ export const CodeWorkspacePage = () => {
             <Editor
               height="100%"
               language={currentFile.language}
-              theme="vs-dark"
+              theme={isDark ? 'converge-palette-dark' : 'converge-palette-light'}
+              onMount={configurePaletteEditor}
               value={currentFile.content}
               onChange={handleContentChange}
               options={{
@@ -482,27 +486,27 @@ export const CodeWorkspacePage = () => {
 
           {/* Output drawer */}
           {isOutputOpen && (
-            <div className="shrink-0 border-t border-white/[0.07] bg-[#0f1011]">
+            <div className="shrink-0 border-t border-[var(--border-subtle)] bg-[var(--surface-raised)]">
               <div className="flex h-8 items-center gap-2 px-3">
-                <Terminal className="h-3 w-3 text-[#8b8aff]" />
-                <span className="font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#c3c7cc]">
+                <Terminal className="h-3 w-3 text-[var(--accent)]" />
+                <span className="font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
                   Output
                 </span>
                 <button
                   onClick={() => setRunOutput([])}
-                  className="ml-auto text-[10px] text-[#8f959c] hover:text-white"
+                  className="ml-auto text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 >
                   Clear
                 </button>
                 <button
                   onClick={() => setIsOutputOpen(false)}
-                  className="text-[10px] text-[#8f959c] hover:text-white"
+                  className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   aria-label="Close output"
                 >
                   ×
                 </button>
               </div>
-              <pre className="max-h-24 overflow-auto whitespace-pre-wrap break-words px-3 pb-3 font-mono text-[10.5px] leading-relaxed text-[#9ba1a6]">
+              <pre className="max-h-24 overflow-auto whitespace-pre-wrap break-words px-3 pb-3 font-mono text-[10.5px] leading-relaxed text-[var(--text-muted)]">
                 {runOutput.length
                   ? runOutput.join('\n')
                   : 'Run a .js or .jsx file to see console output here.'}
@@ -511,7 +515,7 @@ export const CodeWorkspacePage = () => {
           )}
 
           {/* Status bar */}
-          <div className="flex h-6 shrink-0 items-center justify-between gap-3 bg-[#8b8aff] px-3 font-mono text-[9.5px] text-[#0a0b0d]">
+          <div className="flex h-6 shrink-0 items-center justify-between gap-3 bg-[var(--accent)] px-3 font-mono text-[9.5px] text-[var(--on-ink)]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 {isConnected ? <Wifi className="h-2.5 w-2.5" /> : <WifiOff className="h-2.5 w-2.5" />}

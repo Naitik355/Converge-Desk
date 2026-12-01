@@ -291,12 +291,12 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
             required
             autoFocus
             placeholder="Document title, e.g. Technical Architecture Specification"
-            className="min-w-0 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder-slate-500 outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/50"
+            className="min-w-0 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/50"
           />
           <button
             type="submit"
             disabled={creating || !title.trim()}
-            className="inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-strong)] disabled:opacity-50 transition-colors"
+            className="inline-flex items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)] disabled:opacity-50 transition-colors"
           >
             {creating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Create'}
           </button>
@@ -322,7 +322,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search docs..."
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] placeholder-slate-500 outline-none focus:border-[var(--accent)]/80 transition-colors"
+              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-inset)] pl-8 pr-3 py-1.5 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none focus:border-[var(--accent)]/80 transition-colors"
             />
           </div>
 
@@ -361,7 +361,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
                     key={document.id}
                     className={`group relative flex items-center justify-between rounded-[10px] px-3 py-2.5 text-sm transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-[var(--surface-hover)] text-[var(--text-primary)] border border-[var(--accent)]/30 shadow-[0_0_15px_rgba(16,185,129,0.08)]'
+                        ? 'bg-[var(--surface-hover)] text-[var(--text-primary)] border border-[var(--accent)]/30 shadow-[var(--shadow-sm)]'
                         : 'text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] border border-transparent'
                     }`}
                     onClick={() => setSelectedDocument(document)}
@@ -475,7 +475,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
             </div>
           ) : (
             <div className="flex min-h-[420px] flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-inset)] p-8 text-center shadow-[var(--shadow-sm)]">
-              <div className="mb-4 rounded-[var(--radius-card)] bg-[var(--accent-soft)] border border-[var(--accent)]/25 p-4 text-[var(--accent)] shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+              <div className="mb-4 rounded-[var(--radius-card)] bg-[var(--accent-soft)] border border-[var(--accent)]/25 p-4 text-[var(--accent)] shadow-[var(--shadow-sm)]">
                 <FileText className="h-8 w-8" />
               </div>
               <h4 className="text-base font-bold text-[var(--text-primary)]">No document selected</h4>
@@ -495,7 +495,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
                   <button
                     type="button"
                     onClick={() => setShowCreateForm(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-strong)] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)] transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Create blank doc</span>

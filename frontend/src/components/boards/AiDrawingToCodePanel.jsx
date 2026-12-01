@@ -208,7 +208,7 @@ Analyze the attached drawing and generate the appropriate code.`,
     <>
       {/* Backdrop overlay */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[99990] animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[var(--ink)]/60 backdrop-blur-xs z-[99990] animate-in fade-in duration-200"
         onClick={onClose}
         title="Click to dismiss"
       />
@@ -218,7 +218,7 @@ Analyze the attached drawing and generate the appropriate code.`,
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--accent)] text-white shadow-xs">
+            <div className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--accent)] text-[var(--accent-contrast)] shadow-xs">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>

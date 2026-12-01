@@ -27,7 +27,7 @@ export const Button = ({
 
   const variantStyles = {
     primary:
-      'bg-[var(--ink)] text-[var(--on-ink)] hover:bg-[var(--ink-hover)] shadow-[var(--shadow-xs)]',
+      'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)] shadow-[var(--shadow-xs)] hover:-translate-y-px',
     accent:
       'bg-[var(--accent)] text-[var(--accent-contrast)] hover:bg-[var(--accent-strong)] shadow-[var(--shadow-xs)]',
     secondary:
@@ -37,9 +37,9 @@ export const Button = ({
     ghost:
       'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)]',
     danger:
-      'bg-[var(--error)] text-white hover:opacity-90 shadow-[var(--shadow-xs)]',
+      'bg-[var(--error)] text-[var(--accent-contrast)] hover:opacity-90 shadow-[var(--shadow-xs)]',
     success:
-      'bg-[var(--success)] text-white hover:opacity-90 shadow-[var(--shadow-xs)]',
+      'bg-[var(--success)] text-[var(--accent-contrast)] hover:opacity-90 shadow-[var(--shadow-xs)]',
     link:
       'bg-transparent text-[var(--info)] hover:text-[var(--accent)] px-0 h-auto rounded-none underline-offset-4 hover:underline',
   }[variant] || '';
