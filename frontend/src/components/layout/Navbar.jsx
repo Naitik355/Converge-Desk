@@ -71,7 +71,7 @@ export const Navbar = ({ onOpenMobileMenu }) => {
               {meta.parent}
             </span>
             <ChevronRight className="hidden h-3.5 w-3.5 text-[var(--border-strong)] sm:block" />
-            <h1 className="truncate font-display text-[13.5px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+            <h1 className="truncate font-display text-[14px] font-bold tracking-[-0.02em] text-[var(--text-primary)]">
               {meta.title}
             </h1>
           </div>
@@ -81,7 +81,7 @@ export const Navbar = ({ onOpenMobileMenu }) => {
         <div className="hidden flex-1 justify-center lg:flex">
           <button
             onClick={() => setIsSearchOpen(true)}
-            className="group flex h-9 w-full max-w-sm items-center gap-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)] cursor-pointer"
+            className="group flex h-9 w-full max-w-sm items-center gap-2.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3.5 text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface)] cursor-pointer"
           >
             <Search className="h-3.5 w-3.5 shrink-0 group-hover:text-[var(--accent)] transition-colors" />
             <span className="flex-1 text-left text-[12.5px]">Search workspace…</span>

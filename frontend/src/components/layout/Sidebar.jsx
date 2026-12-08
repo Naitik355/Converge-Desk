@@ -14,6 +14,7 @@ import {
   PanelLeftOpen,
   Plus,
 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 
 const NAV_GROUPS = [
@@ -148,23 +149,31 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, onCloseMobile }) => {
                         isCollapsed ? 'h-9 justify-center' : 'h-9 px-2.5'
                       } ${
                         isActive
-                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-semibold'
+                          ? 'text-[var(--text-primary)] font-semibold'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        {isActive && !isCollapsed && (
-                          <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--accent)]" />
+                        {isActive && (
+                          <motion.span
+                            layoutId="sidebar-active"
+                            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                            className="absolute inset-0 rounded-[8px] bg-[var(--surface-inset)] ring-1 ring-inset ring-[var(--border-subtle)]"
+                          >
+                            {!isCollapsed && (
+                              <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-full bg-[var(--accent)]" />
+                            )}
+                          </motion.span>
                         )}
                         <Icon
-                          className={`h-[17px] w-[17px] shrink-0 ${
+                          className={`relative z-10 h-[17px] w-[17px] shrink-0 ${
                             isActive ? 'text-[var(--accent)]' : 'text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]'
                           }`}
                           strokeWidth={1.9}
                         />
-                        {!isCollapsed && <span className="truncate">{item.name}</span>}
+                        {!isCollapsed && <span className="relative z-10 truncate">{item.name}</span>}
                       </>
                     )}
                   </NavLink>
