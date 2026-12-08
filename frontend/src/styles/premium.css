@@ -1,0 +1,282 @@
+/* ============================================================
+   ConvergeDesk — PREMIUM THEME LAYER (v3 · "Sand & Forest")
+   Warm beige canvas, deep forest brand colour, copper as the
+   rare (~5%) signal colour. Serif display + clean grotesk UI.
+
+   Loaded AFTER index.css; only overrides tokens + adds utilities.
+   Remove the import in main.jsx to revert completely.
+   ============================================================ */
+
+:root {
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Palette: sand beige, deep forest, copper signal */
+:root,
+[data-theme="light"] {
+  --canvas: #f2ece0;
+  --surface: #fffcf6;
+  --surface-raised: #f9f4e9;
+  --surface-inset: #ebe3d2;
+  --surface-hover: #efe8d9;
+  --surface-glass: rgba(250, 245, 234, 0.8);
+
+  --text-primary: #1f1a14;
+  --text-secondary: #4a4237;
+  --text-muted: #7a6f60;
+
+  --border-subtle: rgba(60, 42, 18, 0.11);
+  --border-strong: rgba(60, 42, 18, 0.22);
+  --border-focus: #2e5a43;
+
+  /* Brand: deep forest */
+  --accent: #2e5a43;
+  --accent-strong: #234536;
+  --accent-soft: rgba(46, 90, 67, 0.1);
+  --accent-contrast: #fbf6ea;
+  --ink: #2a4f3b;
+  --ink-hover: #1f3d2e;
+  --on-ink: #fbf6ea;
+  --brand-mark: #2e5a43;
+
+  /* Signal (~5%): copper */
+  --gold: #c27a45;
+  --gold-soft: rgba(194, 122, 69, 0.16);
+
+  /* Deep panels (CTA, auth art, code) */
+  --deep: #1f3a2d;
+  --deep-2: #17291f;
+  --on-deep: #f6efdf;
+
+  --info: #4b6f86;
+  --info-soft: rgba(75, 111, 134, 0.11);
+  --success: #3f7d58;
+  --success-soft: rgba(63, 125, 88, 0.12);
+  --warning: #a8741f;
+  --warning-strong: #c9892f;
+  --warning-soft: rgba(201, 137, 47, 0.14);
+  --error: #b4493b;
+  --error-soft: rgba(180, 73, 59, 0.1);
+
+  --shadow-xs: 0 1px 2px rgba(60, 40, 15, 0.07);
+  --shadow-sm: 0 1px 2px rgba(60, 40, 15, 0.06), 0 8px 20px -12px rgba(60, 40, 15, 0.2);
+  --shadow-lift: 0 28px 56px -26px rgba(60, 40, 15, 0.4), 0 2px 5px rgba(60, 40, 15, 0.06);
+  --shadow-inset: inset 0 1px 2px rgba(60, 40, 15, 0.08);
+  --shadow-menu: 0 30px 80px -24px rgba(60, 40, 15, 0.5), 0 0 0 1px rgba(60, 40, 15, 0.08);
+  --glow-green: radial-gradient(60% 60% at 50% 50%, rgba(46, 90, 67, 0.18), transparent 70%);
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+}
+
+[data-theme="dark"] {
+  --canvas: #12100d;
+  --surface: #1a1713;
+  --surface-raised: #211d18;
+  --surface-inset: #0e0c0a;
+  --surface-hover: #29241e;
+  --surface-glass: rgba(26, 23, 19, 0.8);
+
+  --text-primary: #f3ebdc;
+  --text-secondary: #cfc4b1;
+  --text-muted: #9a8e7c;
+
+  --border-subtle: rgba(243, 235, 220, 0.09);
+  --border-strong: rgba(243, 235, 220, 0.19);
+  --border-focus: #8dbb9c;
+
+  --accent: #8dbb9c;
+  --accent-strong: #a8d0b5;
+  --accent-soft: rgba(141, 187, 156, 0.14);
+  --accent-contrast: #10170f;
+  --ink: #ede2c8;
+  --ink-hover: #f8eed6;
+  --on-ink: #14110d;
+  --brand-mark: #8dbb9c;
+
+  --gold: #dd9760;
+  --gold-soft: rgba(221, 151, 96, 0.16);
+
+  --deep: #1c3326;
+  --deep-2: #12211a;
+  --on-deep: #f6efdf;
+
+  --info: #8fb2c7;
+  --info-soft: rgba(143, 178, 199, 0.13);
+  --success: #7cc496;
+  --success-soft: rgba(124, 196, 150, 0.12);
+  --warning: #e0b05a;
+  --warning-strong: #ebbf6e;
+  --warning-soft: rgba(224, 176, 90, 0.13);
+  --error: #ee8f80;
+  --error-soft: rgba(238, 143, 128, 0.12);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 22px -14px rgba(0, 0, 0, 0.75);
+  --shadow-lift: 0 30px 56px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(243, 235, 220, 0.05);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-menu: 0 34px 90px -22px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(243, 235, 220, 0.08);
+  --glow-green: radial-gradient(60% 60% at 50% 50%, rgba(141, 187, 156, 0.15), transparent 70%);
+}
+
+/* ---------------- Base ---------------- */
+
+html,
+body { background-color: var(--canvas); }
+body {
+  background-image: radial-gradient(1000px 520px at 50% -14%, var(--accent-soft), transparent 70%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+html { scroll-behavior: smooth; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.035em; }
+
+/* ---------------- Typography ---------------- */
+
+.sx-display-xl,
+.sx-display-l,
+.sx-display-m,
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  text-wrap: balance;
+}
+.sx-display-xl { letter-spacing: -0.04em; line-height: 1; }
+.sx-display-l { letter-spacing: -0.035em; line-height: 1.04; }
+.sx-display-m { letter-spacing: -0.03em; line-height: 1.1; }
+.sx-serif-italic { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--gold); }
+
+.sx-eyebrow { color: var(--accent); font-weight: 700; letter-spacing: 0.16em; }
+.sx-numeral { font-weight: 700; letter-spacing: -0.05em; }
+.sx-gold-text { color: var(--gold); }
+
+/* ---------------- Surfaces ---------------- */
+
+.sx-panel,
+.sx-panel-flush,
+.glass-card,
+.raised-surface,
+.neu-raised {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-xs);
+}
+.glass-card:hover { box-shadow: var(--shadow-sm); border-color: var(--border-strong); }
+.sx-inset,
+.neu-inset {
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.sx-panel-header { background: transparent; }
+
+.glass,
+.glass-nav,
+.sx-menu {
+  background: var(--surface-glass);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-menu);
+}
+
+/* ---------------- App chrome ---------------- */
+
+aside[class*="h-screen"] {
+  background: var(--surface) !important;
+  border-right-color: var(--border-subtle) !important;
+}
+header[class*="backdrop-blur"] {
+  background: var(--surface-glass) !important;
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+div[role="dialog"][aria-modal="true"][class*="rounded"] {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-menu) !important;
+  animation: sx-dialog-in 340ms cubic-bezier(0.22, 1.1, 0.36, 1) both;
+}
+@keyframes sx-dialog-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------------- Fields ---------------- */
+
+.neu-field {
+  background: var(--surface) !important;
+  border-color: var(--border-strong) !important;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.neu-field:hover { border-color: color-mix(in srgb, var(--text-muted) 60%, transparent) !important; }
+.neu-field:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 4px var(--accent-soft) !important;
+}
+/* Roomier fields inside the auth experience */
+.auth-form input.neu-field { height: 3.25rem; font-size: 15px; padding-left: 2.75rem; border-radius: 14px; }
+.auth-form input.neu-field[type="password"],
+.auth-form input.neu-field[type="text"] { padding-right: 2.75rem; }
+.auth-form label { font-size: 13px; }
+
+/* ---------------- Misc ---------------- */
+
+.status-dot-amber { background-color: var(--warning-strong); }
+.sx-hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+}
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--surface-inset) 25%, var(--surface-hover) 50%, var(--surface-inset) 75%);
+  background-size: 200% 100%;
+}
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+.sx-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 75%);
+}
+.sx-hatch {
+  background-image: repeating-linear-gradient(135deg, currentColor 0 1.5px, transparent 1.5px 6px);
+}
+.sx-dots {
+  background-image: radial-gradient(rgba(246, 239, 223, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.sx-spotlight { position: relative; overflow: hidden; }
+.sx-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--gold-soft), transparent 65%);
+}
+.sx-spotlight:hover::before { opacity: 1; }
+
+.tl-container, .excalidraw { --color-background: var(--surface); }
+
+/* Non-selectable marketing + auth surfaces (inputs stay editable/selectable) */
+.no-select, .no-select * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.no-select input, .no-select textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+.no-select img { -webkit-user-drag: none; user-drag: none; }

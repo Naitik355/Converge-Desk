@@ -5,7 +5,9 @@ import { ToastProvider } from './context/ToastContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { AppShell } from './components/layout/AppShell';
 import { DashboardPage } from './pages/DashboardPage';
-import { LandingPage } from './pages/LandingPage';
+import { PremiumLanding as LandingPage } from './pages/PremiumLanding';
+import { MotionProvider } from './motion/MotionProvider';
+import { PageTransition } from './motion/PageTransition';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { BoardViewPage } from './pages/BoardViewPage';
@@ -33,7 +35,9 @@ const HomeRoute = () => {
 
   return isAuthenticated ? (
     <AppShell>
-      <DashboardPage />
+      <PageTransition>
+        <DashboardPage />
+      </PageTransition>
     </AppShell>
   ) : (
     <LandingPage />
@@ -42,6 +46,7 @@ const HomeRoute = () => {
 
 export default function App() {
   return (
+    <MotionProvider>
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
@@ -52,26 +57,26 @@ export default function App() {
 
               {/* Standalone Marketing & Authentication Routes */}
               <Route path="/landing" element={<LandingPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/signup" element={<SignupPage />} />
+              <Route path="/login" element={<PageTransition><LoginPage /></PageTransition>} />
+              <Route path="/signup" element={<PageTransition><SignupPage /></PageTransition>} />
               <Route path="/accept-project-invitation" element={<AcceptProjectInvitationPage />} />
 
               {/* Persistent Shell Layout Routes for Authenticated Users */}
               <Route element={<AppShell />}>
-                <Route path="/dashboard" element={<DashboardPage />} />
-                <Route path="/projects" element={<ProjectsPage />} />
-                <Route path="/projects/:projectId" element={<ProjectDetailPage />} />
+                <Route path="/dashboard" element={<PageTransition><DashboardPage /></PageTransition>} />
+                <Route path="/projects" element={<PageTransition><ProjectsPage /></PageTransition>} />
+                <Route path="/projects/:projectId" element={<PageTransition><ProjectDetailPage /></PageTransition>} />
                 <Route
                   path="/projects/:projectId/boards/:boardId"
                   element={<BoardViewPage />}
                 />
-                <Route path="/tasks" element={<TasksPage />} />
-                <Route path="/documents" element={<DocumentsPage />} />
-                <Route path="/whiteboards" element={<WhiteboardsPage />} />
-                <Route path="/code" element={<CodeWorkspacePage />} />
-                <Route path="/meetings" element={<MeetingsPage />} />
+                <Route path="/tasks" element={<PageTransition><TasksPage /></PageTransition>} />
+                <Route path="/documents" element={<PageTransition><DocumentsPage /></PageTransition>} />
+                <Route path="/whiteboards" element={<PageTransition fadeOnly><WhiteboardsPage /></PageTransition>} />
+                <Route path="/code" element={<PageTransition fadeOnly><CodeWorkspacePage /></PageTransition>} />
+                <Route path="/meetings" element={<PageTransition fadeOnly><MeetingsPage /></PageTransition>} />
                 <Route path="/collaborative-editor-test" element={<DocumentsPage />} />
-                <Route path="/settings" element={<SettingsPage />} />
+                <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
             </Routes>
@@ -79,5 +84,6 @@ export default function App() {
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
+    </MotionProvider>
   );
 }

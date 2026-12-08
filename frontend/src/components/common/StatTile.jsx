@@ -1,7 +1,8 @@
 import React from 'react';
-import { CountUp } from './Motion';
+import { motion } from 'framer-motion';
+import { AnimatedNumber } from '../../motion/AnimatedNumber';
 
-export const StatTile = ({ label, value, hint, icon: Icon, accent = 'default', suffix = '' }) => {
+export const StatTile = ({ label, value, hint, icon: Icon, accent = 'default' }) => {
   const accentStyles = {
     default: 'text-[var(--text-primary)]',
     accent: 'text-[var(--accent)]',
@@ -12,17 +13,23 @@ export const StatTile = ({ label, value, hint, icon: Icon, accent = 'default', s
   }[accent];
 
   return (
-    <div className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)] p-4">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-[13px] font-medium text-[var(--text-secondary)]">{label}</p>
+    <motion.div
+      whileHover={{ y: -3 }}
+      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+      className="group relative overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)] p-4 sm:p-5 shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-lift)] transition-[box-shadow,border-color]"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <p className="sx-eyebrow leading-4">{label}</p>
         {Icon && (
-          <Icon className="h-4 w-4 shrink-0 text-[var(--text-muted)]" strokeWidth={1.65} />
+          <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--surface-inset)] text-[var(--text-muted)] group-hover:text-[var(--accent)] transition-colors">
+            <Icon className="h-3.5 w-3.5" />
+          </span>
         )}
       </div>
-      <p className={`mt-3 font-mono text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums ${accentStyles}`}>
-        {typeof value === 'number' ? <CountUp value={value} suffix={suffix} /> : value}
+      <p className={`mt-3 sx-numeral ${accentStyles}`}>
+        <AnimatedNumber value={value} />
       </p>
-      {hint && <p className="mt-2 text-[12px] text-[var(--text-muted)]">{hint}</p>}
-    </div>
+      {hint && <p className="mt-1.5 text-[11.5px] text-[var(--text-muted)]">{hint}</p>}
+    </motion.div>
   );
 };
