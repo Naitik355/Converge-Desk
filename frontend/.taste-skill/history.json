@@ -1,0 +1,20 @@
+{
+ "palettes": [
+  "mint-pink-accounts"
+ ],
+ "types": [
+  "manrope"
+ ],
+ "dealt": [
+  "manrope",
+  "onest",
+  "funnel"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-04T10:23:39.536Z",
+   "seed": "2dd42332"
+  }
+ ]
+}

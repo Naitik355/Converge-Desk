@@ -9,6 +9,8 @@ from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.core import signing
 from io import BytesIO
 from zipfile import ZIP_DEFLATED,ZipFile
 from .models import Membership, ProjectCodeFile
@@ -273,6 +275,80 @@ def project_code_file_detail(request, project_id, file_id):
 #         f'attachment; filename="project-{project_id}.zip"'
 #     )
 #     return response
+
+@login_required
+@require_http_methods(["GET"])
+def project_code_file_collab_token(request, project_id, file_id):
+    """Signed token the browser hands to the Hocuspocus server for a code file."""
+
+    get_object_or_404(Membership, project_id=project_id, user=request.user)
+    item = get_object_or_404(
+        ProjectCodeFile,
+        id=file_id,
+        projects_id=project_id,
+    )
+
+    token = signing.dumps(
+        {
+            "file_id": item.id,
+            "project_id": item.projects_id,
+            "user_id": request.user.id,
+            "username": request.user.username,
+        },
+        salt="collab-token",
+    )
+
+    return JsonResponse({
+        "token": token,
+        "file_id": item.id,
+        "project_id": item.projects_id,
+        "user_id": request.user.id,
+        "username": request.user.username,
+    })
+
+
+@csrf_exempt
+@require_http_methods(["GET"])
+def code_file_collaboration_authorization(request, pk):
+    """Called by the Hocuspocus server during onAuthenticate for a code file."""
+
+    user = None
+
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        raw_token = auth_header[7:].strip()
+        try:
+            payload = signing.loads(raw_token, max_age=86400, salt="collab-token")
+            token_file_id = payload.get("file_id")
+            if token_file_id and int(token_file_id) == int(pk):
+                user = User.objects.filter(id=payload.get("user_id")).first()
+        except (signing.BadSignature, signing.SignatureExpired, ValueError, TypeError):
+            user = None
+
+    if user is None and request.user.is_authenticated:
+        user = request.user
+
+    if user is None:
+        return JsonResponse({"error": "Authentication required"}, status=401)
+
+    item = ProjectCodeFile.objects.filter(id=pk).first()
+    if item is None:
+        return JsonResponse({"error": "File not found"}, status=404)
+
+    if not Membership.objects.filter(
+        project_id=item.projects_id,
+        user=user,
+    ).exists():
+        return JsonResponse({"error": "File access denied"}, status=403)
+
+    return JsonResponse({
+        "authorized": True,
+        "file_id": item.id,
+        "project_id": item.projects_id,
+        "user_id": user.id,
+        "username": user.username,
+    })
+
 
 @login_required
 @require_http_methods(["GET"])

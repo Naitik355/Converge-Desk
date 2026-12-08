@@ -228,6 +228,58 @@ def document_collab_token(request, pk):
     })
 
 
+@login_required
+@require_http_methods(["GET"])
+def code_workspace_collab_token(request):
+    """Signed token the browser hands to the Hocuspocus server for a code room."""
+
+    token = signing.dumps(
+        {
+            "scope": "code-workspace",
+            "user_id": request.user.id,
+            "username": request.user.username,
+        },
+        salt="collab-token",
+    )
+
+    return JsonResponse({
+        "token": token,
+        "user_id": request.user.id,
+        "username": request.user.username,
+    })
+
+
+@csrf_exempt
+@require_http_methods(["GET"])
+def code_workspace_collaboration_authorization(request, room):
+    """Called by the Hocuspocus server during onAuthenticate for a code room."""
+
+    user = None
+
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        raw_token = auth_header[7:].strip()
+        try:
+            payload = signing.loads(raw_token, max_age=86400, salt="collab-token")
+            if payload.get("scope") == "code-workspace":
+                user = User.objects.filter(id=payload.get("user_id")).first()
+        except (signing.BadSignature, signing.SignatureExpired, ValueError, TypeError):
+            user = None
+
+    if user is None and request.user.is_authenticated:
+        user = request.user
+
+    if user is None:
+        return JsonResponse({"error": "Authentication required"}, status=401)
+
+    return JsonResponse({
+        "authorized": True,
+        "room": room,
+        "user_id": user.id,
+        "username": user.username,
+    })
+
+
 @csrf_exempt
 @require_http_methods(["GET"])
 def collaboration_authorization(request, pk):

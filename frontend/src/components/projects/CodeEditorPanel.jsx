@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useToast } from '../../context/ToastContext';
+import { useAuth } from '../../context/AuthContext';
+import { useHocuspocusMonaco } from '../../hooks/useHocuspocusMonaco';
 import {
   formatRunOutput,
   isJudge0Runnable,
@@ -25,6 +27,7 @@ import {
 import {
   createProjectCodeFile,
   getProjectCodeFile,
+  getProjectCodeFileCollabToken,
   getProjectCodeFiles,
   saveProjectCodeFile,
   renameProjectCodeFile,
@@ -105,12 +108,34 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
   const [runOutput, setRunOutput] = useState([]);
   const [running, setRunning] = useState(false);
   const { success, error: toastError } = useToast();
+  const { user } = useAuth();
   const [expandedFolders, setExpandedFolders] = useState({});
+  const [editorHost, setEditorHost] = useState(null);
 
   const dirty = content !== savedContent;
+  const selectedFileId = selectedFile?.id;
   const selectedFileRef = useRef(null);
   const dirtyRef = useRef(false);
   const syncingRef = useRef(false);
+
+  const collabTokenFactory = useCallback(() => {
+    if (!selectedFileId) return Promise.reject(new Error('No file selected'));
+    return getProjectCodeFileCollabToken(projectId, selectedFileId).then(
+      (result) => result.token
+    );
+  }, [projectId, selectedFileId]);
+
+  const collaboration = useHocuspocusMonaco({
+    editor: editorHost?.editor,
+    editorFileId: editorHost?.fileId,
+    fileId: selectedFileId,
+    roomName: selectedFile ? `convergedesk-codefile-${selectedFile.id}` : null,
+    tokenFactory: collabTokenFactory,
+    initialContent: savedContent,
+    onContentChange: setContent,
+    userName: user?.username || user?.first_name,
+    enabled: Boolean(selectedFile),
+  });
 
   useEffect(() => {
     selectedFileRef.current = selectedFile;
@@ -185,6 +210,19 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
     // Load once for each project.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId]);
+
+  const handleEditorMount = useCallback(
+    (editor) => {
+      setEditorHost({ editor, fileId: selectedFileId ?? null });
+    },
+    [selectedFileId]
+  );
+
+  const handleEditorChange = (value) => {
+    const next = value ?? '';
+    if (!collaboration.applyLocalChange(next)) return;
+    setContent(next);
+  };
 
   const openFile = async (file) => {
     if (dirty && !window.confirm('Discard your unsaved changes and open another file?')) return;
@@ -482,7 +520,8 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
     try {
       const result = await getProjectCodeFile(projectId, selectedFile.id);
       setSelectedFile(result.file);
-      setContent(result.content);
+      // The live Yjs document is the source of truth for the editor; only
+      // refresh the saved baseline and version so a retry can succeed.
       setSavedContent(result.content);
       setVersion(result.file.version);
       setConflict(false);
@@ -564,17 +603,41 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
               {selectedFile?.path || 'Select a file'}
               {dirty && <span className="ml-2 text-[var(--warning)]">● Unsaved</span>}
             </div>
-            {selectedFile && <span className="shrink-0 text-[12px] text-[var(--text-muted)]">{canEdit ? 'Editable' : 'Read only'}</span>}
+            {selectedFile && (
+              <div className="flex shrink-0 items-center gap-3">
+                <span
+                  className={`text-[12px] ${
+                    collaboration.status === 'connected'
+                      ? 'text-[var(--success)]'
+                      : 'text-[var(--text-muted)]'
+                  }`}
+                  title={
+                    collaboration.status === 'connected'
+                      ? `${collaboration.peerCount} collaborator(s) in this file`
+                      : 'Live collaboration is not connected'
+                  }
+                >
+                  {collaboration.status === 'connected'
+                    ? `Live · ${collaboration.peerCount}`
+                    : 'Offline'}
+                </span>
+                <span className="text-[12px] text-[var(--text-muted)]">
+                  {canEdit ? 'Editable' : 'Read only'}
+                </span>
+              </div>
+            )}
           </div>
           {selectedFile ? (
             <div className="relative">
               {opening && <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--surface-inset)]/80"><Loader2 className="h-6 w-6 animate-spin text-[var(--accent)]" /></div>}
               <Editor
+                key={selectedFile.id}
                 height="62vh"
                 language={language}
                 theme="vs-dark"
-                value={content}
-                onChange={(value) => setContent(value ?? '')}
+                defaultValue={content}
+                onMount={handleEditorMount}
+                onChange={handleEditorChange}
                 options={{
                   readOnly: !canEdit,
                   minimap: { enabled: false },

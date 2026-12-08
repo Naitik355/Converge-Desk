@@ -33,3 +33,7 @@ export async function deleteDocument(documentId) {
 export async function getDocumentCollabToken(documentId) {
   return request(`/projects/documents/${documentId}/token/`);
 }
+
+export async function getCodeWorkspaceCollabToken() {
+  return request('/collaboration/code/token/');
+}

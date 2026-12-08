@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import Editor from '@monaco-editor/react';
 import * as Y from 'yjs';
-import { WebsocketProvider } from 'y-websocket';
+import { HocuspocusProvider } from '@hocuspocus/provider';
 import {
   Files,
   Play,
@@ -11,7 +11,6 @@ import {
   Plus,
   Wifi,
   WifiOff,
-  FileCode2,
   ChevronDown,
   PanelBottom,
   Users,
@@ -21,6 +20,9 @@ import {
 import { Button } from '../components/common/Button';
 import { useToast } from '../context/ToastContext';
 import { formatRunOutput, isJudge0Runnable, runCode } from '../api/codeExecution';
+import { getCodeWorkspaceCollabToken } from '../api/documents';
+import { useAuth } from '../context/AuthContext';
+import { diffText } from '../utils/collabText';
 
 const initialFiles = [
   {
@@ -87,6 +89,15 @@ function loadSavedFiles() {
   return initialFiles;
 }
 
+const codeRoomSlug = (name) => {
+  const slug = name
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return slug || 'untitled';
+};
+
 const fileMeta = (name) => {
   const ext = name.split('.').pop()?.toLowerCase();
   if (ext === 'jsx' || ext === 'js')
@@ -110,13 +121,23 @@ export const CodeWorkspacePage = () => {
   const [isConnected, setIsConnected] = useState(false);
   const [isOutputOpen, setIsOutputOpen] = useState(true);
   const [isExplorerOpen, setIsExplorerOpen] = useState(false);
+  const [peerCount, setPeerCount] = useState(0);
+  const [editorVersion, setEditorVersion] = useState(0);
   const yTextRef = useRef(null);
+  const providerRef = useRef(null);
+  const editorRef = useRef(null);
+  const editorNameRef = useRef(null);
+  const applyingRemoteRef = useRef(false);
+  const filesRef = useRef(files);
 
   const { success } = useToast();
+  const { user } = useAuth();
   const currentFile = files[activeFileIndex] || files[0];
+  const activeFileName = currentFile?.name;
   const meta = fileMeta(currentFile?.name || '');
 
   useEffect(() => {
+    filesRef.current = files;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(files));
     } catch {
@@ -125,60 +146,157 @@ export const CodeWorkspacePage = () => {
   }, [files]);
 
   useEffect(() => {
-    if (!currentFile) return;
+    const editor = editorRef.current;
+    if (!activeFileName || !editor) return;
+    // The Monaco instance may still belong to the previous file for one render.
+    if (editorNameRef.current !== activeFileName) return;
+    if (!editor.getModel()) return;
+
+    let disposed = false;
     const ydoc = new Y.Doc();
-    const provider = new WebsocketProvider(
-      'ws://localhost:1234',
-      `convergedesk-project-${currentFile.name}`,
-      ydoc
-    );
+    const wsUrl = import.meta.env.VITE_COLLAB_WS_URL || 'ws://localhost:1234';
+    const provider = new HocuspocusProvider({
+      url: wsUrl,
+      name: `convergedesk-code-${codeRoomSlug(activeFileName)}`,
+      document: ydoc,
+      token: async () => {
+        const { token } = await getCodeWorkspaceCollabToken();
+        return token;
+      },
+    });
+    providerRef.current = provider;
+
     const ytext = ydoc.getText('content');
     yTextRef.current = ytext;
-    if (ytext.length === 0 && currentFile.content) {
-      ydoc.transact(() => {
-        ytext.insert(0, currentFile.content);
-      });
-    }
-    const syncContent = () => {
+    let seeded = false;
+
+    const applyTextToEditor = (nextText) => {
+      const model = editor.getModel();
+      if (!model || disposed) return;
+      const currentText = model.getValue();
+      if (currentText === nextText) return;
+
+      const { start, removed, inserted } = diffText(currentText, nextText);
+      const startPosition = model.getPositionAt(start);
+      const endPosition = model.getPositionAt(start + removed);
+
+      applyingRemoteRef.current = true;
+      try {
+        model.applyEdits([
+          {
+            range: {
+              startLineNumber: startPosition.lineNumber,
+              startColumn: startPosition.column,
+              endLineNumber: endPosition.lineNumber,
+              endColumn: endPosition.column,
+            },
+            text: inserted,
+            forceMoveMarkers: true,
+          },
+        ]);
+      } finally {
+        applyingRemoteRef.current = false;
+      }
+    };
+
+    const publishText = () => {
       const sharedContent = ytext.toString();
       setFiles((previousFiles) =>
         previousFiles.map((file) =>
-          file.name === currentFile.name ? { ...file, content: sharedContent } : file
+          file.name === activeFileName
+            ? { ...file, content: sharedContent }
+            : file
         )
       );
+      applyTextToEditor(sharedContent);
     };
-    ytext.observe(syncContent);
-    const handleStatus = ({ status }) => setIsConnected(status === 'connected');
+
+    const seedWorkspace = () => {
+      if (seeded || disposed) return;
+      seeded = true;
+      const storedContent = filesRef.current.find(
+        (file) => file.name === activeFileName
+      )?.content;
+      if (ytext.length === 0 && storedContent) {
+        ydoc.transact(() => {
+          ytext.insert(0, storedContent);
+        });
+      }
+      publishText();
+    };
+
+    ytext.observe(publishText);
+
+    const handleStatus = ({ status }) => {
+      if (!disposed) setIsConnected(status === 'connected');
+    };
+    const handleSynced = ({ state }) => {
+      if (!disposed && state) seedWorkspace();
+    };
+    const handleAuthFailed = () => {
+      if (!disposed) setIsConnected(false);
+    };
+    const handleAwareness = () => {
+      if (disposed) return;
+      let peers = 0;
+      provider.awareness.getStates().forEach((state) => {
+        if (state?.user) peers += 1;
+      });
+      setPeerCount(peers);
+    };
+
     provider.on('status', handleStatus);
-    syncContent();
+    provider.on('synced', handleSynced);
+    provider.on('authenticationFailed', handleAuthFailed);
+    provider.awareness.on('change', handleAwareness);
+    provider.awareness.setLocalStateField('user', {
+      name: user?.username || user?.first_name || 'Collaborator',
+    });
+
     return () => {
-      ytext.unobserve(syncContent);
+      disposed = true;
+      ytext.unobserve(publishText);
+      provider.awareness.off('change', handleAwareness);
       provider.off('status', handleStatus);
+      provider.off('synced', handleSynced);
+      provider.off('authenticationFailed', handleAuthFailed);
       provider.destroy();
       ydoc.destroy();
-      yTextRef.current = null;
+      if (providerRef.current === provider) providerRef.current = null;
+      if (yTextRef.current === ytext) yTextRef.current = null;
       setIsConnected(false);
+      setPeerCount(0);
     };
-  }, [currentFile?.name]);
+  }, [activeFileName, editorVersion, user]);
+
+  const handleEditorMount = (editor) => {
+    editorRef.current = editor;
+    editorNameRef.current = activeFileName || null;
+    setEditorVersion((version) => version + 1);
+  };
 
   const handleContentChange = (newContent) => {
     if (newContent === undefined) return;
+    if (applyingRemoteRef.current) return;
+
     const ytext = yTextRef.current;
-    if (ytext) {
-      const currentSharedContent = ytext.toString();
-      if (currentSharedContent !== newContent) {
-        ytext.doc.transact(() => {
-          ytext.delete(0, ytext.length);
-          if (newContent.length > 0) ytext.insert(0, newContent);
-        });
-      }
-    } else {
+    if (!ytext) {
       setFiles((previousFiles) =>
         previousFiles.map((file, index) =>
           index === activeFileIndex ? { ...file, content: newContent } : file
         )
       );
+      return;
     }
+
+    const sharedContent = ytext.toString();
+    if (sharedContent === newContent) return;
+
+    const { start, removed, inserted } = diffText(sharedContent, newContent);
+    ytext.doc.transact(() => {
+      if (removed > 0) ytext.delete(start, removed);
+      if (inserted) ytext.insert(start, inserted);
+    });
   };
 
   const handleRunCode = async () => {
@@ -320,7 +438,7 @@ export const CodeWorkspacePage = () => {
 
         <div className="flex items-center gap-1">
           <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2 py-1 text-[11px] text-[#9ba1a6] sm:flex">
-            <Users className="h-3 w-3" /> 2 peers
+            <Users className="h-3 w-3" /> {peerCount} {peerCount === 1 ? 'peer' : 'peers'}
           </span>
           <Button
             size="sm"
@@ -495,10 +613,13 @@ export const CodeWorkspacePage = () => {
 
           <div className="min-h-0 flex-1">
             <Editor
+              key={currentFile.name}
+              path={currentFile.name}
               height="100%"
               language={currentFile.language}
               theme="vs-dark"
-              value={currentFile.content}
+              defaultValue={currentFile.content}
+              onMount={handleEditorMount}
               onChange={handleContentChange}
               options={{
                 minimap: { enabled: false },

@@ -16,6 +16,10 @@ export async function getProjectCodeFile(projectId, fileId) {
   return request(`/projects/${projectId}/code-files/${fileId}/`);
 }
 
+export async function getProjectCodeFileCollabToken(projectId, fileId) {
+  return request(`/projects/${projectId}/code-files/${fileId}/token/`);
+}
+
 export async function saveProjectCodeFile(projectId, fileId, content, version) {
   return request(`/projects/${projectId}/code-files/${fileId}/`, {
     method: 'PUT',

@@ -30,6 +30,20 @@ const ROOMS = [
     table: "board_boardcollaborationstate",
     column: "board_id",
   },
+  {
+    kind: "code",
+    pattern: /^convergedesk-code-(.+)$/,
+    resource: "code",
+    table: "projects_codeworkspacestate",
+    column: "room",
+  },
+  {
+    kind: "codefile",
+    pattern: /^convergedesk-codefile-(\d+)$/,
+    resource: "code-files",
+    table: "projects_projectcodefilestate",
+    column: "file_id",
+  },
 ];
 
 function resolveRoom(documentName) {

@@ -1,0 +1,1552 @@
+{
+ "start": "2026-12-04T10:23:28.988Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-04T10:30:10.661Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 61,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T10:33:57.329Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 37,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-04T10:37:25.267Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 32,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "software",
+  "category": "collaborative engineering workspace",
+  "primary": "Start free workspace",
+  "rounds": 3,
+  "start": "2026-12-04T10:23:28.988Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "55f72b33706364ac:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "55f72b33706364ac",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "overlap-text",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(1) \"Engines\"",
+    "msg": "lies over the text \"Whiteboards\" (div.footer__col.span-2:nth-of-type(3) > a:nth-of-type(3))",
+    "fix": "move the box off the text (or the text off the box)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "overlap-text"
+    ],
+    "wheres": [
+     "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(1) \"Engines\""
+    ]
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Updated\"",
+    "msg": "cut 8px at the right by the overflow of div.wrap > div.panel.panel--flush > div.stage > div.ui.ui-panel",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cut-text"
+    ],
+    "wheres": [
+     "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Updated\""
+    ]
+   },
+   {
+    "check": "button-styles",
+    "where": "(one screen)",
+    "msg": "3 button styles on one screen: pill, fill #1f6b3a (\"Start free workspace\"); soft, fill #ffffff (\"Q Quill + Yjs\", in a mock); pill, fill gradient, outline #1f6a3a (\"C ConvergeDesk\", in a mock); the odd one out: \"C ConvergeDesk\"",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "button-styles"
+    ],
+    "wheres": [
+     "(one screen)"
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "h1#hero-h \"Collaborative workspace for teams\"",
+    "msg": "the 2 lines of this heading start at 559, 411px: a headline broken across columns, read in a zigzag",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "h1#hero-h \"Collaborative workspace for teams\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#modules / section#faq",
+    "msg": "513px between these sections, +69% against the median 304px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#modules / section#faq"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".focus\\:outline-none:focus",
+    "msg": "\".focus\\:outline-none:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".focus\\:outline-none:focus"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus",
+    "msg": "\".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".action-widget .monaco-list:focus::before",
+    "msg": "\".action-widget .monaco-list:focus::before\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".action-widget .monaco-list:focus::before"
+    ]
+   },
+   {
+    "check": "focus-ring",
+    "where": ".monaco-editor .rename-box .rename-input:focus",
+    "msg": "\".monaco-editor .rename-box .rename-input:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+    "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-ring"
+    ],
+    "wheres": [
+     ".monaco-editor .rename-box .rename-input:focus"
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "section#modules / section#faq",
+    "msg": "671px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "section#modules / section#faq"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Skip to contentConvergeDeskWorkspaceWork\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Skip to contentConvergeDeskWorkspaceWork\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldrawEExcalid\"",
+    "msg": "a box runs 869-1388px, outside the container lines of section 5 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldrawEExcalid\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\"",
+    "msg": "\"Pause animation\" runs 1344-1376px, outside the container lines of section 5 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+    "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.d-win__body > div.inbox > div.t:nth-of-type(2) > span \"specs/realtime-sync.md\"",
+    "msg": "3 text blocks start on a left line at x 338, 258px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"System topology canvas\", \"CollaborativeEditor.jsx\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.d-win__body > div.inbox > div.t:nth-of-type(2) > span \"specs/realtime-sync.md\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DCDocumentsLivespecs/realtime-sync.md\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DCDocumentsLivespecs/realtime-sync.md\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"WBWhiteboards2mSystem topology canvas\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"WBWhiteboards2mSystem topology canvas\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"CDCode5mCollaborativeEditor.jsx\"",
+    "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"CDCode5mCollaborativeEditor.jsx\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\"",
+    "msg": "\"Pause animation\" ends at 1376px, past the container's right line at 1360px (SR-7)",
+    "fix": "end it at the container's right line",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\""
+    ]
+   },
+   {
+    "check": "split-pair",
+    "where": "section#faq > div.wrap > div.grid.grid--top \"How does real-time document editing work\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 869, the first split's at 732; its right column starts at x 869, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "split-pair"
+    ],
+    "wheres": [
+     "section#faq > div.wrap > div.grid.grid--top \"How does real-time document editing work\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\"",
+    "msg": "runs 4px off the right side of the screen",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\""
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "(the page)",
+    "msg": "the page is 394px wide on a 390px screen and scrolls sideways",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "off-viewport",
+    "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\"",
+    "msg": "at 320px wide it runs 4px past the screen's right edge (the page is 324px wide and scrolls sideways)",
+    "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-viewport"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\""
+    ]
+   },
+   {
+    "check": "spill",
+    "where": "#faq div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldraw\"",
+    "msg": "x 868.7 to 1388, the page runs 80 to 1360",
+    "fix": "keep it inside the .wrap; nothing past the right edge",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "spill"
+    ],
+    "wheres": [
+     "#faq div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldraw\""
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#faq section.section \"Architecture and setup questions\"",
+    "msg": "its content fills 47% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#faq section.section \"Architecture and setup questions\""
+    ]
+   },
+   {
+    "check": "bleed-one-side",
+    "where": "#faq div.panel.panel--flush \"CQTEMLT\"",
+    "msg": "runs from x 52 out to the right viewport edge; the left side stays at 24",
+    "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "bleed-one-side"
+    ],
+    "wheres": [
+     "#faq div.panel.panel--flush \"CQTEMLT\""
+    ]
+   },
+   {
+    "check": "edge-right",
+    "where": "nav actions",
+    "msg": "end at x 221.1, the page's right line is 366",
+    "fix": "end it on the .wrap right line",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "edge-right"
+    ],
+    "wheres": [
+     "nav actions"
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \"",
+    "msg": "844px tall; one screen under the nav is 853px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short"
+    ],
+    "wheres": [
+     "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \""
+    ]
+   },
+   {
+    "check": "screen-short",
+    "where": "#workspace section.section \"Every project artifact in one wi\"",
+    "msg": "844px tall; one screen under the nav is 853px",
+    "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-short",
+     "screen-height"
+    ],
+    "wheres": [
+     "#workspace section.section \"Every project artifact in one wi\""
+    ]
+   },
+   {
+    "check": "neighbour-ground",
+    "where": "#workspace section.section \"Every project artifact in one wi\"",
+    "msg": "framed, 9px of #workflow section.section.ground-surface \"From rough sketch to shipped cod\"'s ground shows",
+    "fix": "end the ground with the section",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour-ground"
+    ],
+    "wheres": [
+     "#workspace section.section \"Every project artifact in one wi\""
+    ]
+   },
+   {
+    "check": "screen-height",
+    "where": "#modules section.section.ground-inverse \"Built for real-time collaboratio\"",
+    "msg": "1727px, 2.02 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+    "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "screen-height"
+    ],
+    "wheres": [
+     "#modules section.section.ground-inverse \"Built for real-time collaboratio\""
+    ]
+   },
+   {
+    "check": "hero-fold",
+    "where": "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \"",
+    "msg": "ends at y 844, above the fold (853)",
+    "fix": "the hero fills the first screen alone, its button inside it",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-fold"
+    ],
+    "wheres": [
+     "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \""
+    ]
+   },
+   {
+    "check": "overflow-x",
+    "where": "page",
+    "msg": "the page scrolls sideways",
+    "fix": "remove what scrolls sideways",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "overflow-x"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "assets",
+    "where": "(the page)",
+    "msg": "the data file api/accounts/me/ did not load (404)",
+    "fix": "fix the path, or remove the reference",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__who \"Nischal Mahajan\"",
+    "msg": "shortened with an ellipsis (and 4 more like it: \"specs/realtime-sync.md\", \"boards/system-topology.e\", \"Wire LiveKit picture-in-\", \"src/components/Collabora\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.wrap > div.closing__cta.close--word > div.closing__head > h2 \"Start a shared project workspace\"",
+    "msg": "sits across the edge of a panel behind it",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#workflow \"From rough sketch to shipped code 1. Ske\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#workflow > div.wrap.mo-pc__grid \"From rough sketch to shipped code 1. Ske\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "ui-centre",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__visuals.frame > div.mo-pc__visual:nth-of-type(2) > div.ui.ui-panel \"Release 2.4 spec Real-time document sync\"",
+    "msg": "a fragment meant for the middle sits off the middle of its panel: 1px of ground at the left, 187px at the right (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "centre the fragment (equal side gaps), or anchor it at a corner and cut it by the panel's edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "dark-ground",
+    "where": "section#workflow > div.wrap.mo-pc__grid > div.mo-pc__visuals.frame",
+    "msg": "the ground behind the UI is nearly as light as the UI on it (white on near-white) (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "light the ground behind the UI (a daylight data-fx-palette): at least 3:1 against the card",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "h2#workflow-h \"From rough sketch to shipped code\"",
+    "msg": "\"From rough sketch to shipped code\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Edits documents concurrently\"",
+    "msg": "the card title \"Edits documents concurrently\" names no product, part, place or section (4 card titles like it) (and 3 more like it: \"Sketches systems on shar\", \"Tracks sprint tasks by p\", \"Keeps video huddles dock\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-contrast",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(1) > span.ui-win__st \"Synced\"",
+    "msg": "7 lines of text in drawn mocks read under 4.5:1 (1 colour pair), the worst \"Synced\" in #868686 on #ffffff at 3.64:1",
+    "fix": "lift the mocks' muted text (labels, meta, initials) to 4.5:1 on their own panel, or set it larger",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--centred / section#workspace",
+    "msg": "177px between these sections, -42% against the median 304px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#workflow / section#modules",
+    "msg": "uneven space at the edge of a band: 179px outside its edge, 113px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link \"Sign in\"",
+    "msg": "\"Sign in\" goes to /login, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start free workspace\"",
+    "msg": "\"Start free workspace\" goes to /signup, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(2) > a:nth-of-type(2) \"Projects\"",
+    "msg": "\"Projects\" goes to /projects, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(2) > a:nth-of-type(3) \"Tasks\"",
+    "msg": "\"Tasks\" goes to /tasks, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(3) > a:nth-of-type(2) \"Documents\"",
+    "msg": "\"Documents\" goes to /documents, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(3) > a:nth-of-type(3) \"Whiteboards\"",
+    "msg": "\"Whiteboards\" goes to /whiteboards, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(2) \"Code editor\"",
+    "msg": "\"Code editor\" goes to /code, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(3) \"Meetings\"",
+    "msg": "\"Meetings\" goes to /meetings, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div#root > header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"ConvergeDesk\"",
+    "msg": "\"ConvergeDesk\" opens a section headed \"Collaborative workspace for teams\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(1) > a.nav__link \"Workspace\"",
+    "msg": "\"Workspace\" opens a section headed \"Every project artifact in one window. Specs, canva\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Workflow\"",
+    "msg": "\"Workflow\" opens a section headed \"From rough sketch to shipped code\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Modules\"",
+    "msg": "\"Modules\" opens a section headed \"Built for real-time collaboration. Four engines wo\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Start free workspace\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 2 more like it: \"Start free workspace\", \"Start free workspace\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Architecture and setup questions.\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Architecture and setup q\" 104); 44 words a screen across the page (308 words in 7 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "div#root > header.nav.nav--centre",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-contrast",
+    "where": "div.hero-text > div.hero__c > div.btn-row > a.btn.btn--secondary \"Sign in\"",
+    "msg": "the button \"Sign in\" (#e2e2e2) stands only 1.22:1 off the ground around it: it reads as part of the ground, or as switched off",
+    "fix": "give the button a fill that stands at least 1.5:1 off what is around it, or an outline in the ink",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#faq \"Architecture and setup questions.\"",
+    "msg": "38% of the section is empty: 256px under its last (div.panel.panel--flush), 3% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link:nth-of-type(1) \"sign in\"",
+    "msg": "\"sign in\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary:nth-of-type(2) \"start free workspace\"",
+    "msg": "\"start free workspace\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#faq \"Architecture and setup questions.How doe\"",
+    "msg": "the content fills 48% of the section's height (433 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.mo-pc__grid > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"1. Sketch the architectureMap system flo\"",
+    "msg": "3 text blocks start on a left line at x 106, 26px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"2. Write the shared specEdit Qui\", \"3. Ship in the code workspaceOpe\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui-win__main > ul.ui-win__rows > li.ui-win__row:nth-of-type(3) > span.ui-win__sub \"Wire LiveKit picture-in-picture\"",
+    "msg": "shortened with an ellipsis (and 1 more like it: \"src/components/Collabora\")",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(2) \"const provider = new HocuspocusProvider(\"",
+    "msg": "1 of 2 lines hidden by the overflow of li.mo-pc__step:nth-of-type(3) > div.mo-pc__visual > div.ui.ui-panel > pre.ui-code__pre (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(2) > span.f \"HocuspocusProvider\"",
+    "msg": "cut 37px at the right by the overflow of li.mo-pc__step:nth-of-type(3) > div.mo-pc__visual > div.ui.ui-panel > pre.ui-code__pre (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > pre.ui-code__pre > code > span.ui-code__ln:nth-of-type(3) \"new QuillBinding(ydoc.getText(), quill);\"",
+    "msg": "cut 44px at the right by the overflow of ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > div.mo-pc__visual > div.ui.ui-panel (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cut-text",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(3) > span.ui-check__label \"Wire Excalidraw board sync\"",
+    "msg": "cut 15px at the bottom by the overflow of section#modules > div.wrap > div.grid > article.card.card--row:nth-of-type(3): a fragment run out through its panel's edge",
+    "fix": "give the text room: no overflow clipping a line, no line past its box",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "ui-fit",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > div.mo-pc__visual > div.ui.ui-panel \"JS CollaborativeEditor.jsx Synced const \"",
+    "msg": "its \"HocuspocusProvider\" runs 36px past the fragment's own edge: the fragment is narrower than its content (inside a held section or scroll scene, whose motion --quick does not check)",
+    "fix": "give the fragment the width it needs (its meta.json size), or use a smaller fragment",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "button-styles",
+    "where": "div.wrap > div.closing__cta.close--word > div.closing__head > a.btn.btn--primary \"Start free workspace\"",
+    "msg": "on the phone 2 buttons run the full width of their column, but  \"Start free workspace\" is 224px of 342px: one action in two sizes",
+    "fix": "give every button the same width rule on the phone: all full width, or all at their own width",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#modules \"Built for real-time collaboration. Four \"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stagger",
+    "where": "section#modules > div.wrap > div.grid \"Edits documents concurrently Quill, Yjs,\"",
+    "msg": "4 rows start at 2 different left offsets (+7, +0, +7, +7px)",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#modules / section#faq",
+    "msg": "uneven space at the edge of a band: 92px outside its edge, 48px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.wrap > div.closing__cta.close--word > div.closing__head > a.btn.btn--primary \"Start free workspace\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#workflow \"From rough sketch to shipped code 1. Ske\"",
+    "msg": "4 flat grounds across the page (#f8f8f8 section x3, #eeeeee section, #0a0a0a section, #171717 band x3): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 150,
+   "layout": 8
+  }
+ },
+ "open": [
+  {
+   "check": "overlap-text",
+   "where": "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(1) \"Engines\"",
+   "msg": "lies over the text \"Whiteboards\" (div.footer__col.span-2:nth-of-type(3) > a:nth-of-type(3))",
+   "fix": "move the box off the text (or the text off the box)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "overlap-text"
+   ],
+   "wheres": [
+    "div.footer__dir > div.grid > div.footer__col.span-2:nth-of-type(4) > a:nth-of-type(1) \"Engines\""
+   ]
+  },
+  {
+   "check": "cut-text",
+   "where": "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Updated\"",
+   "msg": "cut 8px at the right by the overflow of div.wrap > div.panel.panel--flush > div.stage > div.ui.ui-panel",
+   "fix": "give the text room: no overflow clipping a line, no line past its box",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cut-text"
+   ],
+   "wheres": [
+    "div.ui-win__body > div.ui-win__main > div.ui-win__cols > span:nth-of-type(4) \"Updated\""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(one screen)",
+   "msg": "3 button styles on one screen: pill, fill #1f6b3a (\"Start free workspace\"); soft, fill #ffffff (\"Q Quill + Yjs\", in a mock); pill, fill gradient, outline #1f6a3a (\"C ConvergeDesk\", in a mock); the odd one out: \"C ConvergeDesk\"",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "button-styles"
+   ],
+   "wheres": [
+    "(one screen)"
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "h1#hero-h \"Collaborative workspace for teams\"",
+   "msg": "the 2 lines of this heading start at 559, 411px: a headline broken across columns, read in a zigzag",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "h1#hero-h \"Collaborative workspace for teams\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#modules / section#faq",
+   "msg": "513px between these sections, +69% against the median 304px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#modules / section#faq"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".focus\\:outline-none:focus",
+   "msg": "\".focus\\:outline-none:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".focus\\:outline-none:focus"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus",
+   "msg": "\".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".monaco-list .monaco-scrollable-element .monaco-tree-sticky-container[tabindex=\"0\"]:focus"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".action-widget .monaco-list:focus::before",
+   "msg": "\".action-widget .monaco-list:focus::before\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".action-widget .monaco-list:focus::before"
+   ]
+  },
+  {
+   "check": "focus-ring",
+   "where": ".monaco-editor .rename-box .rename-input:focus",
+   "msg": "\".monaco-editor .rename-box .rename-input:focus\" in index-SC8shmjS.css removes the focus outline and sets nothing in its place",
+   "fix": "keep the kit's :focus-visible ring, or put a change of the same strength (a 2px line in --action) in the rule that removes it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-ring"
+   ],
+   "wheres": [
+    ".monaco-editor .rename-box .rename-input:focus"
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "section#modules / section#faq",
+   "msg": "671px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+   "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "section#modules / section#faq"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Skip to contentConvergeDeskWorkspaceWork\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Skip to contentConvergeDeskWorkspaceWork\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldrawEExcalid\"",
+   "msg": "a box runs 869-1388px, outside the container lines of section 5 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldrawEExcalid\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\"",
+   "msg": "\"Pause animation\" runs 1344-1376px, outside the container lines of section 5 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+   "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.d-win__body > div.inbox > div.t:nth-of-type(2) > span \"specs/realtime-sync.md\"",
+   "msg": "3 text blocks start on a left line at x 338, 258px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"System topology canvas\", \"CollaborativeEditor.jsx\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.d-win__body > div.inbox > div.t:nth-of-type(2) > span \"specs/realtime-sync.md\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DCDocumentsLivespecs/realtime-sync.md\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(2) \"DCDocumentsLivespecs/realtime-sync.md\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"WBWhiteboards2mSystem topology canvas\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(3) \"WBWhiteboards2mSystem topology canvas\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"CDCode5mCollaborativeEditor.jsx\"",
+   "msg": "a row of 3 items: its first item starts at 298px, the container's left line at 80px; its last item ends at 1141px, the container's right line at 1360px; its items are 30/20/20px tall, not one height (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.ly-piece.d-win > div.d-win__body > div.inbox > div.t:nth-of-type(4) \"CDCode5mCollaborativeEditor.jsx\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\"",
+   "msg": "\"Pause animation\" ends at 1376px, past the container's right line at 1360px (SR-7)",
+   "fix": "end it at the container's right line",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.panel.panel--flush > button.loop-pause.dg-pause \"Pause animation\""
+   ]
+  },
+  {
+   "check": "split-pair",
+   "where": "section#faq > div.wrap > div.grid.grid--top \"How does real-time document editing work\"",
+   "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 869, the first split's at 732; its right column starts at x 869, on none of the split lines 623 (k=5), 732 (k=6), 841 (k=7) (SR-8)",
+   "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "split-pair"
+   ],
+   "wheres": [
+    "section#faq > div.wrap > div.grid.grid--top \"How does real-time document editing work\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\"",
+   "msg": "runs 4px off the right side of the screen",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "section#faq > div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\""
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "(the page)",
+   "msg": "the page is 394px wide on a 390px screen and scrolls sideways",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "off-viewport",
+   "where": "div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\"",
+   "msg": "at 320px wide it runs 4px past the screen's right edge (the page is 324px wide and scrolls sideways)",
+   "fix": "keep it inside the screen at this width: let it shrink, wrap or stack",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-viewport"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.panel.panel--flush \"C Q T E M L T\""
+   ]
+  },
+  {
+   "check": "spill",
+   "where": "#faq div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldraw\"",
+   "msg": "x 868.7 to 1388, the page runs 80 to 1360",
+   "fix": "keep it inside the .wrap; nothing past the right edge",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "spill"
+   ],
+   "wheres": [
+    "#faq div.panel.panel--flush \"CConvergeDeskQQuill + YjsTtldraw\""
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#faq section.section \"Architecture and setup questions\"",
+   "msg": "its content fills 47% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#faq section.section \"Architecture and setup questions\""
+   ]
+  },
+  {
+   "check": "bleed-one-side",
+   "where": "#faq div.panel.panel--flush \"CQTEMLT\"",
+   "msg": "runs from x 52 out to the right viewport edge; the left side stays at 24",
+   "fix": "bleed the visual to both edges or keep it on the .wrap lines",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "bleed-one-side"
+   ],
+   "wheres": [
+    "#faq div.panel.panel--flush \"CQTEMLT\""
+   ]
+  },
+  {
+   "check": "edge-right",
+   "where": "nav actions",
+   "msg": "end at x 221.1, the page's right line is 366",
+   "fix": "end it on the .wrap right line",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "edge-right"
+   ],
+   "wheres": [
+    "nav actions"
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \"",
+   "msg": "844px tall; one screen under the nav is 853px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short"
+   ],
+   "wheres": [
+    "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \""
+   ]
+  },
+  {
+   "check": "screen-short",
+   "where": "#workspace section.section \"Every project artifact in one wi\"",
+   "msg": "844px tall; one screen under the nav is 853px",
+   "fix": "make the section one full screen (--h: 1, layout-v4.md section 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-short",
+    "screen-height"
+   ],
+   "wheres": [
+    "#workspace section.section \"Every project artifact in one wi\""
+   ]
+  },
+  {
+   "check": "neighbour-ground",
+   "where": "#workspace section.section \"Every project artifact in one wi\"",
+   "msg": "framed, 9px of #workflow section.section.ground-surface \"From rough sketch to shipped cod\"'s ground shows",
+   "fix": "end the ground with the section",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour-ground"
+   ],
+   "wheres": [
+    "#workspace section.section \"Every project artifact in one wi\""
+   ]
+  },
+  {
+   "check": "screen-height",
+   "where": "#modules section.section.ground-inverse \"Built for real-time collaboratio\"",
+   "msg": "1727px, 2.02 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills",
+   "fix": "make the section exactly one or two screens (--h: 1 or 2)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "screen-height"
+   ],
+   "wheres": [
+    "#modules section.section.ground-inverse \"Built for real-time collaboratio\""
+   ]
+  },
+  {
+   "check": "hero-fold",
+   "where": "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \"",
+   "msg": "ends at y 844, above the fold (853)",
+   "fix": "the hero fills the first screen alone, its button inside it",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-fold"
+   ],
+   "wheres": [
+    "section.hero.hero--centred section.hero.hero--centred \"ConvergeDesk 2.4Five modules in \""
+   ]
+  },
+  {
+   "check": "overflow-x",
+   "where": "page",
+   "msg": "the page scrolls sideways",
+   "fix": "remove what scrolls sideways",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "overflow-x"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 45,
+ "at": "2026-12-04T10:37:25.268Z",
+ "openTold": true
+}

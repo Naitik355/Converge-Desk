@@ -86,6 +86,20 @@ class CollaborationState(models.Model):
     def __str__(self):
         return f"Collaboration state for document {self.document_id}"
 
+
+class CodeWorkspaceState(models.Model):
+    """Yjs document state for a room on the collaborative code workspace."""
+
+    room = models.CharField(max_length=200, unique=True)
+    state = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "projects_codeworkspacestate"
+
+    def __str__(self):
+        return f"Code workspace state for {self.room}"
+
 def project_code_file_path(instance, filename):
     safe_name = Path(filename).name
     unique_name = f"{uuid.uuid4().hex}_{safe_name}"
@@ -126,6 +140,24 @@ class ProjectCodeFile(models.Model):
 
     def __str__(self):
         return f"{self.projects_id}: {self.relative_path}"
+
+
+class ProjectCodeFileState(models.Model):
+    """Yjs state for a project code file's live collaboration room."""
+
+    file = models.OneToOneField(
+        ProjectCodeFile,
+        on_delete=models.CASCADE,
+        related_name="collaboration_state",
+    )
+    state = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "projects_projectcodefilestate"
+
+    def __str__(self):
+        return f"Collaboration state for code file {self.file_id}"
 
 
 class ProjectMeeting(models.Model):

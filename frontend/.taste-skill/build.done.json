@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "software",
+ "category": "collaborative engineering workspace",
+ "primary": "Start free workspace",
+ "rounds": 3,
+ "start": "2026-12-04T10:23:28.988Z",
+ "by": "gate.mjs --start"
+}

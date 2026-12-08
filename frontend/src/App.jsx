@@ -73,7 +73,7 @@ export default function App() {
                 <Route path="/tasks" element={<PageTransition><TasksPage /></PageTransition>} />
                 <Route path="/documents" element={<PageTransition><DocumentsPage /></PageTransition>} />
                 <Route path="/whiteboards" element={<PageTransition fadeOnly><WhiteboardsPage /></PageTransition>} />
-                <Route path="/code" element={<PageTransition fadeOnly><CodeWorkspacePage /></PageTransition>} />
+                <Route path="/code" element={<PageTransition fadeOnly className="h-full"><CodeWorkspacePage /></PageTransition>} />
                 <Route path="/meetings" element={<PageTransition fadeOnly><MeetingsPage /></PageTransition>} />
                 <Route path="/collaborative-editor-test" element={<DocumentsPage />} />
                 <Route path="/settings" element={<PageTransition><SettingsPage /></PageTransition>} />
