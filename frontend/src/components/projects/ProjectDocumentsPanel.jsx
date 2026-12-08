@@ -226,8 +226,8 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between glass-card p-4">
         <div>
           <div className="flex items-center gap-2">
-            <h3 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">Project documents</h3>
-            <span className="mono-label text-[var(--signal-teal)] bg-[var(--surface-raised)] px-2 py-0.5 rounded border border-[var(--border-subtle)] text-[10px]">
+            <h3 className="font-display text-[16px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">Project documents</h3>
+            <span className="mono-label text-[var(--signal-teal)] bg-[var(--surface-raised)] px-2 py-0.5 rounded border border-[var(--border-subtle)] text-[12px]">
               CRDT LIVE
             </span>
           </div>
@@ -327,11 +327,11 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
           </div>
 
           <div className="flex items-center justify-between px-1 pb-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <span className="text-[12px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               Documents ({filteredDocuments.length})
             </span>
             {canEdit && (
-              <span className="text-[10px] text-[var(--text-muted)]">
+              <span className="text-[12px] text-[var(--text-muted)]">
                 Drag & drop files
               </span>
             )}
@@ -348,7 +348,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
               <p className="text-xs font-medium text-[var(--text-muted)]">
                 {searchQuery ? 'No matching documents' : 'No documents yet'}
               </p>
-              <p className="text-[11px] text-[var(--text-muted)] mt-1">
+              <p className="text-[13px] text-[var(--text-muted)] mt-1">
                 {canEdit ? 'Create or drop a file from your computer.' : 'Documents will appear here.'}
               </p>
             </div>
@@ -381,7 +381,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
                         <p className={`truncate text-xs font-semibold ${isSelected ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)]'}`}>
                           {document.title}
                         </p>
-                        <p className="text-[10px] text-[var(--text-muted)] truncate mt-0.5">
+                        <p className="text-[12px] text-[var(--text-muted)] truncate mt-0.5">
                           {document.created_by_username ? `@${document.created_by_username} • ` : ''}
                           {new Date(document.created_at).toLocaleDateString()}
                         </p>
@@ -413,7 +413,7 @@ export const ProjectDocumentsPanel = ({ projectId, canEdit }) => {
           )}
 
           {/* Local storage upload tip banner */}
-          <div className="mt-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-3 text-[11px] text-[var(--text-muted)] flex items-center justify-between">
+          <div className="mt-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] p-3 text-[13px] text-[var(--text-muted)] flex items-center justify-between">
             <span className="text-[var(--text-muted)]">Import local notes</span>
             <button
               type="button"

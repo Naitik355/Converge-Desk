@@ -101,7 +101,7 @@ export const WhiteboardsPage = () => {
             placeholder="Search canvases or projects…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[12.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+            className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
           />
           {search && (
             <button
@@ -113,7 +113,7 @@ export const WhiteboardsPage = () => {
             </button>
           )}
         </div>
-        <p className="text-[11px] text-[var(--text-muted)]">
+        <p className="text-[13px] text-[var(--text-muted)]">
           New canvases are created inside a project.
         </p>
       </div>
@@ -139,7 +139,7 @@ export const WhiteboardsPage = () => {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filteredBoards.map((board) => (
             <div key={board.id}>
-              <div className="mb-1.5 flex items-center gap-1.5 px-0.5 text-[10.5px] text-[var(--text-muted)]">
+              <div className="mb-1.5 flex items-center gap-1.5 px-0.5 text-[12.5px] text-[var(--text-muted)]">
                 <FolderKanban className="h-3 w-3" />
                 <span className="font-medium text-[var(--text-secondary)]">{board.projectName}</span>
               </div>

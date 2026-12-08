@@ -61,7 +61,7 @@ export const ToastProvider = ({ children }) => {
                 <Icon className="h-3.5 w-3.5" />
               </span>
               <div className="flex-1 min-w-0">
-                <p className="font-display text-[13px] font-semibold text-[var(--text-primary)]">{t.title}</p>
+                <p className="font-display text-[14px] font-semibold text-[var(--text-primary)]">{t.title}</p>
                 {t.message && (
                   <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">{t.message}</p>
                 )}

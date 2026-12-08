@@ -82,7 +82,7 @@ export const SettingsPage = () => {
                 <button
                   key={section.id}
                   onClick={() => scrollTo(section.id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-[7px] px-3 py-2 text-left font-display text-[12px] font-semibold transition-colors ${
+                  className={`flex shrink-0 items-center gap-2 rounded-[7px] px-3 py-2 text-left font-display text-[13.5px] font-semibold transition-colors ${
                     isActive
                       ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                       : 'text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
@@ -96,7 +96,7 @@ export const SettingsPage = () => {
           </nav>
           <div className="mt-3 hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-3.5 lg:block">
             <p className="sx-eyebrow">Environment</p>
-            <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--text-muted)]">
+            <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-muted)]">
               Client settings are stored locally in this browser. Secrets never leave your machine
               except to the service that needs them.
             </p>
@@ -113,7 +113,7 @@ export const SettingsPage = () => {
               bodyClassName="p-5"
               actions={
                 isAuthenticated && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--success)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--success)]">
                     <ShieldCheck className="h-3 w-3" /> Authenticated
                   </span>
                 )
@@ -126,8 +126,8 @@ export const SettingsPage = () => {
                       {(user?.username?.[0] || 'U').toUpperCase()}
                     </span>
                     <div>
-                      <p className="font-display text-[15px] font-semibold">{user.username}</p>
-                      <p className="text-[12px] text-[var(--text-muted)]">{user.email || 'No email set'}</p>
+                      <p className="font-display text-[16px] font-semibold">{user.username}</p>
+                      <p className="text-[13.5px] text-[var(--text-muted)]">{user.email || 'No email set'}</p>
                     </div>
                   </div>
 
@@ -139,7 +139,7 @@ export const SettingsPage = () => {
                     ].map(([label, value]) => (
                       <div key={label} className="bg-[var(--surface-raised)] px-3.5 py-3">
                         <dt className="sx-eyebrow">{label}</dt>
-                        <dd className="mt-1 truncate text-[12px] text-[var(--text-primary)]">{value}</dd>
+                        <dd className="mt-1 truncate text-[13.5px] text-[var(--text-primary)]">{value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -159,7 +159,7 @@ export const SettingsPage = () => {
                   </div>
                 </>
               ) : (
-                <p className="text-[12.5px] text-[var(--text-muted)]">
+                <p className="text-[14px] text-[var(--text-muted)]">
                   No authenticated session active.
                 </p>
               )}
@@ -186,21 +186,21 @@ export const SettingsPage = () => {
             >
               <div className="flex flex-col gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
-                  <p className="font-display text-[12.5px] font-semibold">Backend API</p>
-                  <p className="mt-0.5 truncate font-mono text-[10.5px] text-[var(--text-muted)]">
+                  <p className="font-display text-[14px] font-semibold">Backend API</p>
+                  <p className="mt-0.5 truncate font-mono text-[12.5px] text-[var(--text-muted)]">
                     {API_BASE_URL}
                   </p>
                 </div>
                 {apiStatus === 'checking' ? (
-                  <span className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                  <span className="flex items-center gap-1.5 text-[13px] text-[var(--text-muted)]">
                     <RefreshCw className="h-3.5 w-3.5 animate-spin" /> Checking
                   </span>
                 ) : apiStatus === 'connected' ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--success)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--success)]">
                     <CheckCircle2 className="h-3.5 w-3.5" /> Connected
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--error-soft)] px-2.5 py-1 text-[10.5px] font-semibold text-[var(--error)]">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--error-soft)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--error)]">
                     <XCircle className="h-3.5 w-3.5" /> Disconnected
                   </span>
                 )}
@@ -209,9 +209,9 @@ export const SettingsPage = () => {
               <div className="mt-3 flex items-center justify-between rounded-[10px] border border-[var(--border-subtle)] px-4 py-3">
                 <div className="flex items-center gap-2">
                   <KeyRound className="h-3.5 w-3.5 text-[var(--text-muted)]" />
-                  <span className="text-[12px] text-[var(--text-secondary)]">CSRF token</span>
+                  <span className="text-[13.5px] text-[var(--text-secondary)]">CSRF token</span>
                 </div>
-                <span className="font-mono text-[10.5px] text-[var(--text-muted)]">
+                <span className="font-mono text-[12.5px] text-[var(--text-muted)]">
                   {csrfCookie ? 'Present' : 'Not found'}
                 </span>
               </div>
@@ -237,7 +237,7 @@ export const SettingsPage = () => {
                       value={geminiKey}
                       onChange={(e) => setGeminiKey(e.target.value)}
                       placeholder="AIzaSy…"
-                      className="h-10 flex-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+                      className="h-10 flex-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
                     />
                     <Button
                       size="md"
@@ -250,7 +250,7 @@ export const SettingsPage = () => {
                       Save
                     </Button>
                   </div>
-                  <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                  <p className="mt-1.5 text-[13px] text-[var(--text-muted)]">
                     Used by the draw-to-code assistant to synthesise UI from a canvas.
                   </p>
                 </div>
@@ -265,7 +265,7 @@ export const SettingsPage = () => {
                       value={collabUrl}
                       onChange={(e) => setCollabUrl(e.target.value)}
                       placeholder="http://127.0.0.1:80"
-                      className="h-10 flex-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+                      className="h-10 flex-1 rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 font-mono text-[13.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
                     />
                     <Button
                       size="md"
@@ -278,7 +278,7 @@ export const SettingsPage = () => {
                       Save
                     </Button>
                   </div>
-                  <p className="mt-1.5 text-[11px] text-[var(--text-muted)]">
+                  <p className="mt-1.5 text-[13px] text-[var(--text-muted)]">
                     Endpoint used by documents, canvases and the code workspace.
                   </p>
                 </div>

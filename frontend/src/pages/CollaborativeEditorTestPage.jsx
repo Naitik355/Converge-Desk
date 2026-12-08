@@ -113,7 +113,7 @@ export const CollaborativeEditorTestPage = () => {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">Collaborative Docs Test Room</h2>
-              <span className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] bg-[var(--surface-raised)] px-2 py-0.5 text-[10px] font-mono font-semibold text-[var(--signal-teal)] border border-[var(--border-subtle)]">
+              <span className="inline-flex items-center gap-1 rounded-[var(--btn-radius)] bg-[var(--surface-raised)] px-2 py-0.5 text-[12px] font-mono font-semibold text-[var(--signal-teal)] border border-[var(--border-subtle)]">
                 <Sparkles className="h-2.5 w-2.5" />
                 CRDT MULTIPLAYER
               </span>
@@ -221,7 +221,7 @@ export const CollaborativeEditorTestPage = () => {
                     <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                       {selectedDocument.title}
                     </h3>
-                    <span className="text-[11px] text-[var(--signal-teal)] font-mono bg-[var(--surface-raised)] px-2.5 py-1 rounded-[var(--btn-radius)] border border-[var(--border-subtle)]">
+                    <span className="text-[13px] text-[var(--signal-teal)] font-mono bg-[var(--surface-raised)] px-2.5 py-1 rounded-[var(--btn-radius)] border border-[var(--border-subtle)]">
                       Room: convergedesk-document-{selectedDocument.id}
                     </span>
                   </div>

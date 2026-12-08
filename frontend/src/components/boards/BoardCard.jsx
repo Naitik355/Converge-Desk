@@ -40,7 +40,7 @@ export const BoardCard = ({ board, projectId, onDelete, canEdit = true }) => {
           <path d="M72 44 H120" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
           <path d="M190 46 C170 56 150 60 140 72" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" fill="none" />
         </svg>
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[var(--surface)]/90 px-1.5 py-0.5 text-[9px] font-semibold text-[var(--text-muted)] backdrop-blur">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[var(--surface)]/90 px-1.5 py-0.5 text-[11px] font-semibold text-[var(--text-muted)] backdrop-blur">
           <Users className="h-2.5 w-2.5" /> Live
         </span>
 
@@ -62,7 +62,7 @@ export const BoardCard = ({ board, projectId, onDelete, canEdit = true }) => {
                       setMenuOpen(false);
                       onDelete(board.id);
                     }}
-                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[11.5px] font-medium text-[var(--error)] hover:bg-[var(--error-soft)]"
+                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[13px] font-medium text-[var(--error)] hover:bg-[var(--error-soft)]"
                   >
                     <Trash2 className="h-3 w-3" /> Delete board
                   </button>
@@ -75,14 +75,14 @@ export const BoardCard = ({ board, projectId, onDelete, canEdit = true }) => {
 
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="font-display text-[13px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] line-clamp-1">
+          <h3 className="font-display text-[14px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent)] line-clamp-1">
             {board.title}
           </h3>
           <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
         </div>
 
         <div className="mt-2.5 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-          <span className="min-w-0 flex-1 truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2 py-1 font-mono text-[10px] text-[var(--text-muted)]">
+          <span className="min-w-0 flex-1 truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2 py-1 font-mono text-[12px] text-[var(--text-muted)]">
             {board.room_id}
           </span>
           <button
@@ -94,7 +94,7 @@ export const BoardCard = ({ board, projectId, onDelete, canEdit = true }) => {
           </button>
         </div>
 
-        <p className="mt-3 text-[10.5px] text-[var(--text-muted)]">
+        <p className="mt-3 text-[12.5px] text-[var(--text-muted)]">
           {formattedDate ? `Created ${formattedDate}` : 'Multiplayer canvas'}
         </p>
       </div>

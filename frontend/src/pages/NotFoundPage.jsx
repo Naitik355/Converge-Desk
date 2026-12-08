@@ -13,7 +13,7 @@ export const NotFoundPage = () => {
       </span>
       <p className="sx-eyebrow">Error 404</p>
       <h1 className="mt-2 sx-display-m">This page doesn't exist.</h1>
-      <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--text-muted)]">
+      <p className="mt-2 max-w-sm text-[14px] leading-relaxed text-[var(--text-muted)]">
         The route may have moved, or the workspace it pointed to is no longer available.
       </p>
       <div className="mt-6 flex gap-2">

@@ -42,14 +42,14 @@ export const LoginPage = () => {
       title="Sign in to ConvergeDesk"
       description="Pick up where your team left off — documents, tasks and canvases are waiting."
       footer={
-        <div className="flex flex-col gap-2 text-[12px] text-[var(--text-muted)]">
+        <div className="flex flex-col gap-2 text-[13.5px] text-[var(--text-muted)]">
           <p>
             New to ConvergeDesk?{' '}
             <Link to="/signup" className="font-semibold text-[var(--accent)] hover:underline">
               Create an account
             </Link>
           </p>
-          <Link to="/landing" className="text-[11.5px] hover:text-[var(--text-primary)]">
+          <Link to="/landing" className="text-[13px] hover:text-[var(--text-primary)]">
             ← Back to product overview
           </Link>
         </div>
@@ -64,7 +64,7 @@ export const LoginPage = () => {
             animate={{ opacity: 1, height: 'auto', x: [0, -7, 7, -5, 5, 0] }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.45 }}
-            className="mb-4 overflow-hidden rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] px-3.5 py-3 text-[12.5px] font-medium text-[var(--error)]"
+            className="mb-4 overflow-hidden rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] px-3.5 py-3 text-[14px] font-medium text-[var(--error)]"
           >
             {error}
           </motion.div>

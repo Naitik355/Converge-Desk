@@ -222,10 +222,10 @@ Analyze the attached drawing and generate the appropriate code.`,
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-display text-[13px] font-semibold text-[var(--text-primary)]">
+              <h3 className="font-display text-[14px] font-semibold text-[var(--text-primary)]">
                 Drawing to code
               </h3>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[13px] text-[var(--text-muted)]">
                 Transform whiteboard wireframes into code
               </p>
             </div>
@@ -256,11 +256,11 @@ Analyze the attached drawing and generate the appropriate code.`,
                 <span className="font-semibold text-[var(--accent)]">
                   AI Engine Integration
                 </span>
-                <span className="text-[10px] bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 px-2 py-0.5 rounded-full font-medium">
+                <span className="text-[12px] bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 px-2 py-0.5 rounded-full font-medium">
                   Gemini Vision
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[13px] text-[var(--text-muted)] leading-relaxed">
                 Connect your Google Gemini API key to enable instant diagram-to-code synthesis.
               </p>
             <div className="flex gap-2">
@@ -345,7 +345,7 @@ Analyze the attached drawing and generate the appropriate code.`,
             <AlertCircle className="w-4 h-4 text-[var(--error)] shrink-0 mt-0.5" />
             <div className="space-y-1 flex-1">
               <p className="font-semibold text-[var(--error)]">Generation Notice</p>
-              <p className="text-[11px] leading-relaxed text-[var(--error)]">
+              <p className="text-[13px] leading-relaxed text-[var(--error)]">
                 {errorMessage}
               </p>
               <button
@@ -364,7 +364,7 @@ Analyze the attached drawing and generate the appropriate code.`,
             <div className="flex items-center justify-between px-3 py-2 bg-[var(--surface-inset)] text-[var(--text-secondary)] text-xs border-b border-[var(--border-subtle)]">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[var(--accent)]">Component.jsx</span>
-                <span className="text-[10px] bg-[var(--surface-hover)] text-[var(--text-muted)] px-1.5 py-0.5 rounded">
+                <span className="text-[12px] bg-[var(--surface-hover)] text-[var(--text-muted)] px-1.5 py-0.5 rounded">
                   {targetType}
                 </span>
               </div>

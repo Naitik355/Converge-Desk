@@ -34,11 +34,11 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center p-3">
         <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)]/95 px-3 py-1.5 shadow-[var(--shadow-sm)] backdrop-blur">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-          <span className="font-display text-[10.5px] font-semibold text-[var(--text-secondary)]">
+          <span className="font-display text-[12.5px] font-semibold text-[var(--text-secondary)]">
             Multiplayer canvas
           </span>
           <span className="h-3 w-px bg-[var(--border-subtle)]" />
-          <span className="font-mono text-[10px] text-[var(--text-muted)]">{board.room_id}</span>
+          <span className="font-mono text-[12px] text-[var(--text-muted)]">{board.room_id}</span>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
       </div>
 
       <div className="pointer-events-none absolute bottom-20 left-4 z-10 hidden sm:block">
-        <div className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)]/95 px-3 py-1.5 font-mono text-[10px] text-[var(--text-muted)] shadow-[var(--shadow-sm)] backdrop-blur">
+        <div className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)]/95 px-3 py-1.5 font-mono text-[12px] text-[var(--text-muted)] shadow-[var(--shadow-sm)] backdrop-blur">
           Zoom, draw and move — changes sync live
         </div>
       </div>

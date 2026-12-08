@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 
 export const Modal = ({
@@ -20,12 +21,10 @@ export const Modal = ({
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
 
   const maxWidthStyles = {
     sm: 'max-w-sm',
@@ -37,54 +36,68 @@ export const Modal = ({
   }[maxWidth];
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div
-        className="fixed inset-0 bg-[#0a0b0d]/55 backdrop-blur-[2px] animate-in fade-in duration-150"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 overflow-y-auto">
+          <motion.div
+            className="fixed inset-0 bg-[#080a1c]/55 backdrop-blur-[3px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={onClose}
+            aria-hidden="true"
+          />
 
-      <div className="flex min-h-full items-end justify-center p-0 sm:items-center sm:p-6">
-        <div
-          className={`relative transform overflow-hidden bg-[var(--surface)] text-left shadow-[var(--shadow-menu)] w-full sm:my-8 ${maxWidthStyles} border border-[var(--border-subtle)] rounded-t-[var(--radius-panel)] sm:rounded-[var(--radius-panel)] animate-in fade-in slide-in-from-bottom-2 sm:zoom-in-95 duration-200`}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-        >
-          <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-[var(--border-subtle)]">
-            <div className="min-w-0">
-              {eyebrow && <p className="sx-eyebrow mb-1.5">{eyebrow}</p>}
-              <h3
-                id="modal-title"
-                className="font-display text-[17px] font-semibold tracking-[-0.025em] text-[var(--text-primary)]"
-              >
-                {title}
-              </h3>
-              {description && (
-                <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-                  {description}
-                </p>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={onClose}
-              className="shrink-0 rounded-[var(--radius-control)] p-1.5 -mr-1 -mt-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--surface-hover)] transition-colors"
-              aria-label="Close dialog"
+          <div className="flex min-h-full items-end justify-center p-0 sm:items-center sm:p-6">
+            <motion.div
+              className={`relative w-full overflow-hidden border border-[var(--border-subtle)] bg-[var(--surface)] text-left shadow-[var(--shadow-menu)] sm:my-8 ${maxWidthStyles} rounded-t-[var(--radius-panel)] sm:rounded-[var(--radius-panel)]`}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-title"
+              initial={{ opacity: 0, y: 28, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 32 }}
             >
-              <X className="w-4 h-4" />
-            </button>
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--border-subtle)] px-6 pb-4 pt-5">
+                <div className="min-w-0">
+                  {eyebrow && <p className="sx-eyebrow mb-1.5">{eyebrow}</p>}
+                  <h3
+                    id="modal-title"
+                    className="font-display text-[20px] font-semibold tracking-[-0.025em] text-[var(--text-primary)]"
+                  >
+                    {title}
+                  </h3>
+                  {description && (
+                    <p className="mt-1 text-[14.5px] leading-relaxed text-[var(--text-muted)]">
+                      {description}
+                    </p>
+                  )}
+                </div>
+                <motion.button
+                  type="button"
+                  onClick={onClose}
+                  whileHover={{ rotate: 90 }}
+                  whileTap={{ scale: 0.9 }}
+                  className="-mr-1 -mt-1 shrink-0 cursor-pointer rounded-[var(--radius-control)] p-2 text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+                  aria-label="Close dialog"
+                >
+                  <X className="h-[18px] w-[18px]" />
+                </motion.button>
+              </div>
+
+              <div className="px-6 py-5 text-[var(--text-primary)]">{children}</div>
+
+              {footer && (
+                <div className="flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] bg-[var(--surface-raised)] px-6 py-4">
+                  {footer}
+                </div>
+              )}
+            </motion.div>
           </div>
-
-          <div className="px-6 py-5 text-[var(--text-primary)]">{children}</div>
-
-          {footer && (
-            <div className="flex items-center justify-end gap-2 border-t border-[var(--border-subtle)] px-6 py-4 bg-[var(--surface-raised)]">
-              {footer}
-            </div>
-          )}
         </div>
-      </div>
-    </div>
+      )}
+    </AnimatePresence>
   );
 };

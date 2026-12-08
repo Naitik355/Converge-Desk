@@ -133,8 +133,8 @@ export const DocumentsPage = () => {
             <FileText className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <h1 className="font-display text-[13px] font-semibold tracking-[-0.01em]">Documents</h1>
-            <p className="truncate text-[10.5px] text-[var(--text-muted)]">
+            <h1 className="font-display text-[14px] font-semibold tracking-[-0.01em]">Documents</h1>
+            <p className="truncate text-[12.5px] text-[var(--text-muted)]">
               {activeProject?.name || 'No project selected'}
             </p>
           </div>
@@ -162,7 +162,7 @@ export const DocumentsPage = () => {
       {loading ? (
         <div className="flex flex-1 items-center justify-center gap-2 text-[var(--text-muted)]">
           <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" />
-          <span className="text-[12px]">Opening the document library…</span>
+          <span className="text-[13.5px]">Opening the document library…</span>
         </div>
       ) : projects.length === 0 ? (
         <div className="flex flex-1 items-center justify-center p-6">
@@ -188,7 +188,7 @@ export const DocumentsPage = () => {
                 <select
                   value={selectedProjectId || ''}
                   onChange={(e) => setSelectedProjectId(Number(e.target.value))}
-                  className="h-9 w-full cursor-pointer appearance-none rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] pl-8 pr-7 font-display text-[11.5px] font-semibold text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                  className="h-9 w-full cursor-pointer appearance-none rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] pl-8 pr-7 font-display text-[13px] font-semibold text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                 >
                   {projects.map((p) => (
                     <option key={p.id} value={p.id}>
@@ -207,7 +207,7 @@ export const DocumentsPage = () => {
                   placeholder="New document…"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="h-9 min-w-0 flex-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  className="h-9 min-w-0 flex-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -227,7 +227,7 @@ export const DocumentsPage = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Find a document"
-                  className="h-8 w-full rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface)] pl-8 pr-2.5 text-[11px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                  className="h-8 w-full rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface)] pl-8 pr-2.5 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
                 />
               </div>
             </div>
@@ -238,7 +238,7 @@ export const DocumentsPage = () => {
 
             <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
               {filteredDocs.length === 0 ? (
-                <p className="px-2 py-3 text-[11.5px] text-[var(--text-muted)]">
+                <p className="px-2 py-3 text-[13px] text-[var(--text-muted)]">
                   {documents.length === 0 ? 'No documents in this project yet.' : 'No matches.'}
                 </p>
               ) : (
@@ -263,8 +263,8 @@ export const DocumentsPage = () => {
                         }`}
                       />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-[11.5px] font-medium">{doc.title}</span>
-                        <span className="mt-0.5 block text-[10px] text-[var(--text-muted)]">
+                        <span className="block truncate text-[13px] font-medium">{doc.title}</span>
+                        <span className="mt-0.5 block text-[12px] text-[var(--text-muted)]">
                           {doc.updated_at
                             ? new Date(doc.updated_at).toLocaleDateString('en-US', {
                                 month: 'short',
@@ -282,27 +282,27 @@ export const DocumentsPage = () => {
 
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="flex items-center gap-2 border-t border-[var(--border-subtle)] px-4 py-3 text-[11px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+              className="flex items-center gap-2 border-t border-[var(--border-subtle)] px-4 py-3 text-[13px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
             >
               <UploadCloud className="h-3.5 w-3.5" /> Import a local file
             </button>
           </aside>
 
           {/* Reading / editing pane */}
-          <div className="flex min-w-0 flex-1 flex-col bg-[var(--canvas)]">
+          <div className="flex min-w-0 flex-1 flex-col bg-transparent">
             {selectedDocument ? (
               <>
                 <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-2.5 sm:px-6">
                   <div className="flex min-w-0 items-center gap-2">
                     <BookOpen className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
-                    <span className="truncate font-display text-[12.5px] font-semibold">
+                    <span className="truncate font-display text-[14px] font-semibold">
                       {selectedDocument.title}
                     </span>
-                    <span className="hidden rounded-full border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[9.5px] text-[var(--text-muted)] sm:inline">
+                    <span className="hidden rounded-full border border-[var(--border-subtle)] px-2 py-0.5 font-mono text-[11.5px] text-[var(--text-muted)] sm:inline">
                       doc-{selectedDocument.id}
                     </span>
                   </div>
-                  <span className="text-[10.5px] text-[var(--text-muted)]">
+                  <span className="text-[12.5px] text-[var(--text-muted)]">
                     Shared with project members
                   </span>
                 </div>

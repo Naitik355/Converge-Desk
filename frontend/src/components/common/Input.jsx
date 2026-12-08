@@ -2,7 +2,7 @@ import React from 'react';
 
 const fieldBase =
   'neu-field w-full bg-[var(--surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] ' +
-  'text-[13px] rounded-[var(--radius-control)] border transition-all duration-150 font-sans ' +
+  'text-[14px] rounded-[var(--radius-control)] border transition-all duration-150 font-sans ' +
   'focus:outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-soft)]';
 
 export const Input = React.forwardRef(

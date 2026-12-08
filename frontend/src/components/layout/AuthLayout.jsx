@@ -3,20 +3,11 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Check, FileText, Moon, Sun, Video } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { BrandMark } from '../common/BrandMark';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const Mark = ({ size = 36 }) => (
-  <span
-    className="flex items-center justify-center rounded-[11px] bg-[var(--ink)] text-[var(--on-ink)]"
-    style={{ width: size, height: size }}
-  >
-    <svg width={size * 0.5} height={size * 0.5} viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M3 5.5h7.5M3 10.5h5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12.25" cy="10.5" r="1.7" fill="var(--gold)" />
-    </svg>
-  </span>
-);
+const Mark = ({ size = 38 }) => <BrandMark size={size} />;
 
 /* ---------- Floating cards on the art panel ---------- */
 
@@ -46,8 +37,8 @@ const TaskCard = () => {
   return (
     <div className="w-[300px] rounded-2xl bg-[#fffcf6] p-5 text-[#1f1a14] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
       <div className="mb-3.5 flex items-center justify-between">
-        <span className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#7a6f60]">Release 2.4</span>
-        <span className="flex items-center gap-1.5 text-[10.5px] font-semibold text-[#2e5a43]">
+        <span className="font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] text-[#7a6f60]">Release 2.4</span>
+        <span className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2e5a43]">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#2e5a43] opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#2e5a43]" />
@@ -68,7 +59,7 @@ const TaskCard = () => {
                   <Check className="h-2.5 w-2.5 text-white" strokeWidth={3.5} />
                 </motion.span>
               </motion.span>
-              <span className={`text-[12.5px] font-medium ${done ? 'text-[#7a6f60] line-through' : ''}`}>{r}</span>
+              <span className={`text-[14px] font-medium ${done ? 'text-[#7a6f60] line-through' : ''}`}>{r}</span>
             </li>
           );
         })}
@@ -79,7 +70,7 @@ const TaskCard = () => {
 
 const DocCard = () => (
   <div className="relative w-[250px] rounded-2xl bg-[#fffcf6] p-5 text-[#1f1a14] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
-    <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold text-[#7a6f60]">
+    <div className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-[#7a6f60]">
       <FileText className="h-3.5 w-3.5 text-[#2e5a43]" /> Launch plan.doc
     </div>
     {[100, 82, 92, 58].map((w, i) => (
@@ -94,7 +85,7 @@ const DocCard = () => (
     <motion.span
       animate={{ x: [0, 60, 20, 0], y: [0, 10, -4, 0] }}
       transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-      className="absolute right-6 top-12 rounded-md bg-[#c27a45] px-1.5 py-0.5 text-[10px] font-bold text-white"
+      className="absolute right-6 top-12 rounded-md bg-[#c27a45] px-1.5 py-0.5 text-[12px] font-bold text-white"
     >
       Maya
     </motion.span>
@@ -107,8 +98,8 @@ const CallChip = () => (
       <Video className="h-4 w-4" />
     </span>
     <span>
-      <span className="block text-[12.5px] font-bold leading-tight">Standup</span>
-      <span className="block text-[11px] text-[#7a6f60]">4 people · live</span>
+      <span className="block text-[14px] font-bold leading-tight">Standup</span>
+      <span className="block text-[13px] text-[#7a6f60]">4 people · live</span>
     </span>
   </div>
 );
@@ -123,7 +114,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
   const { pathname } = useLocation();
 
   return (
-    <div className="no-select min-h-screen bg-[var(--canvas)] p-3 text-[var(--text-primary)] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-3 lg:p-4">
+    <div className="no-select min-h-screen bg-transparent p-3 text-[var(--text-primary)] lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-3 lg:p-4">
       {/* ================= FORM SIDE ================= */}
       <main className="relative flex min-h-[calc(100vh-24px)] flex-col px-5 sm:px-10 lg:min-h-[calc(100vh-32px)] lg:px-14">
         <div className="flex h-20 items-center justify-between">
@@ -134,7 +125,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
           <div className="flex items-center gap-2">
             <Link
               to="/landing"
-              className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-[13px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] sm:flex"
+              className="hidden items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-[14px] font-semibold text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] sm:flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Back to home
             </Link>
@@ -163,7 +154,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
                   <Link
                     key={to}
                     to={to}
-                    className={`relative z-10 rounded-full py-3 text-center font-display text-[14px] font-semibold transition-colors ${
+                    className={`relative z-10 rounded-full py-3 text-center font-display text-[15px] font-semibold transition-colors ${
                       active ? 'text-[var(--on-ink)]' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
@@ -201,7 +192,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-3.5 text-[15px] leading-relaxed text-[var(--text-muted)]"
+              className="mt-3.5 text-[16px] leading-relaxed text-[var(--text-muted)]"
             >
               {description}
             </motion.p>
@@ -217,7 +208,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
           </div>
         </div>
 
-        <p className="pb-6 text-center text-[12px] text-[var(--text-muted)]">
+        <p className="pb-6 text-center text-[13.5px] text-[var(--text-muted)]">
           © {new Date().getFullYear()} ConvergeDesk
         </p>
       </main>
@@ -243,7 +234,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
-            className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--on-deep)]/55"
+            className="font-mono text-[13px] font-medium uppercase tracking-[0.18em] text-[var(--on-deep)]/55"
           >
             Docs · Tasks · Canvas · Code · Calls
           </motion.p>
@@ -289,7 +280,7 @@ export const AuthLayout = ({ eyebrow, title, description, children }) => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
-              className="mt-4 max-w-sm text-[14.5px] leading-relaxed text-[var(--on-deep)]/65"
+              className="mt-4 max-w-sm text-[15px] leading-relaxed text-[var(--on-deep)]/65"
             >
               One calm workspace for your whole team, from the first note to the final commit.
             </motion.p>

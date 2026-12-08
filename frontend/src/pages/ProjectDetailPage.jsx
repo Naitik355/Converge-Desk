@@ -127,10 +127,10 @@ export const ProjectDetailPage = () => {
       <div className="mx-auto max-w-2xl p-8 pt-16 text-center">
         <div className="rounded-[var(--radius-panel)] border border-[var(--error)]/30 bg-[var(--error-soft)] p-8">
           <AlertCircle className="mx-auto mb-3 h-6 w-6 text-[var(--error)]" />
-          <p className="font-display text-[15px] font-semibold text-[var(--error)]">
+          <p className="font-display text-[16px] font-semibold text-[var(--error)]">
             Project unavailable
           </p>
-          <p className="mt-1 text-[12.5px] text-[var(--text-muted)]">
+          <p className="mt-1 text-[14px] text-[var(--text-muted)]">
             {error || 'Could not retrieve project data.'}
           </p>
         </div>
@@ -178,7 +178,7 @@ export const ProjectDetailPage = () => {
           <div className="relative">
             <button
               onClick={() => navigate('/projects')}
-              className="mb-4 inline-flex items-center gap-1.5 font-display text-[11.5px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
+              className="mb-4 inline-flex items-center gap-1.5 font-display text-[13px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> All projects
             </button>
@@ -193,10 +193,10 @@ export const ProjectDetailPage = () => {
                     <h1 className="sx-display-m">{project.name}</h1>
                     <RoleBadge role={project.role} />
                   </div>
-                  <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--text-muted)]">
                     {project.description || 'No description yet. Edit the project to add goals and context.'}
                   </p>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-[var(--text-muted)]">
+                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13px] text-[var(--text-muted)]">
                     {created && (
                       <span className="inline-flex items-center gap-1.5">
                         <CalendarDays className="h-3 w-3" /> Created {created}
@@ -251,7 +251,7 @@ export const ProjectDetailPage = () => {
                 <p className="mt-1 font-display text-[18px] font-bold leading-none tracking-[-0.03em]">
                   {metric.value}
                 </p>
-                <p className="mt-1 text-[10.5px] text-[var(--text-muted)]">{metric.hint}</p>
+                <p className="mt-1 text-[12.5px] text-[var(--text-muted)]">{metric.hint}</p>
               </div>
             </div>
           ))}
@@ -259,7 +259,7 @@ export const ProjectDetailPage = () => {
       </div>
 
       {/* Section nav */}
-      <div className="-mx-1 border-b border-[var(--border-subtle)] bg-[var(--canvas)] px-1">
+      <div className="-mx-1 border-b border-[var(--border-subtle)] bg-transparent px-1">
         <div className="flex gap-1 overflow-x-auto pb-px">
           {tabs.map((tab) => {
             const Icon = tab.icon;
@@ -268,7 +268,7 @@ export const ProjectDetailPage = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex shrink-0 items-center gap-2 rounded-t-[8px] px-3.5 py-3 font-display text-[12px] font-semibold transition-colors cursor-pointer ${
+                className={`relative flex shrink-0 items-center gap-2 rounded-t-[8px] px-3.5 py-3 font-display text-[13.5px] font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? 'text-[var(--accent)]'
                     : 'text-[var(--text-muted)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]'
@@ -278,7 +278,7 @@ export const ProjectDetailPage = () => {
                 {tab.label}
                 {tab.count !== undefined && (
                   <span
-                    className={`rounded-full px-1.5 py-0.5 text-[9.5px] ${
+                    className={`rounded-full px-1.5 py-0.5 text-[11.5px] ${
                       isActive
                         ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
                         : 'bg-[var(--surface-inset)] text-[var(--text-muted)]'
@@ -402,8 +402,8 @@ export const ProjectDetailPage = () => {
                   className="flex items-center justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4"
                 >
                   <div className="min-w-0">
-                    <h4 className="truncate font-display text-[13px] font-semibold">{item.title}</h4>
-                    <p className="mt-1 inline-block truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--text-muted)]">
+                    <h4 className="truncate font-display text-[14px] font-semibold">{item.title}</h4>
+                    <p className="mt-1 inline-block truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[12.5px] text-[var(--text-muted)]">
                       {item.roomName}
                     </p>
                   </div>
@@ -448,7 +448,7 @@ export const ProjectDetailPage = () => {
               <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <dt className="sx-eyebrow">Name</dt>
-                  <dd className="mt-1.5 text-[13px] text-[var(--text-primary)]">{project.name}</dd>
+                  <dd className="mt-1.5 text-[14px] text-[var(--text-primary)]">{project.name}</dd>
                 </div>
                 <div>
                   <dt className="sx-eyebrow">Your role</dt>
@@ -458,7 +458,7 @@ export const ProjectDetailPage = () => {
                 </div>
                 <div className="sm:col-span-2">
                   <dt className="sx-eyebrow">Description</dt>
-                  <dd className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                  <dd className="mt-1.5 text-[14px] leading-relaxed text-[var(--text-secondary)]">
                     {project.description || 'No description provided.'}
                   </dd>
                 </div>
@@ -480,10 +480,10 @@ export const ProjectDetailPage = () => {
           {isOwner && (
             <div className="rounded-[var(--radius-card)] border border-[var(--error)]/25 bg-[var(--error-soft)] p-5">
               <p className="sx-eyebrow text-[var(--error)]">Danger zone</p>
-              <h3 className="mt-2 font-display text-[14px] font-semibold text-[var(--error)]">
+              <h3 className="mt-2 font-display text-[15px] font-semibold text-[var(--error)]">
                 Delete this project
               </h3>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--text-muted)]">
                 Permanently remove the project and its tasks, boards and documents. This cannot be undone.
               </p>
               <Button

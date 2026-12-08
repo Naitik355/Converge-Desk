@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const SegmentedControl = ({ options, value, onChange, size = 'md', className = '' }) => {
-  const heights = size === 'sm' ? 'h-7 text-[11.5px]' : 'h-9 text-xs';
+  const heights = size === 'sm' ? 'h-7 text-[13px]' : 'h-9 text-xs';
 
   return (
     <div
