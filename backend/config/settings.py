@@ -176,6 +176,10 @@ GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
 GEMINI_MODEL = env("GEMINI_MODEL", default="gemini-3.5-flash-lite")
 GEMINI_EMBEDDING_MODEL = env("GEMINI_EMBEDDING_MODEL", default="gemini-embedding-001")
 
+# Judge0 code execution (C++, Python, Java).
+JUDGE0_API_URL = env("JUDGE0_API_URL", default="")
+JUDGE0_API_KEY = env("JUDGE0_API_KEY", default="")
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

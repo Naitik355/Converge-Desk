@@ -96,7 +96,7 @@ export const TaskBoard = ({ tasks = [], projectId, canEdit = true, onTasksChange
               placeholder="Filter tasks…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-9 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-3 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+              className="h-9 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-3 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
             />
           </div>
           <div className="relative">
@@ -104,7 +104,7 @@ export const TaskBoard = ({ tasks = [], projectId, canEdit = true, onTasksChange
             <select
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="h-9 appearance-none rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-7 font-display text-[11.5px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none cursor-pointer"
+              className="h-9 appearance-none rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-7 font-display text-[12px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none cursor-pointer"
             >
               <option value="all">All priorities</option>
               <option value="high">High</option>
@@ -138,10 +138,10 @@ export const TaskBoard = ({ tasks = [], projectId, canEdit = true, onTasksChange
               <header className="flex items-center justify-between px-1.5 pb-2.5 pt-1">
                 <div className="flex items-center gap-2">
                   <Icon className="h-3.5 w-3.5" style={{ color: column.tone }} />
-                  <h3 className="font-display text-[11.5px] font-bold uppercase tracking-[0.07em] text-[var(--text-secondary)]">
+                  <h3 className="font-display text-[12px] font-bold uppercase tracking-[0.07em] text-[var(--text-secondary)]">
                     {column.label}
                   </h3>
-                  <span className="rounded-full bg-[var(--surface)] px-1.5 py-0.5 text-[9.5px] font-semibold text-[var(--text-muted)]">
+                  <span className="rounded-full bg-[var(--surface)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-muted)]">
                     {columnTasks.length}
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export const TaskBoard = ({ tasks = [], projectId, canEdit = true, onTasksChange
                 {columnTasks.length === 0 ? (
                   <button
                     onClick={() => canEdit && setIsCreateOpen(true)}
-                    className="flex h-24 w-full flex-col items-center justify-center gap-1 rounded-[9px] border border-dashed border-[var(--border-strong)] text-[11px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="flex h-24 w-full flex-col items-center justify-center gap-1 rounded-[9px] border border-dashed border-[var(--border-strong)] text-[12px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     Add a task

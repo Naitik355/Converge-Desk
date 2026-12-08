@@ -74,7 +74,7 @@ export const ProjectMembersPanel = ({ projectId, isOwner }) => {
           <h3 className="mt-1 font-display text-[16px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
             Project members
           </h3>
-          <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">
             Manage who can access this project and what they can do.
           </p>
         </div>
@@ -99,7 +99,7 @@ export const ProjectMembersPanel = ({ projectId, isOwner }) => {
       {notice && (
         <p
           role="status"
-          className="rounded-[8px] border border-[var(--success)]/25 bg-[var(--success-soft)] p-3 text-[11.5px] text-[var(--success)]"
+          className="rounded-[8px] border border-[var(--success)]/25 bg-[var(--success-soft)] p-3 text-[12px] text-[var(--success)]"
         >
           {notice}
         </p>

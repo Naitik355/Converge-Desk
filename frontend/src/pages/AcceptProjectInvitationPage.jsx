@@ -98,7 +98,7 @@ export function AcceptProjectInvitationPage() {
       title="Join the project"
       description="Sign in or create an account with the email address that was invited."
       footer={
-        <p className="text-[12px] text-[var(--text-muted)]">
+        <p className="text-[13px] text-[var(--text-muted)]">
           Need help? Return to the{' '}
           <Link to="/login" className="font-semibold text-[var(--accent)] hover:underline">
             login page
@@ -108,14 +108,14 @@ export function AcceptProjectInvitationPage() {
       }
     >
       {invitationLoading ? (
-        <p className="text-[12.5px] text-[var(--text-muted)]">Loading invitation details…</p>
+        <p className="text-[13px] text-[var(--text-muted)]">Loading invitation details…</p>
       ) : invitation ? (
         <div className="mb-5 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4">
-          <p className="text-[12.5px] text-[var(--text-secondary)]">
+          <p className="text-[13px] text-[var(--text-secondary)]">
             You've been invited to join{' '}
             <strong className="text-[var(--text-primary)]">{invitation.project_name}</strong>.
           </p>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[var(--text-muted)]">
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--text-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <Mail className="h-3 w-3" /> {invitation.email}
             </span>
@@ -167,7 +167,7 @@ export function AcceptProjectInvitationPage() {
         {error && (
           <p
             role="alert"
-            className="flex items-start gap-2 rounded-[8px] border border-[var(--error)]/25 bg-[var(--error-soft)] p-2.5 text-[11.5px] text-[var(--error)]"
+            className="flex items-start gap-2 rounded-[8px] border border-[var(--error)]/25 bg-[var(--error-soft)] p-2.5 text-[12px] text-[var(--error)]"
           >
             <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {error}
           </p>
@@ -175,7 +175,7 @@ export function AcceptProjectInvitationPage() {
         {message && (
           <p
             role="status"
-            className="flex items-start gap-2 rounded-[8px] border border-[var(--success)]/25 bg-[var(--success-soft)] p-2.5 text-[11.5px] text-[var(--success)]"
+            className="flex items-start gap-2 rounded-[8px] border border-[var(--success)]/25 bg-[var(--success-soft)] p-2.5 text-[12px] text-[var(--success)]"
           >
             <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {message}
           </p>

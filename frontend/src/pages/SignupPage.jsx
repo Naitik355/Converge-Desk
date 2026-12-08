@@ -41,14 +41,14 @@ export const SignupPage = () => {
       title="Create your workspace"
       description="One account for your projects, documents, task boards and code."
       footer={
-        <div className="flex flex-col gap-2 text-[12px] text-[var(--text-muted)]">
+        <div className="flex flex-col gap-2 text-[13px] text-[var(--text-muted)]">
           <p>
             Already have an account?{' '}
             <Link to="/login" className="font-semibold text-[var(--accent)] hover:underline">
               Sign in
             </Link>
           </p>
-          <Link to="/landing" className="text-[11.5px] hover:text-[var(--text-primary)]">
+          <Link to="/landing" className="text-[12px] hover:text-[var(--text-primary)]">
             ← Back to product overview
           </Link>
         </div>
@@ -57,7 +57,7 @@ export const SignupPage = () => {
       {error && (
         <div
           role="alert"
-          className="mb-4 rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] p-3 text-[12px] text-[var(--error)]"
+          className="mb-4 rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] p-3 text-[13px] text-[var(--error)]"
         >
           {error}
         </div>

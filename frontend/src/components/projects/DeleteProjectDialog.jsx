@@ -53,10 +53,10 @@ export const DeleteProjectDialog = ({
           <AlertTriangle className="h-5 w-5" />
         </div>
         <div>
-          <p className="text-[13px] font-medium text-[var(--text-primary)]">
+          <p className="text-[14px] font-medium text-[var(--text-primary)]">
             Delete <span className="font-semibold">{project.name}</span>?
           </p>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--text-muted)]">
+          <p className="mt-1.5 text-[13px] leading-relaxed text-[var(--text-muted)]">
             This permanently removes the project along with its tasks, documents and whiteboards.
             This action cannot be undone.
           </p>

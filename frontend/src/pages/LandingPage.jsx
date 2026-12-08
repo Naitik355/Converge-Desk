@@ -1,622 +1,648 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { useTheme } from '../context/ThemeContext';
-import {
-  ArrowRight,
-  Check,
-  Moon,
-  Sun,
-  FileText,
-  ListChecks,
-  Shapes,
-  Code2,
-  Video,
-  FolderKanban,
-  Users,
-  Plus,
-  Sparkles,
-  MoveUpRight,
-  Circle,
-} from 'lucide-react';
+import '../styles/landing.css';
 
-const MODULES = [
-  {
-    icon: FileText,
-    label: 'Documents',
-    title: 'Writing that stays in the room',
-    body: 'Specs, decisions and meeting notes live beside the work — edited together in real time, never lost in a thread.',
-  },
-  {
-    icon: ListChecks,
-    label: 'Tasks',
-    title: 'A plan everyone can act on',
-    body: 'Board or list, priority or deadline. Move work forward without exporting a single spreadsheet.',
-  },
-  {
-    icon: Shapes,
-    label: 'Whiteboards',
-    title: 'Think before the ticket exists',
-    body: 'Sketch the system, argue about the shape of it, then turn the diagram into the thing you ship.',
-  },
-  {
-    icon: Code2,
-    label: 'Code',
-    title: 'An IDE with the context attached',
-    body: 'Files, tabs and a live editor in the browser, next to the spec that explains why the code exists.',
-  },
-];
+export const BrandMark = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <rect x="2" y="2" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+    <rect x="10" y="2" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+    <rect x="2" y="10" width="6" height="6" rx="1" stroke="currentColor" strokeWidth="1.6" />
+    <rect x="10" y="10" width="6" height="6" rx="1" fill="var(--accent)" />
+  </svg>
+);
 
-const WORKFLOW = [
-  {
-    step: '01',
-    title: 'Capture',
-    body: 'Start with the raw thought. A note, a canvas, a half-formed idea. No template required.',
-  },
-  {
-    step: '02',
-    title: 'Shape',
-    body: 'Turn the thought into a document the team can read, comment on and trust.',
-  },
-  {
-    step: '03',
-    title: 'Plan',
-    body: 'Break the decision into tasks with owners, priorities and dates the team can see.',
-  },
-  {
-    step: '04',
-    title: 'Build',
-    body: 'Move into the code workspace while the plan stays one click away.',
-  },
-];
+const HUB_DIAGRAM = JSON.stringify({
+  layout: 'hub',
+  alt: 'ConvergeDesk connects Quill, Yjs, Excalidraw, Monaco and LiveKit inside one project.',
+  center: { label: 'ConvergeDesk', icon: 'ui:layers' },
+  spokes: [
+    { label: 'Quill + Yjs', icon: 'ui:doc' },
+    { label: 'Excalidraw', icon: 'ui:shapes' },
+    { label: 'Monaco', icon: 'ui:code' },
+    { label: 'LiveKit', icon: 'ui:video' },
+    { label: 'Tasks', icon: 'ui:check' },
+  ],
+});
 
 export const LandingPage = () => {
-  const navigate = useNavigate();
-  const { isAuthenticated, user } = useAuth();
-  const { isDark, cycleTheme } = useTheme();
+  const { isAuthenticated } = useAuth();
+  const primaryHref = isAuthenticated ? '/dashboard' : '/signup';
+  const primaryLabel = isAuthenticated ? 'Open workspace' : 'Start free workspace';
 
-  const [docText, setDocText] = useState(
-    '## Release 2.4\n\n- Ship the collaborative editor\n- Tighten the review flow\n- Invite the design team'
-  );
-  const [tasks, setTasks] = useState([
-    { id: 1, text: 'Finalise the workspace spec', done: true },
-    { id: 2, text: 'Review the editor prototype', done: false },
-    { id: 3, text: 'Prep the launch checklist', done: false },
-  ]);
-  const [newTask, setNewTask] = useState('');
-
-  const startPath = isAuthenticated ? '/projects' : '/signup';
-
-  const toggleTask = (id) =>
-    setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, done: !t.done } : t)));
-
-  const addTask = (e) => {
-    e.preventDefault();
-    if (!newTask.trim()) return;
-    setTasks((prev) => [...prev, { id: Date.now(), text: newTask.trim(), done: false }]);
-    setNewTask('');
-  };
+  useEffect(() => {
+    document.documentElement.classList.add('m-enter-done');
+    const scripts = [
+      '/assets/system.js',
+      '/assets/motion/motion.js',
+      '/assets/layout/layout.js',
+      '/assets/diagrams/mount.js',
+      '/assets/moments/moments.js',
+    ];
+    scripts.forEach((src) => {
+      if (document.querySelector(`script[data-kit-src="${src}"]`)) return;
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.src = src;
+      s.dataset.kitSrc = src;
+      document.body.appendChild(s);
+    });
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-soft)]">
-      {/* ============ NAV ============ */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--surface-glass)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-4 px-5 sm:px-6">
-          <button onClick={() => navigate('/')} className="flex items-center gap-2.5 cursor-pointer">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--ink)] text-[var(--on-ink)]">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 5.5h7.5M3 10.5h5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="12.25" cy="10.5" r="1.6" fill="var(--accent)" />
-              </svg>
-            </span>
-            <span className="font-display text-[15px] font-bold tracking-[-0.03em]">ConvergeDesk</span>
-          </button>
+    <>
+      <header className="nav nav--centre">
+        <div className="wrap nav__bar">
+          <a className="skip-link" href="#top">
+            Skip to content
+          </a>
+          <a className="nav__logo" href="#top">
+            <span className="mark" data-mark="arc" aria-hidden="true" />
+            ConvergeDesk
+          </a>
 
-          <nav className="hidden items-center gap-7 md:flex">
-            {[
-              ['Modules', '#modules'],
-              ['Workflow', '#workflow'],
-              ['Try it', '#demo'],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                className="font-display text-[12.5px] font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
-              >
-                {label}
+          <nav className="nav__links" aria-label="Main">
+            <div className="nav__item">
+              <a className="nav__link" href="#workspace">
+                Workspace
               </a>
-            ))}
+            </div>
+            <div className="nav__item">
+              <a className="nav__link" href="#workflow">
+                Workflow
+              </a>
+            </div>
+            <div className="nav__item">
+              <a className="nav__link" href="#modules">
+                Modules
+              </a>
+            </div>
+            <div className="nav__item">
+              <a className="nav__link" href="#faq">
+                Questions
+              </a>
+            </div>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <button
-              onClick={cycleTheme}
-              className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
-              aria-label="Toggle theme"
-            >
-              {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            </button>
-            {isAuthenticated ? (
-              <button
-                onClick={() => navigate('/projects')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 font-display text-[12px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-              >
-                Open workspace <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            ) : (
-              <>
-                <button
-                  onClick={() => navigate('/login')}
-                  className="hidden h-9 items-center rounded-full px-3.5 font-display text-[12px] font-semibold text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] sm:inline-flex cursor-pointer"
-                >
-                  Sign in
-                </button>
-                <button
-                  onClick={() => navigate('/signup')}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--ink)] px-4 font-display text-[12px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-                >
-                  Start free
-                </button>
-              </>
+          <div className="nav__actions">
+            {!isAuthenticated && (
+              <Link className="nav__link" to="/login">
+                Sign in
+              </Link>
             )}
+            <Link className="btn btn--primary" to={primaryHref}>
+              {primaryLabel}
+            </Link>
           </div>
+
+          <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path
+                d="M2 5h14M2 13h14"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
         </div>
       </header>
 
-      <main>
-        {/* ============ HERO ============ */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-[520px] sx-marketing-grid opacity-60" />
-          <div className="relative mx-auto max-w-[1120px] px-5 pb-16 pt-16 sm:px-6 sm:pt-24">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1.5 shadow-[var(--shadow-xs)]">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span className="font-display text-[11px] font-semibold tracking-[0.02em] text-[var(--text-secondary)]">
-                  Docs, tasks, boards and code — one workspace
-                </span>
-              </div>
-
-              <h1 className="sx-display-xl mt-6">
-                From the first idea
-                <br />
-                to the{' '}
-                <span className="relative whitespace-nowrap text-[var(--accent)]">
-                  shipped work
-                  <svg
-                    className="absolute -bottom-2 left-0 h-2 w-full text-[var(--accent)] opacity-40"
-                    viewBox="0 0 300 8"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <path d="M2 6C60 2 180 1 298 5" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-                  </svg>
-                </span>
-                .
-              </h1>
-
-              <p className="mx-auto mt-7 max-w-xl text-[16px] leading-[1.65] text-[var(--text-secondary)]">
-                ConvergeDesk keeps the thinking, the plan and the build in the same place — so your
-                team spends less time switching tools and more time making progress.
-              </p>
-
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  onClick={() => navigate(startPath)}
-                  className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-7 font-display text-[13.5px] font-semibold text-white shadow-[var(--shadow-lift)] transition-all hover:bg-[var(--accent-strong)] active:translate-y-[1px] sm:w-auto cursor-pointer"
-                >
-                  Start building free <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => navigate(isAuthenticated ? '/projects' : '/code')}
-                  className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-6 font-display text-[13.5px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)] sm:w-auto cursor-pointer"
-                >
-                  Explore the workspace
-                </button>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11.5px] text-[var(--text-muted)]">
-                {['No setup required', 'Real-time by default', 'Free for small teams'].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[var(--success)]" /> {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Product mock */}
-            <div className="relative mx-auto mt-14 max-w-5xl">
-              <div className="absolute -inset-x-6 -bottom-6 top-10 rounded-[28px] bg-[var(--accent-soft)] blur-2xl opacity-70" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[18px] border border-[var(--border-subtle)] bg-[var(--surface)] shadow-[var(--shadow-menu)]">
-                <div className="flex items-center gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <div className="flex gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--border-strong)]" />
-                  </div>
-                  <div className="mx-auto hidden items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-1 sm:flex">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">ConvergeDesk.app/workspace</span>
-                  </div>
-                  <span className="ml-auto rounded-full bg-[var(--success-soft)] px-2 py-0.5 font-display text-[10px] font-semibold text-[var(--success)]">
-                    3 online
-                  </span>
-                </div>
-
-                <div className="flex min-h-[360px]">
-                  {/* mini rail */}
-                  <div className="hidden w-[52px] shrink-0 flex-col items-center gap-3 border-r border-[var(--border-subtle)] bg-[var(--surface-raised)] py-4 sm:flex">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)]">
-                      <span className="font-display text-[10px] font-bold">S</span>
-                    </span>
-                    {[FolderKanban, ListChecks, FileText, Shapes, Code2].map((Icon, i) => (
-                      <span
-                        key={i}
-                        className={`flex h-7 w-7 items-center justify-center rounded-[7px] ${
-                          i === 1 ? 'bg-[var(--accent-soft)] text-[var(--accent)]' : 'text-[var(--text-muted)]'
-                        }`}
-                      >
-                        <Icon className="h-3.5 w-3.5" />
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* main */}
-                  <div className="min-w-0 flex-1 p-4 sm:p-5">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <p className="font-display text-[13px] font-semibold">Sprint 14</p>
-                        <p className="text-[10.5px] text-[var(--text-muted)]">Product team · 8 tasks</p>
-                      </div>
-                      <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2.5 py-1 text-[10px] font-medium text-[var(--text-muted)]">
-                        This week
-                      </span>
-                    </div>
-
-                    <div className="mt-4 grid grid-cols-3 gap-2">
-                      {[
-                        ['In progress', '4', 'var(--warning)'],
-                        ['In review', '2', 'var(--accent)'],
-                        ['Done', '6', 'var(--success)'],
-                      ].map(([label, value, color]) => (
-                        <div key={label} className="rounded-[9px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-2.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
-                            <span className="text-[9.5px] text-[var(--text-muted)]">{label}</span>
-                          </div>
-                          <p className="mt-1 font-display text-[17px] font-bold tracking-tight">{value}</p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                      {[
-                        ['To do', ['Draft API contract', 'Review empty states']],
-                        ['In progress', ['Editor presence layer']],
-                        ['Done', ['Workspace shell']],
-                      ].map(([label, items]) => (
-                        <div key={label} className="rounded-[9px] bg-[var(--surface-inset)] p-2">
-                          <p className="px-0.5 pb-1.5 font-display text-[9.5px] font-semibold uppercase tracking-[0.08em] text-[var(--text-muted)]">
-                            {label}
-                          </p>
-                          <div className="space-y-1.5">
-                            {items.map((item) => (
-                              <div key={item} className="rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface)] p-2">
-                                <p className="text-[10px] font-medium leading-snug text-[var(--text-primary)]">{item}</p>
-                                <div className="mt-1.5 flex items-center justify-between">
-                                  <span className="h-1 w-6 rounded-full bg-[var(--border-strong)]" />
-                                  <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[var(--accent-soft)] text-[7px] font-bold text-[var(--accent)]">
-                                    A
-                                  </span>
-                                </div>
-                              </div>
-                            ))}
-                            <div className="flex items-center justify-center gap-1 rounded-[7px] border border-dashed border-[var(--border-strong)] py-1.5 text-[9px] text-[var(--text-muted)]">
-                              <Plus className="h-2.5 w-2.5" /> Add
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* right rail */}
-                  <div className="hidden w-[190px] shrink-0 border-l border-[var(--border-subtle)] p-4 lg:block">
-                    <p className="sx-eyebrow">Activity</p>
-                    <div className="mt-3 space-y-3.5">
-                      {[
-                        ['Maya', 'edited the release doc', '2m'],
-                        ['Arun', 'moved a task to review', '14m'],
-                        ['Design', 'added 3 frames to the board', '1h'],
-                      ].map(([who, what, when]) => (
-                        <div key={what} className="flex gap-2">
-                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--surface-inset)] text-[8px] font-bold text-[var(--text-secondary)]">
-                            {who[0]}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[9.5px] leading-snug text-[var(--text-secondary)]">
-                              <span className="font-semibold text-[var(--text-primary)]">{who}</span> {what}
-                            </p>
-                            <p className="mt-0.5 text-[9px] text-[var(--text-muted)]">{when} ago</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="mt-5 rounded-[9px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <Video className="h-3 w-3 text-[var(--accent)]" />
-                        <span className="text-[9.5px] font-semibold">Huddle live</span>
-                      </div>
-                      <p className="mt-1 text-[9px] text-[var(--text-muted)]">3 people in the room</p>
-                    </div>
-                  </div>
+      <main id="top">
+        {/* Hero */}
+        <section className="hero hero--centred" data-enter aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text">
+              <div className="hero__c">
+                <a className="pill" href="#workspace">
+                  <span>ConvergeDesk 2.4</span>
+                  <span className="muted">Five modules in one room</span>
+                </a>
+                <h1 id="hero-h" aria-label="Collaborative workspace for teams">
+                  <span className="ly-mark" aria-hidden="true" /> Collaborative workspace for teams
+                </h1>
+                <p className="hero__lead">
+                  Write collaborative specs, sketch on multiplayer whiteboards, track sprint tasks,
+                  and edit code in one project room. Five modules connected by default.
+                </p>
+                <div className="btn-row">
+                  <Link className="btn btn--primary" to={primaryHref}>
+                    {primaryLabel}
+                  </Link>
+                  <Link className="btn btn--secondary" to={isAuthenticated ? '/code' : '/login'}>
+                    {isAuthenticated ? 'Open code editor' : 'Sign in'}
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* ============ MODULE STRIP ============ */}
-        <section className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-[1120px] grid-cols-2 divide-x divide-[var(--border-subtle)] px-5 sm:grid-cols-4 sm:px-6">
-            {[
-              [FileText, 'Documents', 'Live, linked and readable'],
-              [ListChecks, 'Tasks', 'Boards and lists that agree'],
-              [Shapes, 'Whiteboards', 'Canvas for the messy part'],
-              [Code2, 'Code', 'Editor with context'],
-            ].map(([Icon, name, note]) => (
-              <div key={name} className="flex items-center gap-3 px-4 py-5 first:pl-0 last:pr-0 sm:px-6">
-                <Icon className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <div>
-                  <p className="font-display text-[12px] font-semibold">{name}</p>
-                  <p className="text-[10.5px] text-[var(--text-muted)]">{note}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ WORKFLOW ============ */}
-        <section id="workflow" className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="max-w-2xl">
-            <p className="sx-eyebrow">One continuous workflow</p>
-            <h2 className="sx-display-l mt-3">The handoffs were the problem.</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">
-              Every tool switch loses a little context. ConvergeDesk removes the switch, so a decision
-              made in a document is still visible when the code gets written.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-subtle)] bg-[var(--border-subtle)] sm:grid-cols-2 lg:grid-cols-4">
-            {WORKFLOW.map((item) => (
-              <div key={item.step} className="group bg-[var(--surface)] p-6 transition-colors hover:bg-[var(--surface-raised)]">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] font-mono text-[10px] text-[var(--text-muted)]">
-                    {item.step}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[var(--border-strong)] transition-all group-hover:translate-x-0.5 group-hover:text-[var(--accent)]" />
-                </div>
-                <h3 className="mt-5 font-display text-[15px] font-semibold">{item.title}</h3>
-                <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--text-muted)]">{item.body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ MODULES BENTO ============ */}
-        <section id="modules" className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="max-w-xl">
-                <p className="sx-eyebrow">The modules</p>
-                <h2 className="sx-display-l mt-3">Everything the work touches.</h2>
-              </div>
-              <p className="max-w-sm text-[13px] leading-relaxed text-[var(--text-muted)]">
-                Four focused surfaces, one shared language. Each one is useful alone; together they
-                close the gap between thinking and building.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-              {MODULES.map((module, index) => (
-                <article
-                  key={module.label}
-                  className={`group relative overflow-hidden rounded-[var(--radius-panel)] border border-[var(--border-subtle)] p-6 transition-colors hover:border-[var(--border-strong)] ${
-                    index === 0 ? 'bg-[var(--accent-soft)] border-transparent' : 'bg-[var(--surface-raised)]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between">
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-[10px] border ${
-                        index === 0
-                          ? 'border-transparent bg-[var(--accent)] text-white'
-                          : 'border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)]'
-                      }`}
-                    >
-                      <module.icon className="h-4 w-4" />
-                    </span>
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                      0{index + 1} — {module.label}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 max-w-sm font-display text-[19px] font-semibold leading-snug tracking-[-0.025em]">
-                    {module.title}
-                  </h3>
-                  <p className="mt-2 max-w-md text-[12.5px] leading-relaxed text-[var(--text-muted)]">
-                    {module.body}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1 font-display text-[11.5px] font-semibold text-[var(--accent)]">
-                    Included in every workspace
-                    <MoveUpRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ============ INTERACTIVE DEMO ============ */}
-        <section id="demo" className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-4">
-              <p className="sx-eyebrow">Try the surfaces</p>
-              <h2 className="sx-display-m mt-3">Two of the four, live.</h2>
-              <p className="mt-3 text-[13px] leading-relaxed text-[var(--text-muted)]">
-                Write a line in the document and check off a task. This is the same editing and
-                task-state behaviour the real workspace uses.
-              </p>
-              <button
-                onClick={() => navigate(startPath)}
-                className="mt-6 inline-flex items-center gap-1.5 font-display text-[12.5px] font-semibold text-[var(--accent)] hover:text-[var(--accent-strong)] cursor-pointer"
+              <div
+                className="hero__window"
+                data-fx="gradient-mesh"
+                data-fx-seed="7"
+                role="img"
+                aria-label="ConvergeDesk workspace showing project rooms, live document sync, and sprint tasks"
               >
-                Open the full workspace <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
+                <div className="ly-piece d-win d-win--dark" aria-hidden="true">
+                  <div className="d-win__bar">
+                    <span className="d-win__dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span>
+                      <b>converge-core</b> · Release 2.4
+                    </span>
+                    <span className="sp" />
+                    <span>Yjs · LiveKit</span>
+                  </div>
+                  <div className="d-win__body">
+                    <div className="inbox">
+                      <div className="q">Search workspace</div>
+                      <div className="t is-on">
+                        <i style={{ background: '#8fd1a7' }}>DC</i>
+                        <b>Documents</b>
+                        <time>Live</time>
+                        <span>specs/realtime-sync.md</span>
+                      </div>
+                      <div className="t">
+                        <i style={{ background: '#d4d4d4' }}>WB</i>
+                        <b>Whiteboards</b>
+                        <time>2m</time>
+                        <span>System topology canvas</span>
+                      </div>
+                      <div className="t">
+                        <i style={{ background: '#e8c490' }}>CD</i>
+                        <b>Code</b>
+                        <time>5m</time>
+                        <span>CollaborativeEditor.jsx</span>
+                      </div>
+                    </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)]">
-                <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="font-display text-[11.5px] font-semibold">Release notes</span>
-                  <span className="ml-auto rounded-full bg-[var(--success-soft)] px-2 py-0.5 text-[9.5px] font-semibold text-[var(--success)]">
-                    Live
-                  </span>
+                    <div className="convo">
+                      <div className="d-chat" data-ly-steps="900">
+                        <div className="d-msg d-msg--me">
+                          Connect Hocuspocus room auth before the Sprint 14 board review.
+                          <small>10:42</small>
+                        </div>
+                        <div className="d-tool" data-step>
+                          Syncing specs/realtime-sync.md and Sprint 14 tasks
+                        </div>
+                        <div className="d-msg d-msg--bot" data-step>
+                          Document room bound to Y.Doc, board permissions updated, and Monaco
+                          workspace linked to the same project.
+                          <small>Synced · 3 collaborators</small>
+                        </div>
+                        <div className="acts" data-step>
+                          <span>Open board</span>
+                          <span>View diff</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <textarea
-                  value={docText}
-                  onChange={(e) => setDocText(e.target.value)}
-                  rows={7}
-                  className="w-full resize-none bg-transparent p-4 font-mono text-[11.5px] leading-relaxed text-[var(--text-primary)] focus:outline-none"
-                  aria-label="Try the document editor"
-                />
-                <div className="flex items-center justify-between border-t border-[var(--border-subtle)] px-4 py-2 text-[10px] text-[var(--text-muted)]">
-                  <span>{docText.length} characters</span>
-                  <span className="flex items-center gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" /> Saved
-                  </span>
-                </div>
-              </div>
-
-              <div className="overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)]">
-                <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5">
-                  <ListChecks className="h-3.5 w-3.5 text-[var(--accent)]" />
-                  <span className="font-display text-[11.5px] font-semibold">Sprint tasks</span>
-                  <span className="ml-auto text-[10px] text-[var(--text-muted)]">
-                    {tasks.filter((t) => t.done).length}/{tasks.length} done
-                  </span>
-                </div>
-                <div className="space-y-1 p-2.5">
-                  {tasks.map((task) => (
-                    <button
-                      key={task.id}
-                      onClick={() => toggleTask(task.id)}
-                      className="flex w-full items-center gap-2.5 rounded-[7px] px-2 py-2 text-left transition-colors hover:bg-[var(--surface-hover)] cursor-pointer"
-                    >
-                      <span
-                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] border ${
-                          task.done
-                            ? 'border-[var(--accent)] bg-[var(--accent)] text-white'
-                            : 'border-[var(--border-strong)]'
-                        }`}
-                      >
-                        {task.done && <Check className="h-2.5 w-2.5" />}
-                      </span>
-                      <span
-                        className={`text-[11.5px] ${
-                          task.done ? 'text-[var(--text-muted)] line-through' : 'text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {task.text}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-                <form onSubmit={addTask} className="flex gap-1.5 border-t border-[var(--border-subtle)] p-2.5">
-                  <input
-                    value={newTask}
-                    onChange={(e) => setNewTask(e.target.value)}
-                    placeholder="Add a task…"
-                    className="h-8 flex-1 rounded-[7px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 text-[11.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
-                  />
-                  <button
-                    type="submit"
-                    className="flex h-8 w-8 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)] transition-colors hover:bg-[var(--ink-hover)] cursor-pointer"
-                    aria-label="Add task"
-                  >
-                    <Plus className="h-3.5 w-3.5" />
-                  </button>
-                </form>
               </div>
             </div>
           </div>
         </section>
 
-        {/* ============ AUDIENCE ============ */}
-        <section className="border-y border-[var(--border-subtle)] bg-[var(--surface)]">
-          <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-10 px-5 py-16 sm:px-6 md:grid-cols-3 sm:py-20">
-            {[
-              [Users, 'Student teams', 'Keep a semester project legible to everyone, even when the team meets twice a week.'],
-              [Circle, 'Hackathon crews', 'Plan, sketch and build in the same window. No onboarding, no environment to install.'],
-              [FolderKanban, 'Product squads', 'Carry the decision from the doc to the board to the code without repeating yourself.'],
-            ].map(([Icon, title, body]) => (
-              <div key={title}>
-                <Icon className="h-5 w-5 text-[var(--accent)]" />
-                <h3 className="mt-4 font-display text-[15px] font-semibold">{title}</h3>
-                <p className="mt-2 max-w-xs text-[12.5px] leading-relaxed text-[var(--text-muted)]">{body}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ============ CLOSING CTA ============ */}
-        <section className="mx-auto max-w-[1120px] px-5 py-20 sm:px-6 sm:py-24">
-          <div className="relative overflow-hidden rounded-[26px] border border-[var(--border-subtle)] bg-[var(--ink)] px-6 py-14 text-center sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute inset-0 sx-dot-grid opacity-[0.18]" />
-            <div className="relative">
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.15em] text-[var(--accent)]">
-                Less switching. More building.
-              </p>
-              <h2 className="mx-auto mt-4 max-w-2xl sx-display-l text-[var(--on-ink)]">
-                {isAuthenticated
-                  ? `Welcome back, ${user?.username || 'builder'}. Your workspace is ready.`
-                  : 'Bring the whole idea into one workspace.'}
+        {/* Section 2: App Frame */}
+        <section className="section" id="workspace" aria-labelledby="workspace-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="workspace-h">
+                Every project artifact in one window.{' '}
+                <span className="muted">Specs, canvases, tasks, and code stay linked.</span>
               </h2>
-              <p className="mx-auto mt-4 max-w-md text-[13px] leading-relaxed text-[var(--on-ink)]/60">
-                Documents, tasks, whiteboards and code — already connected, already yours.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <button
-                  onClick={() => navigate(isAuthenticated ? '/projects' : '/signup')}
-                  className="inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--on-ink)] px-6 font-display text-[13px] font-semibold text-[var(--ink)] transition-opacity hover:opacity-90 sm:w-auto cursor-pointer"
+            </div>
+
+            <div className="panel panel--flush" data-visual>
+              <div className="stage">
+                <div
+                  className="ui ui-panel ui-win"
+                  data-ui="window"
+                  data-open="Open"
+                  data-work="In progress"
+                  data-done="Done"
                 >
-                  {isAuthenticated ? 'Open workspace' : 'Create your workspace'}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => navigate('/login')}
-                  className="inline-flex h-[48px] w-full items-center justify-center rounded-full border border-white/20 px-6 font-display text-[13px] font-semibold text-[var(--on-ink)] transition-colors hover:bg-white/10 sm:w-auto cursor-pointer"
-                >
-                  Sign in
-                </button>
+                  <div className="ui-win__bar">
+                    <span className="ui-dots" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span className="ui-win__crumb">
+                      ConvergeDesk <i>/</i> <b>converge-core</b>
+                    </span>
+                    <span className="ui-spacer" />
+                    <span className="ui-win__search" aria-hidden="true">
+                      <span className="ui-win__ph">Search workspace</span>
+                      <span className="ui-kbd">⌘K</span>
+                    </span>
+                  </div>
+                  <div className="ui-win__body">
+                    <nav className="ui-win__side" aria-hidden="true">
+                      <span className="ui-win__nav is-on">
+                        Projects<em>4</em>
+                      </span>
+                      <span className="ui-win__nav">
+                        Documents<em>12</em>
+                      </span>
+                      <span className="ui-win__nav">
+                        Whiteboards<em>5</em>
+                      </span>
+                      <span className="ui-win__nav">
+                        Tasks<em>18</em>
+                      </span>
+                      <span className="ui-win__label">Studio</span>
+                      <span className="ui-win__nav">
+                        <span className="ui-win__hash">#</span>Code workspace
+                      </span>
+                      <span className="ui-win__nav">
+                        <span className="ui-win__hash">#</span>Meetings
+                      </span>
+                    </nav>
+                    <div className="ui-win__main">
+                      <div className="ui-win__cols" aria-hidden="true">
+                        <span>Owner</span>
+                        <span>Artifact</span>
+                        <span>Status</span>
+                        <span>Age</span>
+                      </div>
+                      <ul className="ui-win__rows">
+                        <li className="ui-win__row" data-row>
+                          <span className="ui-avatar" data-tone="1">
+                            NM
+                          </span>
+                          <span className="ui-win__who">Nischal Mahajan</span>
+                          <span className="ui-win__sub">specs/realtime-sync.md</span>
+                          <span className="ui-win__st is-done" data-st>
+                            Synced
+                          </span>
+                          <span className="ui-win__age">2m</span>
+                        </li>
+                        <li className="ui-win__row" data-row>
+                          <span className="ui-avatar" data-tone="3">
+                            NA
+                          </span>
+                          <span className="ui-win__who">Naitik</span>
+                          <span className="ui-win__sub">boards/system-topology.excalidraw</span>
+                          <span className="ui-win__st" data-st>
+                            Open
+                          </span>
+                          <span className="ui-win__age">6m</span>
+                        </li>
+                        <li className="ui-win__row" data-row>
+                          <span className="ui-avatar" data-tone="4">
+                            CD
+                          </span>
+                          <span className="ui-win__who">Sprint 14</span>
+                          <span className="ui-win__sub">Wire LiveKit picture-in-picture</span>
+                          <span className="ui-win__st is-you" data-st>
+                            In progress
+                          </span>
+                          <span className="ui-win__age">14m</span>
+                        </li>
+                        <li className="ui-win__row" data-row>
+                          <span className="ui-avatar" data-tone="2">
+                            MC
+                          </span>
+                          <span className="ui-win__who">Monaco</span>
+                          <span className="ui-win__sub">src/components/CollaborativeEditor.jsx</span>
+                          <span className="ui-win__st is-done" data-st>
+                            Saved
+                          </span>
+                          <span className="ui-win__age">21m</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Pinned Chapters Moment */}
+        <section
+          className="section ground-surface"
+          id="workflow"
+          style={{ '--h': 2 }}
+          data-moment="pinned-chapters"
+          aria-labelledby="workflow-h"
+        >
+          <div className="wrap mo-pc__grid">
+            <div className="mo-pc__text">
+              <h2 id="workflow-h">From rough sketch to shipped code</h2>
+              <ol className="mo-pc__steps">
+                <li className="mo-pc__step">
+                  <h3>1. Sketch the architecture</h3>
+                  <p>
+                    Map system flows on shared Excalidraw boards before opening a single ticket.
+                  </p>
+                  <div className="mo-pc__visual">
+                    <div className="dg" data-diagram={HUB_DIAGRAM} />
+                  </div>
+                </li>
+                <li className="mo-pc__step">
+                  <h3>2. Write the shared spec</h3>
+                  <p>
+                    Edit Quill documents together over Yjs and Hocuspocus, or import existing DOCX
+                    and PDF files.
+                  </p>
+                  <div className="mo-pc__visual">
+                    <div className="ui ui-panel ui-doc" data-ui="doc">
+                      <article className="ui-doc__page">
+                        <div className="ui-doc__label">Release 2.4 spec</div>
+                        <div className="ui-doc__title">Real-time document sync</div>
+                        <div className="ui-doc__text">
+                          Each project opens a shared{' '}
+                          <mark className="ui-doc__mark is-on">Y.Doc room</mark> backed by
+                          Hocuspocus WebSockets.
+                        </div>
+                        <div className="ui-doc__text">
+                          Offline edits merge automatically when your connection returns.
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </li>
+                <li className="mo-pc__step">
+                  <h3>3. Ship in the code workspace</h3>
+                  <p>
+                    Open the in-browser Monaco editor right beside the project specs and keep a
+                    LiveKit huddle docked.
+                  </p>
+                  <div className="mo-pc__visual">
+                    <div className="ui ui-panel ui-code" data-ui="code">
+                      <div className="ui-code__tabs">
+                        <span className="ui-code__tab is-on">
+                          <i className="ui-code__lang">JS</i>CollaborativeEditor.jsx
+                        </span>
+                        <span className="ui-spacer" />
+                        <span className="ui-chip ui-chip--plain ui-code__chip">Synced</span>
+                      </div>
+                      <pre className="ui-code__pre">
+                        <code>
+                          <span className="ui-code__ln" data-n="1">
+                            <span className="k">const</span> ydoc = <span className="k">new</span>{' '}
+                            <span className="f">Y.Doc</span>();
+                          </span>
+                          <span className="ui-code__ln is-mark" data-n="2">
+                            <span className="k">const</span> provider ={' '}
+                            <span className="k">new</span>{' '}
+                            <span className="f">HocuspocusProvider</span>(&#123; url, name &#125;);
+                          </span>
+                          <span className="ui-code__ln" data-n="3">
+                            <span className="k">new</span>{' '}
+                            <span className="f">QuillBinding</span>(ydoc.getText(), quill);
+                          </span>
+                        </code>
+                      </pre>
+                    </div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div className="mo-pc__visuals frame" />
+          </div>
+        </section>
+
+        {/* Section 4: Features 2x2 on Dark Band */}
+        <section
+          className="section ground-inverse"
+          id="modules"
+          style={{ '--h': 2 }}
+          aria-labelledby="modules-h"
+        >
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="modules-h">
+                Built for real-time collaboration.{' '}
+                <span className="muted">Four engines working together.</span>
+              </h2>
+            </div>
+
+            <div className="grid">
+              <article className="card card--row span-6 m-nolift">
+                <h3>Edits documents concurrently</h3>
+                <p>
+                  Quill, Yjs, and Hocuspocus keep specs synced across browsers with DOCX and PDF
+                  import built in.
+                </p>
+                <div className="panel panel--flush">
+                  <div className="stage stage--fade-b">
+                    <div
+                      className="at-rise fit"
+                      style={{ '--fit-max': '340px', '--ax': 'max(24px, 50% - 170px)', '--ay': '32px' }}
+                    >
+                      <div className="ui ui-panel ui-doc" data-ui="doc">
+                        <article className="ui-doc__page">
+                          <div className="ui-doc__label">Architecture note</div>
+                          <div className="ui-doc__title">Workspace sync</div>
+                          <div className="ui-doc__text">
+                            Collaborators edit the same document without locking or manual merges.
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="card card--row span-6 m-nolift">
+                <h3>Sketches systems on shared boards</h3>
+                <p>
+                  Multiplayer Excalidraw canvases sit inside each project with
+                  drawing-to-code assistance.
+                </p>
+                <div className="panel panel--flush">
+                  <div className="dg" data-diagram={HUB_DIAGRAM} />
+                </div>
+              </article>
+
+              <article className="card card--row span-6 m-nolift">
+                <h3>Tracks sprint tasks by priority</h3>
+                <p>
+                  Move tasks across To Do, In Progress, Review, and Done with due dates and project
+                  member roles.
+                </p>
+                <div className="panel panel--flush">
+                  <div className="stage stage--fade-b">
+                    <div
+                      className="at-rise fit"
+                      style={{ '--fit-max': '340px', '--ax': 'max(24px, 50% - 170px)', '--ay': '32px' }}
+                    >
+                      <div className="ui ui-panel ui-checks" data-ui="checklist">
+                        <div className="ui-checks__head">
+                          <div className="ui-title">Sprint 14</div>
+                          <span className="ui-spacer" />
+                          <div className="ui-meta">3 of 4</div>
+                        </div>
+                        <div className="ui-checks__bar">
+                          <i style={{ '--k': '0.75' }} />
+                        </div>
+                        <ul className="ui-checks__list">
+                          <li className="ui-check is-done">
+                            <span className="ui-check__box" />
+                            <span className="ui-check__label">Connect Hocuspocus doc room</span>
+                          </li>
+                          <li className="ui-check is-done">
+                            <span className="ui-check__box" />
+                            <span className="ui-check__label">Add DOCX and PDF import</span>
+                          </li>
+                          <li className="ui-check is-done">
+                            <span className="ui-check__box" />
+                            <span className="ui-check__label">Wire Excalidraw board sync</span>
+                          </li>
+                          <li className="ui-check">
+                            <span className="ui-check__box" />
+                            <span className="ui-check__label">Review Monaco file tree</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article className="card card--row span-6 m-nolift">
+                <h3>Keeps video huddles docked</h3>
+                <p>
+                  LiveKit meetings run in a persistent layer so calls stay connected while you switch
+                  between boards and code.
+                </p>
+                <div className="panel panel--flush">
+                  <div className="stage stage--fade-b">
+                    <div
+                      className="at-rise fit"
+                      style={{ '--fit-max': '340px', '--ax': 'max(24px, 50% - 170px)', '--ay': '32px' }}
+                    >
+                      <div className="ui ui-panel ui-voice" data-ui="voice">
+                        <div className="ui-voice__top">
+                          <span className="ui-chip ui-chip--ink">In huddle</span>
+                          <span className="ui-spacer" />
+                          <span className="ui-voice__time">14:20</span>
+                        </div>
+                        <div className="ui-voice__who">
+                          <span className="ui-voice__name">converge-core</span>
+                          <span className="ui-voice__with">with Naitik &amp; Nischal</span>
+                        </div>
+                        <div className="ui-voice__cap">
+                          Walking through the Yjs document binding before sprint sign-off.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: FAQ + Architecture Panel */}
+        <section className="section" id="faq" aria-labelledby="faq-h">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="faq-h">Architecture and setup questions.</h2>
+            </div>
+
+            <div className="grid grid--top">
+              <dl className="faq span-7">
+                <div>
+                  <dt>How does real-time document editing work?</dt>
+                  <dd>
+                    Documents use Quill bound to a Yjs shared document over Hocuspocus WebSockets,
+                    so multiple team members can edit concurrently and import existing DOCX or PDF
+                    files.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Which whiteboard tools are included?</dt>
+                  <dd>
+                    ConvergeDesk includes collaborative Excalidraw boards, backed by Yjs and
+                    Hocuspocus, along with an AI drawing-to-code panel inside board views.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Can teams edit code inside ConvergeDesk?</dt>
+                  <dd>
+                    Yes. The code workspace embeds a Monaco editor with multi-file project trees
+                    alongside your project documents and task boards.
+                  </dd>
+                </div>
+                <div>
+                  <dt>Who built ConvergeDesk?</dt>
+                  <dd>
+                    ConvergeDesk is a modular full-stack project developed by Naitik, with the
+                    collaborative documents module credited to Nischal Mahajan.
+                  </dd>
+                </div>
+              </dl>
+
+                              <div className="panel panel--flush span-5" data-visual>
+                  <div className="dg" data-diagram={HUB_DIAGRAM} />
+                </div>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border-subtle)]">
-        <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-[7px] bg-[var(--ink)] text-[var(--on-ink)]">
-              <span className="font-display text-[9px] font-bold">S</span>
-            </span>
-            <span className="font-display text-[12px] font-semibold">ConvergeDesk</span>
-            <span className="text-[11px] text-[var(--text-muted)]">Studio workspace</span>
+      {/* Footer */}
+      <footer className="closing footer--dark ground-inverse" id="contact">
+        <div className="wrap">
+          <div className="closing__cta close--word">
+            <div className="closing__head">
+              <h2>Start a shared project workspace</h2>
+              <Link className="btn btn--primary" to={primaryHref}>
+                {primaryLabel}
+              </Link>
+            </div>
+            <div className="cd-word-close" aria-hidden="true">
+              ConvergeDesk
+            </div>
           </div>
-          <p className="text-[11px] text-[var(--text-muted)]">
-            Built for teams that think, plan and build in the same place.
-          </p>
+
+          <div className="footer__dir">
+            <div className="grid">
+              <div className="span-4">
+                <a className="nav__logo" href="#top">
+                  <span className="mark" data-mark="arc" aria-hidden="true" />
+                  ConvergeDesk
+                </a>
+              </div>
+              <div className="footer__col span-2">
+                <h3>Workspace</h3>
+                <a href="#workspace">Overview</a>
+                <Link to="/projects">Projects</Link>
+                <Link to="/tasks">Tasks</Link>
+              </div>
+              <div className="footer__col span-2">
+                <h3>Workflow</h3>
+                <a href="#workflow">Sketch</a>
+                <Link to="/documents">Documents</Link>
+                <Link to="/whiteboards">Whiteboards</Link>
+              </div>
+              <div className="footer__col span-2">
+                <h3>Modules</h3>
+                <a href="#modules">Engines</a>
+                <Link to="/code">Code editor</Link>
+                <Link to="/meetings">Meetings</Link>
+              </div>
+              <div className="footer__col span-2">
+                <h3>Account</h3>
+                <a href="#faq">Questions</a>
+                <Link to="/login">Sign in</Link>
+                <Link to="/signup">Sign up</Link>
+              </div>
+            </div>
+
+            <div className="footer__legal">
+              <span>ConvergeDesk · Naitik &amp; Nischal Mahajan</span>
+              <span>{new Date().getFullYear()}</span>
+            </div>
+          </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 };

@@ -1,8 +1,7 @@
 import React from 'react';
 
 /**
- * PageHeader — the single header anatomy for every authenticated page.
- * eyebrow → display heading → description → actions.
+ * PageHeader — consistent header anatomy for authenticated workspace pages.
  */
 export const PageHeader = ({
   eyebrow,
@@ -13,17 +12,23 @@ export const PageHeader = ({
   className = '',
 }) => (
   <header
-    className={`flex flex-col gap-5 border-b border-[var(--border-subtle)] pb-6 sm:flex-row sm:items-end sm:justify-between ${className}`}
+    className={`flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-5 sm:flex-row sm:items-end sm:justify-between ${className}`}
   >
     <div className="min-w-0">
-      {eyebrow && <p className="sx-eyebrow mb-2.5">{eyebrow}</p>}
-      <h1 className="sx-display-m text-[var(--text-primary)]">{title}</h1>
+      {eyebrow && (
+        <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--text-muted)]">
+          {eyebrow}
+        </p>
+      )}
+      <h1 className="text-[24px] font-semibold tracking-[-0.025em] text-[var(--text-primary)] sm:text-[28px]">
+        {title}
+      </h1>
       {description && (
-        <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-[var(--text-muted)]">
+        <p className="mt-1.5 max-w-2xl text-[14px] leading-relaxed text-[var(--text-secondary)]">
           {description}
         </p>
       )}
-      {meta && <div className="mt-3 flex flex-wrap items-center gap-2">{meta}</div>}
+      {meta && <div className="mt-3.5 flex flex-wrap items-center gap-2">{meta}</div>}
     </div>
     {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
   </header>

@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../components/common/Button';
 import { useToast } from '../context/ToastContext';
+import { formatRunOutput, isJudge0Runnable, runCode } from '../api/codeExecution';
 
 const initialFiles = [
   {
@@ -92,6 +93,9 @@ const fileMeta = (name) => {
     return { label: 'React', color: '#e8c56a', short: 'JS' };
   if (ext === 'py') return { label: 'Python', color: '#7ab6f5', short: 'PY' };
   if (ext === 'sql') return { label: 'SQL', color: '#a5a4ff', short: 'SQL' };
+  if (ext === 'java') return { label: 'Java', color: '#f0a06a', short: 'JAVA' };
+  if (ext === 'cpp' || ext === 'cc' || ext === 'cxx')
+    return { label: 'C++', color: '#8fa7ff', short: 'C++' };
   if (ext === 'css') return { label: 'CSS', color: '#7dc9ff', short: 'CSS' };
   if (ext === 'html') return { label: 'HTML', color: '#e8966a', short: 'HTM' };
   return { label: 'File', color: '#9ba1a6', short: 'TXT' };
@@ -177,13 +181,32 @@ export const CodeWorkspacePage = () => {
     }
   };
 
-  const handleRunCode = () => {
+  const handleRunCode = async () => {
     if (!currentFile) return;
     const extension = currentFile.name.split('.').pop()?.toLowerCase();
+
+    if (isJudge0Runnable(currentFile.name)) {
+      setIsRunning(true);
+      setIsOutputOpen(true);
+      setRunOutput([`Compiling and running ${currentFile.name}…`]);
+      try {
+        const payload = await runCode({
+          path: currentFile.name,
+          sourceCode: currentFile.content,
+        });
+        setRunOutput(formatRunOutput(payload));
+      } catch (err) {
+        setRunOutput([err instanceof Error ? err.message : 'Could not run this file.']);
+      } finally {
+        setIsRunning(false);
+      }
+      return;
+    }
+
     if (!['js', 'jsx'].includes(extension || '')) {
       setIsOutputOpen(true);
       setRunOutput([
-        'Run supports .js/.jsx files only. TypeScript/TSX and Python require a configured execution or preview service.',
+        'Run supports JavaScript (.js/.jsx), C++ (.cpp), Python (.py) and Java (.java) files.',
       ]);
       return;
     }
@@ -232,7 +255,18 @@ export const CodeWorkspacePage = () => {
     const filename = prompt('Name the new file (e.g. index.js):');
     if (!filename || !filename.trim()) return;
     const ext = filename.split('.').pop() || '';
-    const lang = ext === 'py' ? 'python' : ext === 'sql' ? 'sql' : ext === 'css' ? 'css' : 'javascript';
+    const lang =
+      ext === 'py'
+        ? 'python'
+        : ext === 'java'
+          ? 'java'
+          : ext === 'sql'
+            ? 'sql'
+            : ext === 'css'
+              ? 'css'
+              : ['cpp', 'cc', 'cxx'].includes(ext)
+                ? 'cpp'
+                : 'javascript';
     const newFile = {
       name: filename.trim(),
       language: lang,
@@ -246,7 +280,7 @@ export const CodeWorkspacePage = () => {
 
   if (!currentFile) {
     return (
-      <div className="flex h-[calc(100vh-64px)] items-center justify-center bg-[#0b0c0e] text-[#9ba1a6]">
+      <div className="flex h-full min-h-0 items-center justify-center bg-[#0b0c0e] text-[#9ba1a6]">
         No files in this workspace.
       </div>
     );
@@ -255,7 +289,7 @@ export const CodeWorkspacePage = () => {
   const lineCount = currentFile.content.split('\n').length;
 
   return (
-    <div className="flex h-[calc(100vh-64px)] flex-col overflow-hidden bg-[#0b0c0e] text-[#d6d9dd]">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[#0b0c0e] text-[#d6d9dd]">
       {/* Workspace toolbar */}
       <div className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] bg-[#101113] px-3">
         <div className="flex min-w-0 items-center gap-2.5">
@@ -266,14 +300,14 @@ export const CodeWorkspacePage = () => {
           >
             <Files className="h-4 w-4" />
           </button>
-          <span className="font-display text-[12px] font-semibold text-[#f4f4f2]">
+          <span className="font-display text-[13px] font-semibold text-[#f4f4f2]">
             Collaborative code
           </span>
-          <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-[#9ba1a6] sm:flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 font-mono text-[11px] text-[#9ba1a6] sm:flex">
             <Command className="h-2.5 w-2.5" /> studio
           </span>
           <span
-            className={`flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-medium ${
+            className={`flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium ${
               isConnected
                 ? 'bg-[#2bd76b]/10 text-[#46d98a]'
                 : 'bg-[#ffd000]/10 text-[#ffc53d]'
@@ -285,7 +319,7 @@ export const CodeWorkspacePage = () => {
         </div>
 
         <div className="flex items-center gap-1">
-          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2 py-1 text-[10px] text-[#9ba1a6] sm:flex">
+          <span className="mr-1 hidden items-center gap-1.5 rounded-full border border-white/[0.08] px-2 py-1 text-[11px] text-[#9ba1a6] sm:flex">
             <Users className="h-3 w-3" /> 2 peers
           </span>
           <Button
@@ -314,7 +348,7 @@ export const CodeWorkspacePage = () => {
             onClick={handleRunCode}
             disabled={isRunning}
             leftIcon={<Play className="h-3 w-3" />}
-            className="!h-7 !rounded-[7px] !px-3 !text-[11px]"
+            className="rounded-[7px]"
           >
             {isRunning ? 'Running…' : 'Run'}
           </Button>
@@ -350,7 +384,7 @@ export const CodeWorkspacePage = () => {
           } shrink-0 flex-col border-r border-white/[0.07] bg-[#0f1011] md:static md:flex md:w-[232px]`}
         >
           <div className="flex h-9 items-center justify-between border-b border-white/[0.06] px-3">
-            <span className="font-display text-[10px] font-bold uppercase tracking-[0.09em] text-[#9ba1a6]">
+            <span className="font-display text-[11px] font-bold uppercase tracking-[0.09em] text-[#9ba1a6]">
               Explorer
             </span>
             <button
@@ -362,7 +396,7 @@ export const CodeWorkspacePage = () => {
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 px-3 py-2 text-[10.5px] text-[#9ba1a6]">
+          <div className="flex items-center gap-1.5 px-3 py-2 text-[11px] text-[#9ba1a6]">
             <ChevronDown className="h-3 w-3" />
             <span className="font-medium text-[#c3c7cc]">PROJECT-SPRINT-ALPHA</span>
           </div>
@@ -378,14 +412,14 @@ export const CodeWorkspacePage = () => {
                     setActiveFileIndex(idx);
                     setIsExplorerOpen(false);
                   }}
-                  className={`group flex w-full items-center gap-2 rounded-[5px] px-2 py-[5px] text-left text-[11.5px] transition-colors ${
+                  className={`group flex w-full items-center gap-2 rounded-[5px] px-2 py-[5px] text-left text-[12px] transition-colors ${
                     isActive
                       ? 'bg-[#8b8aff]/12 text-[#f4f4f2]'
                       : 'text-[#9ba1a6] hover:bg-white/[0.05] hover:text-[#f4f4f2]'
                   }`}
                 >
                   <span
-                    className="font-mono text-[8px] font-bold"
+                    className="font-mono text-[10.5px] font-bold"
                     style={{ color: fm.color }}
                   >
                     {fm.short}
@@ -399,7 +433,7 @@ export const CodeWorkspacePage = () => {
 
           <button
             onClick={handleAddFile}
-            className="flex items-center gap-1.5 border-t border-white/[0.06] px-3 py-2.5 text-[10.5px] text-[#9ba1a6] hover:text-white"
+            className="flex items-center gap-1.5 border-t border-white/[0.06] px-3 py-2.5 text-[11px] text-[#9ba1a6] hover:text-white"
           >
             <Plus className="h-3 w-3" /> New file
           </button>
@@ -413,7 +447,7 @@ export const CodeWorkspacePage = () => {
               <button
                 key={`${file.name}-m-${idx}`}
                 onClick={() => setActiveFileIndex(idx)}
-                className={`shrink-0 rounded-[5px] px-2 py-1 font-mono text-[10px] ${
+                className={`shrink-0 rounded-[5px] px-2 py-1 font-mono text-[11px] ${
                   idx === activeFileIndex
                     ? 'bg-white/[0.08] text-white'
                     : 'text-[#8f959c]'
@@ -433,13 +467,13 @@ export const CodeWorkspacePage = () => {
                 <button
                   key={`tab-${file.name}-${idx}`}
                   onClick={() => setActiveFileIndex(idx)}
-                  className={`group relative flex shrink-0 items-center gap-2 border-r border-white/[0.06] px-3.5 text-[11px] transition-colors ${
+                  className={`group relative flex shrink-0 items-center gap-2 border-r border-white/[0.06] px-3.5 text-[12px] transition-colors ${
                     isActive
                       ? 'bg-[#0b0c0e] text-[#f4f4f2]'
                       : 'text-[#8f959c] hover:bg-white/[0.03] hover:text-[#c3c7cc]'
                   }`}
                 >
-                  <span className="font-mono text-[8px] font-bold" style={{ color: fm.color }}>
+                  <span className="font-mono text-[10.5px] font-bold" style={{ color: fm.color }}>
                     {fm.short}
                   </span>
                   {file.name}
@@ -450,7 +484,7 @@ export const CodeWorkspacePage = () => {
           </div>
 
           {/* Breadcrumb */}
-          <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-white/[0.05] px-4 font-mono text-[10px] text-[#8f959c]">
+          <div className="flex h-7 shrink-0 items-center gap-1.5 border-b border-white/[0.05] px-4 font-mono text-[11px] text-[#8f959c]">
             <span>project-sprint-alpha</span>
             <span className="text-[#5c6166]">/</span>
             <span className="text-[#c3c7cc]">{currentFile.name}</span>
@@ -485,33 +519,33 @@ export const CodeWorkspacePage = () => {
             <div className="shrink-0 border-t border-white/[0.07] bg-[#0f1011]">
               <div className="flex h-8 items-center gap-2 px-3">
                 <Terminal className="h-3 w-3 text-[#8b8aff]" />
-                <span className="font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[#c3c7cc]">
+                <span className="font-display text-[11px] font-bold uppercase tracking-[0.08em] text-[#c3c7cc]">
                   Output
                 </span>
                 <button
                   onClick={() => setRunOutput([])}
-                  className="ml-auto text-[10px] text-[#8f959c] hover:text-white"
+                  className="ml-auto text-[11px] text-[#8f959c] hover:text-white"
                 >
                   Clear
                 </button>
                 <button
                   onClick={() => setIsOutputOpen(false)}
-                  className="text-[10px] text-[#8f959c] hover:text-white"
+                  className="text-[11px] text-[#8f959c] hover:text-white"
                   aria-label="Close output"
                 >
                   ×
                 </button>
               </div>
-              <pre className="max-h-24 overflow-auto whitespace-pre-wrap break-words px-3 pb-3 font-mono text-[10.5px] leading-relaxed text-[#9ba1a6]">
+              <pre className="max-h-24 overflow-auto whitespace-pre-wrap break-words px-3 pb-3 font-mono text-[11px] leading-relaxed text-[#9ba1a6]">
                 {runOutput.length
                   ? runOutput.join('\n')
-                  : 'Run a .js or .jsx file to see console output here.'}
+                  : 'Run a .js, .cpp, .py or .java file to see output here.'}
               </pre>
             </div>
           )}
 
           {/* Status bar */}
-          <div className="flex h-6 shrink-0 items-center justify-between gap-3 bg-[#8b8aff] px-3 font-mono text-[9.5px] text-[#0a0b0d]">
+          <div className="flex h-6 shrink-0 items-center justify-between gap-3 bg-[#8b8aff] px-3 font-mono text-[10.5px] text-[#0a0b0d]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
                 {isConnected ? <Wifi className="h-2.5 w-2.5" /> : <WifiOff className="h-2.5 w-2.5" />}
@@ -519,11 +553,11 @@ export const CodeWorkspacePage = () => {
               </span>
               <span className="opacity-70">main</span>
             </div>
-            <div className="flex items-center gap-3">
-              <span>{lineCount} lines</span>
-              <span className="hidden sm:inline">{meta.label}</span>
-              <span>UTF-8</span>
-              <span>Spaces: 2</span>
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="shrink-0">{lineCount} lines</span>
+              <span className="hidden shrink-0 lg:inline">{meta.label}</span>
+              <span className="shrink-0">UTF-8</span>
+              <span className="hidden shrink-0 lg:inline">Spaces: 2</span>
             </div>
           </div>
         </div>

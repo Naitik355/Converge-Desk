@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Editor from '@monaco-editor/react';
 import {
   Code2,
@@ -17,6 +17,11 @@ import {
 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useToast } from '../../context/ToastContext';
+import {
+  formatRunOutput,
+  isJudge0Runnable,
+  runCode,
+} from '../../api/codeExecution';
 import {
   createProjectCodeFile,
   getProjectCodeFile,
@@ -103,6 +108,56 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
   const [expandedFolders, setExpandedFolders] = useState({});
 
   const dirty = content !== savedContent;
+  const selectedFileRef = useRef(null);
+  const dirtyRef = useRef(false);
+  const syncingRef = useRef(false);
+
+  useEffect(() => {
+    selectedFileRef.current = selectedFile;
+  }, [selectedFile]);
+
+  useEffect(() => {
+    dirtyRef.current = dirty;
+  }, [dirty]);
+
+  // Other project members can create, rename or delete files while this panel is
+  // open. Refresh the explorer in the background so shared files show up without
+  // a page reload, without touching the open editor or unsaved edits.
+  const syncFileList = useCallback(async () => {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    try {
+      const items = await getProjectCodeFiles(projectId);
+      setFiles(items);
+      const selected = selectedFileRef.current;
+      if (selected && !items.some((file) => file.id === selected.id) && !dirtyRef.current) {
+        setSelectedFile(null);
+        setContent('');
+        setSavedContent('');
+        setVersion(1);
+        setConflict(false);
+      }
+    } catch {
+      // Best effort: the "Refresh files" button reports errors to the user.
+    } finally {
+      syncingRef.current = false;
+    }
+  }, [projectId]);
+
+  useEffect(() => {
+    const POLL_INTERVAL_MS = 8000;
+    const syncWhenVisible = () => {
+      if (document.visibilityState === 'visible') void syncFileList();
+    };
+    const timer = window.setInterval(syncWhenVisible, POLL_INTERVAL_MS);
+    window.addEventListener('focus', syncWhenVisible);
+    document.addEventListener('visibilitychange', syncWhenVisible);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', syncWhenVisible);
+      document.removeEventListener('visibilitychange', syncWhenVisible);
+    };
+  }, [syncFileList]);
 
   const loadFiles = useCallback(async (keepSelection = true) => {
     setLoading(true);
@@ -270,10 +325,25 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
     }
   };
 
-  const handleRun = () => {
+  const handleRun = async () => {
     if (!selectedFile) return;
+
+    if (isJudge0Runnable(selectedFile.path)) {
+      setRunning(true);
+      setRunOutput([`Compiling and running ${selectedFile.path}…`]);
+      try {
+        const payload = await runCode({ path: selectedFile.path, sourceCode: content });
+        setRunOutput(formatRunOutput(payload));
+      } catch (err) {
+        setRunOutput([err instanceof Error ? err.message : 'Could not run this file.']);
+      } finally {
+        setRunning(false);
+      }
+      return;
+    }
+
     if (languageForPath(selectedFile.path) !== 'javascript') {
-      setRunOutput(['Run currently supports JavaScript (.js/.jsx) files only. Other languages need a configured execution service.']);
+      setRunOutput(['Run supports JavaScript (.js/.jsx), C++ (.cpp), Python (.py) and Java (.java) files.']);
       return;
     }
     setRunning(true);
@@ -436,7 +506,7 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
           <h3 className="mt-1 font-display text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
             Project code
           </h3>
-          <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">
             Edit project files in the browser. Changes are saved explicitly.
           </p>
         </div>
@@ -452,7 +522,7 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
               New file
             </Button>
           )}
-          <Button size="sm" variant="outline" onClick={handleRun} disabled={!selectedFile || running}
+          <Button size="sm" variant="outline" onClick={() => void handleRun()} disabled={!selectedFile || running}
             leftIcon={running ? <Loader2 className="h-4 w-4 animate-spin text-[var(--accent)]" /> : <Play className="h-4 w-4" />}>
             {running ? 'Running…' : 'Run'}
           </Button>
@@ -494,7 +564,7 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
               {selectedFile?.path || 'Select a file'}
               {dirty && <span className="ml-2 text-[var(--warning)]">● Unsaved</span>}
             </div>
-            {selectedFile && <span className="shrink-0 text-[11px] text-[var(--text-muted)]">{canEdit ? 'Editable' : 'Read only'}</span>}
+            {selectedFile && <span className="shrink-0 text-[12px] text-[var(--text-muted)]">{canEdit ? 'Editable' : 'Read only'}</span>}
           </div>
           {selectedFile ? (
             <div className="relative">
@@ -530,7 +600,7 @@ export const CodeEditorPanel = ({ projectId, canEdit }) => {
           <Terminal className="h-4 w-4 text-[var(--accent)]" /> Run output
           <button type="button" className="ml-auto text-[var(--text-muted)] hover:text-[var(--text-primary)]" onClick={() => setRunOutput([])}>Clear</button>
         </div>
-        <pre className="max-h-48 min-h-16 overflow-auto whitespace-pre-wrap break-words p-4 font-mono text-xs text-[var(--text-secondary)]">{runOutput.length ? runOutput.join('\n') : 'Run a JavaScript (.js) file to see console output here.'}</pre>
+        <pre className="max-h-48 min-h-16 overflow-auto whitespace-pre-wrap break-words p-4 font-mono text-xs text-[var(--text-secondary)]">{runOutput.length ? runOutput.join('\n') : 'Run a .js, .cpp, .py or .java file to see output here.'}</pre>
       </section>
     </div>
       );

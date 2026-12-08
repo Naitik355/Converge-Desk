@@ -166,7 +166,7 @@ export const TasksPage = () => {
             placeholder="Search tasks or projects…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-9 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] pl-9 pr-9 text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+            className="h-9 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] pl-9 pr-9 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:bg-[var(--surface)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
           />
           {search && (
             <button
@@ -183,7 +183,7 @@ export const TasksPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="h-9 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 font-display text-[11.5px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
+            className="h-9 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 font-display text-[12px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value="all">All statuses</option>
             <option value="todo">To do</option>
@@ -194,7 +194,7 @@ export const TasksPage = () => {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="h-9 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 font-display text-[11.5px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
+            className="h-9 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 font-display text-[12px] font-semibold text-[var(--text-secondary)] focus:border-[var(--accent)] focus:outline-none"
           >
             <option value="all">All priorities</option>
             <option value="high">High priority</option>
@@ -208,7 +208,7 @@ export const TasksPage = () => {
                 setStatusFilter('all');
                 setPriorityFilter('all');
               }}
-              className="h-9 rounded-[8px] px-2.5 font-display text-[11.5px] font-semibold text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+              className="h-9 rounded-[8px] px-2.5 font-display text-[12px] font-semibold text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
             >
               Reset
             </button>
@@ -251,18 +251,18 @@ export const TasksPage = () => {
                 <header className="flex items-center justify-between px-1.5 pb-2.5 pt-1">
                   <div className="flex items-center gap-2">
                     <Icon className="h-3.5 w-3.5" style={{ color: column.tone }} />
-                    <h3 className="font-display text-[11.5px] font-bold uppercase tracking-[0.07em] text-[var(--text-secondary)]">
+                    <h3 className="font-display text-[12px] font-bold uppercase tracking-[0.07em] text-[var(--text-secondary)]">
                       {column.label}
                     </h3>
                   </div>
-                  <span className="rounded-full bg-[var(--surface)] px-1.5 py-0.5 text-[9.5px] font-semibold text-[var(--text-muted)]">
+                  <span className="rounded-full bg-[var(--surface)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-muted)]">
                     {columnTasks.length}
                   </span>
                 </header>
 
                 <div className="flex-1 space-y-2">
                   {columnTasks.length === 0 ? (
-                    <div className="flex h-24 items-center justify-center rounded-[9px] border border-dashed border-[var(--border-strong)] px-3 text-center text-[10.5px] text-[var(--text-muted)]">
+                    <div className="flex h-24 items-center justify-center rounded-[9px] border border-dashed border-[var(--border-strong)] px-3 text-center text-[11px] text-[var(--text-muted)]">
                       Nothing here
                     </div>
                   ) : (
@@ -291,7 +291,7 @@ export const TasksPage = () => {
                   {['Task', 'Project', 'Status', 'Priority', 'Due', ''].map((head) => (
                     <th
                       key={head}
-                      className="px-4 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]"
+                      className="px-4 py-2.5 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--text-muted)]"
                     >
                       {head}
                     </th>
@@ -306,12 +306,12 @@ export const TasksPage = () => {
                     className="group cursor-pointer transition-colors hover:bg-[var(--surface-hover)]"
                   >
                     <td className="px-4 py-3">
-                      <span className="text-[12.5px] font-medium text-[var(--text-primary)]">
+                      <span className="text-[13px] font-medium text-[var(--text-primary)]">
                         {task.title}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1.5 text-[11.5px] text-[var(--text-muted)]">
+                      <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]">
                         <FolderKanban className="h-3 w-3" />
                         {task.projectName}
                       </span>
@@ -320,7 +320,7 @@ export const TasksPage = () => {
                       <select
                         value={task.status}
                         onChange={(e) => handleStatusChange(task.id, e.target.value)}
-                        className="cursor-pointer rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2 py-1 text-[11px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                        className="cursor-pointer rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2 py-1 text-[12px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                       >
                         {Object.entries(STATUS_LABELS).map(([value, label]) => (
                           <option key={value} value={value}>
@@ -333,7 +333,7 @@ export const TasksPage = () => {
                       <PriorityBadge priority={task.priority} />
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 text-[11px] text-[var(--text-muted)]">
+                      <span className="inline-flex items-center gap-1 text-[12px] text-[var(--text-muted)]">
                         <CalendarDays className="h-3 w-3" />
                         {task.due_date
                           ? new Date(task.due_date).toLocaleDateString('en-US', {

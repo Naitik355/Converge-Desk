@@ -18,7 +18,7 @@ export const Textarea = React.forwardRef(
           id={textareaId}
           ref={ref}
           rows={rows}
-          className={`w-full bg-[var(--surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-[13px] leading-relaxed rounded-[var(--radius-control)] border p-3 font-sans transition-all duration-150 focus:outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-soft)] resize-y ${
+          className={`w-full bg-[var(--surface)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] text-[14px] leading-relaxed rounded-[var(--radius-control)] border p-3.5 font-sans transition-all duration-150 focus:outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-soft)] resize-y ${
             error
               ? 'border-[var(--error)]'
               : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'

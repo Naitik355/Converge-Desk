@@ -40,14 +40,14 @@ export const LoginPage = () => {
       title="Sign in to ConvergeDesk"
       description="Pick up where your team left off — documents, tasks and canvases are waiting."
       footer={
-        <div className="flex flex-col gap-2 text-[12px] text-[var(--text-muted)]">
+        <div className="flex flex-col gap-2 text-[13px] text-[var(--text-muted)]">
           <p>
             New to ConvergeDesk?{' '}
             <Link to="/signup" className="font-semibold text-[var(--accent)] hover:underline">
               Create an account
             </Link>
           </p>
-          <Link to="/landing" className="text-[11.5px] hover:text-[var(--text-primary)]">
+          <Link to="/landing" className="text-[12px] hover:text-[var(--text-primary)]">
             ← Back to product overview
           </Link>
         </div>
@@ -56,7 +56,7 @@ export const LoginPage = () => {
       {error && (
         <div
           role="alert"
-          className="mb-4 rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] p-3 text-[12px] text-[var(--error)]"
+          className="mb-4 rounded-[var(--radius-control)] border border-[var(--error)]/25 bg-[var(--error-soft)] p-3 text-[13px] text-[var(--error)]"
         >
           {error}
         </div>

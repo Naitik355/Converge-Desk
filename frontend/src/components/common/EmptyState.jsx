@@ -33,18 +33,18 @@ export const EmptyState = ({
 
   return (
     <div
-      className={`flex flex-col items-center justify-center text-center rounded-[var(--radius-card)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-inset)] ${
-        compact ? 'p-6' : 'p-10 sm:p-12'
+      className={`relative flex flex-col items-center justify-center rounded-[var(--radius-card)] border border-dashed border-[var(--border-strong)] bg-[var(--surface-inset)] text-center ${
+        compact ? 'p-6' : 'p-10 sm:p-14'
       }`}
     >
-      <div className="w-11 h-11 rounded-[12px] bg-[var(--surface)] border border-[var(--border-subtle)] text-[var(--accent)] flex items-center justify-center mb-4 shadow-[var(--shadow-xs)]">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)] shadow-[var(--shadow-xs)]">
         {renderIcon()}
       </div>
       <h3 className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
         {title}
       </h3>
       {description && (
-        <p className="mt-1.5 mb-5 max-w-sm text-[12.5px] leading-relaxed text-[var(--text-muted)]">
+        <p className="mt-2 mb-5 max-w-sm text-[13px] leading-relaxed text-[var(--text-muted)]">
           {description}
         </p>
       )}

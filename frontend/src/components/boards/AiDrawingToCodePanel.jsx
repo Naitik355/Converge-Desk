@@ -14,6 +14,7 @@ import {
   ArrowRight,
   Terminal,
 } from "lucide-react";
+import { exportToBlob } from "@excalidraw/excalidraw";
 import { Button } from "../common/Button";
 import { useToast } from "../../context/ToastContext";
 
@@ -21,7 +22,7 @@ export const AiDrawingToCodePanel = ({
   isOpen,
   onClose,
   boardTitle = "Current Board",
-  editor,
+  excalidrawApi,
 }) => {
   const [targetType, setTargetType] = useState("react_tailwind");
   const [customPrompt, setCustomPrompt] = useState("");
@@ -41,31 +42,28 @@ export const AiDrawingToCodePanel = ({
   if (!isOpen) return null;
 
   const handleGenerate = async () => {
-    if (!editor) {
+    if (!excalidrawApi) {
       setErrorMessage("The whiteboard editor is not connected yet.");
       return;
     }
 
-    const shapes = editor.getCurrentPageShapes();
+    const elements = excalidrawApi.getSceneElements();
 
-    if (!shapes.length) {
+    if (!elements.length) {
       setErrorMessage(
         "Draw something on the whiteboard before generating code.",
       );
       return;
     }
 
-    const { exportToBlob } = await import("tldraw");
-
-    const image = await editor.toImage(
-      shapes.map((shape) => shape.id),
-      {
-        format: "png",
-        background: true,
-        scale: 2,
-      },
-    );
-
+    const image = await exportToBlob({
+      elements,
+      files: excalidrawApi.getFiles(),
+      appState: { exportBackground: true, viewBackgroundColor: "#ffffff" },
+      mimeType: "image/png",
+      quality: 2,
+      exportPadding: 16,
+    });
 
     if (!image) {
       throw new Error("Failed to export the drawing as PNG.");
@@ -85,7 +83,7 @@ export const AiDrawingToCodePanel = ({
 
       reader.onerror = () =>
         reject(new Error("Failed to read the exported PNG."));
-      reader.readAsDataURL(image.blob);
+      reader.readAsDataURL(image);
     });
 
     setErrorMessage(null);
@@ -222,10 +220,10 @@ Analyze the attached drawing and generate the appropriate code.`,
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-display text-[13px] font-semibold text-[var(--text-primary)]">
+              <h3 className="font-display text-[14px] font-semibold text-[var(--text-primary)]">
                 Drawing to code
               </h3>
-              <p className="text-[11px] text-[var(--text-muted)]">
+              <p className="text-[12px] text-[var(--text-muted)]">
                 Transform whiteboard wireframes into code
               </p>
             </div>
@@ -256,11 +254,11 @@ Analyze the attached drawing and generate the appropriate code.`,
                 <span className="font-semibold text-[var(--accent)]">
                   AI Engine Integration
                 </span>
-                <span className="text-[10px] bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 px-2 py-0.5 rounded-full font-medium">
+                <span className="text-[11px] bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20 px-2 py-0.5 rounded-full font-medium">
                   Gemini Vision
                 </span>
               </div>
-              <p className="text-[11px] text-[var(--text-muted)] leading-relaxed">
+              <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">
                 Connect your Google Gemini API key to enable instant diagram-to-code synthesis.
               </p>
             <div className="flex gap-2">
@@ -345,7 +343,7 @@ Analyze the attached drawing and generate the appropriate code.`,
             <AlertCircle className="w-4 h-4 text-[var(--error)] shrink-0 mt-0.5" />
             <div className="space-y-1 flex-1">
               <p className="font-semibold text-[var(--error)]">Generation Notice</p>
-              <p className="text-[11px] leading-relaxed text-[var(--error)]">
+              <p className="text-[12px] leading-relaxed text-[var(--error)]">
                 {errorMessage}
               </p>
               <button
@@ -364,7 +362,7 @@ Analyze the attached drawing and generate the appropriate code.`,
             <div className="flex items-center justify-between px-3 py-2 bg-[var(--surface-inset)] text-[var(--text-secondary)] text-xs border-b border-[var(--border-subtle)]">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-[var(--accent)]">Component.jsx</span>
-                <span className="text-[10px] bg-[var(--surface-hover)] text-[var(--text-muted)] px-1.5 py-0.5 rounded">
+                <span className="text-[11px] bg-[var(--surface-hover)] text-[var(--text-muted)] px-1.5 py-0.5 rounded">
                   {targetType}
                 </span>
               </div>
@@ -379,7 +377,7 @@ Analyze the attached drawing and generate the appropriate code.`,
                     <Copy className="w-3 h-3 text-[var(--text-muted)]" />
                   )
                 }
-                className="h-7 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {copied ? "Copied" : "Copy Code"}
               </Button>

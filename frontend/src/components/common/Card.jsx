@@ -9,9 +9,9 @@ export const Card = ({
 }) => {
   return (
     <Tag
-      className={`bg-[var(--surface)] border border-[var(--border-subtle)] rounded-[var(--radius-card)] text-[var(--text-primary)] transition-all duration-150 ${
+      className={`bg-[var(--surface)] border border-[var(--border-subtle)] rounded-[var(--radius-card)] text-[var(--text-primary)] transition-colors duration-150 ${
         hoverable
-          ? 'hover:border-[var(--border-strong)] hover:shadow-[var(--shadow-lift)] hover:-translate-y-[1px] cursor-pointer'
+          ? 'hover:border-[var(--border-strong)] hover:bg-[var(--surface-raised)] cursor-pointer'
           : ''
       } ${className}`}
       {...props}
@@ -21,7 +21,7 @@ export const Card = ({
   );
 };
 
-/** Panel: bordered content region with an optional inset header strip. */
+/** Panel: hairline content region with a clean header strip. */
 export const Panel = ({
   title,
   eyebrow,
@@ -38,17 +38,25 @@ export const Panel = ({
     } ${className}`}
   >
     {(title || eyebrow || actions) && (
-      <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] rounded-t-[calc(var(--radius-card)-1px)]">
+      <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-3.5">
         <div className="min-w-0">
-          {eyebrow && <p className="sx-eyebrow mb-1">{eyebrow}</p>}
+          {eyebrow && (
+            <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              {eyebrow}
+            </p>
+          )}
           {title && (
-            <h3 className="font-display text-[13px] font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+            <h3 className="mt-0.5 font-display text-[14.5px] font-semibold tracking-[-0.015em] text-[var(--text-primary)]">
               {title}
             </h3>
           )}
-          {description && <p className="sx-caption mt-0.5">{description}</p>}
+          {description && (
+            <p className="mt-0.5 text-[13px] text-[var(--text-muted)]">{description}</p>
+          )}
         </div>
-        {actions && <div className="flex items-center gap-2 shrink-0">{actions}</div>}
+        {actions && (
+          <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">{actions}</div>
+        )}
       </header>
     )}
     <div className={bodyClassName}>{children}</div>

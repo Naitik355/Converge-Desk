@@ -1,74 +1,68 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { BrandMark } from '../../pages/LandingPage';
+import { useDesignKitSuppressed } from '../../utils/designKitStyles';
+
+const MODULES = [
+  ['Documents', 'Real-time Yjs & Quill editing with DOCX/PDF import'],
+  ['Whiteboards', 'Multiplayer Excalidraw canvases'],
+  ['Task Boards', 'Project-scoped Kanban, priorities, and deadlines'],
+  ['Code & Huddles', 'In-browser Monaco editor with persistent LiveKit calls'],
+];
 
 export const AuthLayout = ({ eyebrow, title, description, children, footer }) => {
+  useDesignKitSuppressed();
   const { isDark, cycleTheme } = useTheme();
 
   return (
-    <div className="min-h-screen bg-[var(--canvas)] text-[var(--text-primary)] lg:grid lg:grid-cols-[1.05fr_1fr]">
-      {/* Brand column */}
-      <aside className="relative hidden overflow-hidden border-r border-[var(--border-subtle)] bg-[var(--ink)] p-12 lg:flex lg:flex-col lg:justify-between">
-        <div className="pointer-events-none absolute inset-0 sx-dot-grid opacity-[0.14]" />
-        <div className="relative">
+    <div className="min-h-dvh bg-[var(--canvas)] text-[var(--text-primary)] lg:grid lg:grid-cols-[1.05fr_1fr]">
+      {/* Left studio panel */}
+      <aside className="hidden border-r border-[var(--border-subtle)] bg-[var(--ink)] p-12 text-[var(--on-ink)] lg:flex lg:flex-col lg:justify-between">
+        <div>
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-[9px] bg-[var(--on-ink)] text-[var(--ink)]">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 5.5h7.5M3 10.5h5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <circle cx="12.25" cy="10.5" r="1.6" fill="var(--accent)" />
-              </svg>
+            <span className="flex h-8 w-8 items-center justify-center rounded-[6px] bg-[var(--on-ink)] text-[var(--ink)]">
+              <BrandMark size={16} />
             </span>
-            <span className="font-display text-[15px] font-bold tracking-[-0.03em] text-[var(--on-ink)]">
+            <span className="font-display text-[15px] font-semibold tracking-[-0.02em]">
               ConvergeDesk
             </span>
           </Link>
 
-          <h2 className="mt-16 max-w-md sx-display-l text-[var(--on-ink)]">
-            One workspace for the whole idea.
+          <h2 className="mt-16 max-w-md text-[clamp(1.85rem,3vw,2.45rem)] font-bold leading-[1.12] tracking-[-0.03em]">
+            One room for specs, diagrams, tasks, and code.
           </h2>
-          <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-[var(--on-ink)]/60">
-            Documents, tasks, whiteboards and code — connected from the first note to the final commit.
+          <p className="mt-4 max-w-sm text-[14px] leading-[1.65] opacity-70">
+            Keep every decision next to the work it informs—from initial whiteboard sketch to final
+            implementation.
           </p>
+        </div>
 
-          <ul className="mt-10 space-y-3">
-            {[
-              'Real-time documents and canvases',
-              'A task board that matches the plan',
-              'An in-browser IDE with context',
-            ].map((item) => (
-              <li key={item} className="flex items-center gap-2.5 text-[12.5px] text-[var(--on-ink)]/75">
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--accent)] text-white">
-                  <Check className="h-2.5 w-2.5" />
-                </span>
-                {item}
+        <div className="mt-10 max-w-md border-t border-white/15 pt-6">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {MODULES.map(([name, note]) => (
+              <li key={name}>
+                <span className="block text-[14px] font-semibold">{name}</span>
+                <span className="mt-0.5 block text-[13px] leading-snug opacity-65">{note}</span>
               </li>
             ))}
           </ul>
         </div>
-
-        <blockquote className="relative max-w-sm border-l-2 border-[var(--accent)] pl-4">
-          <p className="text-[13px] leading-relaxed text-[var(--on-ink)]/80">
-            “The handoff disappears when the document, the board and the code share one room.”
-          </p>
-          <footer className="mt-2 font-display text-[11px] font-semibold text-[var(--on-ink)]/50">
-            ConvergeDesk Studio
-          </footer>
-        </blockquote>
       </aside>
 
-      {/* Form column */}
-      <main className="flex min-h-screen flex-col">
+      {/* Right form column */}
+      <main className="flex min-h-dvh flex-col bg-[var(--surface)]">
         <div className="flex h-16 items-center justify-between px-5 sm:px-8">
           <Link to="/" className="flex items-center gap-2 lg:invisible">
-            <span className="flex h-7 w-7 items-center justify-center rounded-[8px] bg-[var(--ink)] font-display text-[10px] font-bold text-[var(--on-ink)]">
-              CD
+            <span className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[var(--ink)] text-[var(--on-ink)]">
+              <BrandMark size={14} />
             </span>
-            <span className="font-display text-[13px] font-bold">ConvergeDesk</span>
+            <span className="font-display text-[14px] font-semibold">ConvergeDesk</span>
           </Link>
           <button
             onClick={cycleTheme}
-            className="flex h-8 w-8 items-center justify-center rounded-[7px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]"
             aria-label="Toggle theme"
           >
             {isDark ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
@@ -76,12 +70,22 @@ export const AuthLayout = ({ eyebrow, title, description, children, footer }) =>
         </div>
 
         <div className="flex flex-1 items-center justify-center px-5 pb-12 sm:px-8">
-          <div className="w-full max-w-[400px]">
-            <p className="sx-eyebrow">{eyebrow}</p>
-            <h1 className="mt-2.5 sx-display-m">{title}</h1>
-            <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-muted)]">{description}</p>
+          <div className="w-full max-w-[390px]">
+            {eyebrow && (
+              <p className="text-[13px] font-medium text-[var(--accent)]">
+                {eyebrow}
+              </p>
+            )}
+            <h1 className="mt-1.5 text-[24px] font-bold leading-[1.2] tracking-[-0.025em] text-[var(--text-primary)]">
+              {title}
+            </h1>
+            {description && (
+              <p className="mt-2 text-[14px] leading-[1.6] text-[var(--text-secondary)]">
+                {description}
+              </p>
+            )}
 
-            <div className="mt-7">{children}</div>
+            <div className="mt-7 border-t border-[var(--border-subtle)] pt-6">{children}</div>
             {footer && <div className="mt-6">{footer}</div>}
           </div>
         </div>

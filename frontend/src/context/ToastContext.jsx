@@ -52,16 +52,16 @@ export const ToastProvider = ({ children }) => {
             <div
               key={t.id}
               role="status"
-              className="pointer-events-auto flex items-start gap-3 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5 shadow-[var(--shadow-menu)] animate-in fade-in slide-in-from-bottom-2 duration-200"
+              className="animate-in fade-in slide-in-from-bottom-2 pointer-events-auto flex items-start gap-3 rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)] p-3.5 shadow-[var(--shadow-menu)] duration-200"
             >
               <span
-                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px]"
                 style={{ backgroundColor: `color-mix(in srgb, ${color} 12%, transparent)`, color }}
               >
                 <Icon className="h-3.5 w-3.5" />
               </span>
               <div className="flex-1 min-w-0">
-                <p className="font-display text-[13px] font-semibold text-[var(--text-primary)]">{t.title}</p>
+                <p className="font-display text-[14px] font-semibold text-[var(--text-primary)]">{t.title}</p>
                 {t.message && (
                   <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-muted)]">{t.message}</p>
                 )}

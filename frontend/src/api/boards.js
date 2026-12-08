@@ -28,3 +28,7 @@ export async function deleteBoard(boardId) {
     method: 'DELETE',
   });
 }
+
+export async function getBoardCollabToken(boardId) {
+  return request(`/boards/${boardId}/token/`);
+}

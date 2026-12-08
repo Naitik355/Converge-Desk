@@ -2,15 +2,22 @@ import React, { useState } from 'react';
 import { Copy, Check, Sparkles, Maximize2, Minimize2 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { useToast } from '../../context/ToastContext';
-import { TldrawCollaborativeCanvas } from './TldrawCollaborativeCanvas';
+import { ExcalidrawCanvas } from './ExcalidrawCanvas';
 
-/** Whiteboard powered by tldraw's hosted demo sync for local testing only. */
+const STATUS_LABELS = {
+  connected: 'Live room',
+  connecting: 'Connecting…',
+  disconnected: 'Reconnecting…',
+  auth_failed: 'Access denied',
+};
+
+/** Collaborative Excalidraw whiteboard shared over the project's sync server. */
 export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
   const [copied, setCopied] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const [excalidrawApi, setExcalidrawApi] = useState(null);
+  const [connection, setConnection] = useState({ status: 'connecting', synced: false });
   const { success } = useToast();
-  const [tldrawEditor, setTldrawEditor] = useState(null);
-  const tldrawRoomId = `convergedesk-${board.room_id}`;
 
   const handleCopyLink = async () => {
     try {
@@ -23,6 +30,11 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
     }
   };
 
+  const statusLabel =
+    connection.status === 'connected' && !connection.synced
+      ? 'Syncing…'
+      : STATUS_LABELS[connection.status] || 'Connecting…';
+
   return (
     <div
       className={`relative flex flex-col overflow-hidden bg-[var(--surface)] ${
@@ -33,12 +45,16 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center p-3">
         <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)]/95 px-3 py-1.5 shadow-[var(--shadow-sm)] backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-          <span className="font-display text-[10.5px] font-semibold text-[var(--text-secondary)]">
-            Multiplayer canvas
+          <span
+            className={`h-1.5 w-1.5 rounded-full ${
+              connection.status === 'connected' ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
+            }`}
+          />
+          <span className="font-display text-[11px] font-semibold text-[var(--text-secondary)]">
+            {statusLabel}
           </span>
           <span className="h-3 w-px bg-[var(--border-subtle)]" />
-          <span className="font-mono text-[10px] text-[var(--text-muted)]">{board.room_id}</span>
+          <span className="font-mono text-[11px] text-[var(--text-muted)]">{board.room_id}</span>
         </div>
       </div>
 
@@ -47,7 +63,7 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
           <Button
             size="sm"
             variant="primary"
-            onClick={() => onOpenAiAssistant?.(tldrawEditor)}
+            onClick={() => onOpenAiAssistant?.(excalidrawApi)}
             leftIcon={<Sparkles className="h-3.5 w-3.5" />}
             className="shadow-[var(--shadow-sm)]"
           >
@@ -73,13 +89,11 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
       </div>
 
       <div className="relative h-full w-full flex-1 overflow-hidden bg-white">
-        <TldrawCollaborativeCanvas roomId={tldrawRoomId} onEditorMount={setTldrawEditor} />
-      </div>
-
-      <div className="pointer-events-none absolute bottom-20 left-4 z-10 hidden sm:block">
-        <div className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)]/95 px-3 py-1.5 font-mono text-[10px] text-[var(--text-muted)] shadow-[var(--shadow-sm)] backdrop-blur">
-          Zoom, draw and move — changes sync live
-        </div>
+        <ExcalidrawCanvas
+          boardId={board.id}
+          onApiReady={setExcalidrawApi}
+          onStatusChange={setConnection}
+        />
       </div>
     </div>
   );

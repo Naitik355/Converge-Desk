@@ -28,3 +28,21 @@ class Board(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class BoardCollaborationState(models.Model):
+    """Last Yjs snapshot of a board room, written by the Hocuspocus server."""
+
+    board = models.OneToOneField(
+        Board,
+        on_delete=models.CASCADE,
+        related_name="collaboration_state",
+    )
+    state = models.BinaryField()
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = "board_boardcollaborationstate"
+
+    def __str__(self):
+        return f"Collaboration state for board {self.board_id}"

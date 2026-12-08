@@ -8,10 +8,10 @@ import { Wifi, WifiOff, Users, Loader2, Copy, Check, Clock, FileText } from 'luc
 import { getDocumentCollabToken } from '../../api/documents';
 import { useAuth } from '../../context/AuthContext';
 
-// Curated non-agent color palette (Emerald, Teal, Cyan, Amber, Orange, Coral Red, Lime, Warm Gold)
+// Warm earth palette for collaborator cursors (Ember, Ochre, Clay, Rust, Brick, Sand)
 const USER_COLORS = [
-  '#10b981', '#14b8a6', '#06b6d4', '#f59e0b',
-  '#f97316', '#ef4444', '#84cc16', '#eab308'
+  '#b2502a', '#8a7324', '#8f5b40', '#ae5618',
+  '#a63a22', '#c08a6e', '#7c5a3a', '#d8a83e'
 ];
 
 function getRandomColor(name = '') {
@@ -128,7 +128,7 @@ export const CollaborativeEditor = ({
           list.push({
             clientId,
             name: state.user.name || 'Anonymous',
-            color: state.user.color || '#10b981',
+            color: state.user.color || '#b2502a',
           });
         }
       });
@@ -236,7 +236,7 @@ export const CollaborativeEditor = ({
     switch (status) {
       case 'connected':
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--success-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--success)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--success-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--success)]">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--success)] opacity-60"></span>
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--success)]"></span>
@@ -246,21 +246,21 @@ export const CollaborativeEditor = ({
         );
       case 'connecting':
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--warning-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--warning)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-transparent bg-[var(--warning-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--warning)]">
             <Loader2 className="h-3 w-3 animate-spin" />
             Connecting…
           </span>
         );
       case 'auth_failed':
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--error-soft)] px-2.5 py-1 text-[11px] font-semibold text-[var(--error)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--error-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--error)]">
             <WifiOff className="h-3 w-3" />
             Auth denied
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2.5 py-1 text-[12px] font-semibold text-[var(--text-muted)]">
             <WifiOff className="h-3 w-3" />
             Disconnected
           </span>
@@ -272,11 +272,11 @@ export const CollaborativeEditor = ({
 
   return (
     <div className={`dark-quill flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface)] ${className}`}>
-      {/* Top Collab Bar */}        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5 text-[11px]">
+      {/* Top Collab Bar */}        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-2.5 text-[12px]">
         <div className="flex items-center gap-2.5">
           {getStatusBadge()}
           {readOnly && (
-            <span className="rounded bg-[var(--surface-canvas)] px-2 py-0.5 text-[11px] font-semibold text-[var(--text-muted)] border border-[var(--border-subtle)]">
+            <span className="rounded bg-[var(--surface-canvas)] px-2 py-0.5 text-[12px] font-semibold text-[var(--text-muted)] border border-[var(--border-subtle)]">
               Read-Only
             </span>
           )}
@@ -300,7 +300,7 @@ export const CollaborativeEditor = ({
                 key={c.clientId}
                 title={c.name}
                 style={{ backgroundColor: c.color }}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-[var(--surface-card)] shadow-sm transform hover:scale-110 transition-transform cursor-default"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold text-white ring-2 ring-[var(--surface-card)] shadow-sm transform hover:scale-110 transition-transform cursor-default"
               >
                 {(c?.name?.[0] || 'U').toUpperCase()}
               </span>
@@ -315,7 +315,7 @@ export const CollaborativeEditor = ({
       </div>
 
       {/* Bottom Status / Stats Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[var(--surface-raised)] border-t border-[var(--border-subtle)] text-[11px] font-mono text-[var(--text-muted)] select-none">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[var(--surface-raised)] border-t border-[var(--border-subtle)] text-[12px] font-mono text-[var(--text-muted)] select-none">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
             <FileText className="h-3 w-3 text-[var(--signal-teal)]" />
@@ -340,7 +340,7 @@ export const CollaborativeEditor = ({
             type="button"
             onClick={copyRoomName}
             title="Click to copy room ID"
-            className="group flex items-center gap-1 font-mono text-[10px] text-[var(--text-primary)] hover:text-[var(--signal-teal)] bg-[var(--surface-canvas)] px-2 py-0.5 rounded-[var(--btn-radius)] border border-[var(--border-subtle)] transition-colors"
+            className="group flex items-center gap-1 font-mono text-[11px] text-[var(--text-primary)] hover:text-[var(--signal-teal)] bg-[var(--surface-canvas)] px-2 py-0.5 rounded-[var(--btn-radius)] border border-[var(--border-subtle)] transition-colors"
           >
             <span>convergedesk-document-{documentId}</span>
             {copiedRoom ? (

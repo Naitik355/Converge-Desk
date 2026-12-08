@@ -11,7 +11,7 @@ export const BoardViewPage = () => {
   const bId = parseInt(boardId || '0', 10);
   const pId = parseInt(projectId || '0', 10);
   const navigate = useNavigate();
-  const [tldrawEditor, setTldrawEditor] = useState(null);
+  const [excalidrawApi, setExcalidrawApi] = useState(null);
   const [board, setBoard] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -39,9 +39,9 @@ export const BoardViewPage = () => {
 
   if (isLoading) {
     return (
-      <div className="flex h-[calc(100vh-64px)] flex-col items-center justify-center gap-3 bg-[var(--canvas)]">
+      <div className="flex h-full min-h-0 flex-col items-center justify-center gap-3 bg-[var(--canvas)]">
         <RefreshCw className="h-6 w-6 animate-spin text-[var(--accent)]" />
-        <p className="text-[12.5px] text-[var(--text-muted)]">Connecting to the canvas room…</p>
+        <p className="text-[13px] text-[var(--text-muted)]">Connecting to the canvas room…</p>
       </div>
     );
   }
@@ -54,7 +54,7 @@ export const BoardViewPage = () => {
           <p className="font-display text-[15px] font-semibold text-[var(--error)]">
             Could not open this canvas
           </p>
-          <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+          <p className="mt-1 text-[13px] text-[var(--text-muted)]">
             {error || 'Whiteboard could not be found.'}
           </p>
         </div>
@@ -70,7 +70,7 @@ export const BoardViewPage = () => {
   }
 
   return (
-    <div className="flex h-[calc(100vh-64px)] flex-col bg-[var(--canvas)]">
+    <div className="flex h-full min-h-0 flex-col bg-[var(--canvas)]">
       <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface)] px-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
@@ -84,26 +84,26 @@ export const BoardViewPage = () => {
             <Shapes className="h-4 w-4" />
           </span>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-[13px] font-semibold text-[var(--text-primary)]">
+            <h1 className="truncate font-display text-[14px] font-semibold text-[var(--text-primary)]">
               {board.title}
             </h1>
-            <p className="truncate font-mono text-[10px] text-[var(--text-muted)]">
+            <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
               Canvas · {board.room_id}
             </p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 py-1 text-[10.5px] text-[var(--text-muted)] sm:flex">
-            <Users className="h-3 w-3" /> Live room
+          <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 py-1 text-[11px] text-[var(--text-muted)] sm:flex">
+            <Users className="h-3 w-3" /> Multiplayer
           </span>
         </div>
       </div>
 
       <ExcalidrawWrapper
         board={board}
-        onOpenAiAssistant={(editor) => {
-          setTldrawEditor(editor);
+        onOpenAiAssistant={(api) => {
+          setExcalidrawApi(api);
           setIsAiOpen(true);
         }}
       />
@@ -112,7 +112,7 @@ export const BoardViewPage = () => {
         isOpen={isAiOpen}
         onClose={() => setIsAiOpen(false)}
         boardTitle={board.title}
-        editor={tldrawEditor}
+        excalidrawApi={excalidrawApi}
       />
     </div>
   );

@@ -6,9 +6,11 @@ from .models import Board
 from django.http import JsonResponse
 from projects.models import Projects,Membership
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.csrf import csrf_exempt
+from django.core import signing
 import json
 # Create your views here.
 
@@ -152,3 +154,70 @@ def board_detail(request, board_id):
 
     board.delete()
     return JsonResponse({"message": "Board deleted successfully."})
+
+
+@login_required
+@require_http_methods(["GET"])
+def board_collab_token(request, board_id):
+    """Signed token the browser hands to the Hocuspocus server for a board room."""
+    board = get_object_or_404(Board.objects.select_related("project"), id=board_id)
+
+    if not get_membership(board.project, request.user):
+        return JsonResponse({"error": "Access denied to this board."}, status=403)
+
+    token = signing.dumps(
+        {
+            "user_id": request.user.id,
+            "username": request.user.username,
+            "board_id": board.id,
+            "project_id": board.project_id,
+        },
+        salt="collab-token",
+    )
+
+    return JsonResponse({
+        "token": token,
+        "board_id": board.id,
+        "project_id": board.project_id,
+        "user_id": request.user.id,
+        "username": request.user.username,
+    })
+
+
+@csrf_exempt
+@require_http_methods(["GET"])
+def board_collaboration_authorization(request, pk):
+    """Called by the Hocuspocus server during onAuthenticate for a board room."""
+    user = None
+
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        raw_token = auth_header[7:].strip()
+        try:
+            payload = signing.loads(raw_token, max_age=86400, salt="collab-token")
+            token_board_id = payload.get("board_id")
+            if token_board_id and int(token_board_id) == int(pk):
+                user = User.objects.filter(id=payload.get("user_id")).first()
+        except (signing.BadSignature, signing.SignatureExpired, ValueError, TypeError):
+            user = None
+
+    if user is None and request.user.is_authenticated:
+        user = request.user
+
+    if user is None:
+        return JsonResponse({"error": "Authentication required"}, status=401)
+
+    board = Board.objects.filter(id=pk).first()
+    if board is None:
+        return JsonResponse({"error": "Board not found"}, status=404)
+
+    if not get_membership(board.project, user):
+        return JsonResponse({"error": "Board access denied"}, status=403)
+
+    return JsonResponse({
+        "authorized": True,
+        "board_id": board.id,
+        "project_id": board.project_id,
+        "user_id": user.id,
+        "username": user.username,
+    })

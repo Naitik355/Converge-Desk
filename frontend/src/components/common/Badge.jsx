@@ -3,8 +3,8 @@ import React from 'react';
 const variants = {
   neutral: 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
   slate: 'bg-[var(--surface-inset)] text-[var(--text-secondary)] border-[var(--border-subtle)]',
-  accent: 'bg-[var(--accent-soft)] text-[var(--accent)] border-transparent',
-  violet: 'bg-[var(--accent-soft)] text-[var(--accent)] border-transparent',
+  accent: 'bg-[var(--accent-soft)] text-[var(--accent-strong)] border-transparent',
+  violet: 'bg-[var(--accent-soft)] text-[var(--accent-strong)] border-transparent',
   success: 'bg-[var(--success-soft)] text-[var(--success)] border-transparent',
   teal: 'bg-[var(--success-soft)] text-[var(--success)] border-transparent',
   warning: 'bg-[var(--warning-soft)] text-[var(--warning)] border-transparent',
@@ -34,17 +34,17 @@ const dots = {
 
 export const Badge = ({ children, variant = 'neutral', size = 'md', dot = false, className = '' }) => {
   const sizeStyles = {
-    sm: 'text-[10px] h-[20px] px-2 gap-1',
-    md: 'text-[11px] h-[23px] px-2.5 gap-1.5',
+    sm: 'text-[10.5px] h-[22px] px-2 gap-1',
+    md: 'text-[11px] h-[24px] px-2.5 gap-1.5',
   }[size];
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border font-display font-semibold whitespace-nowrap ${
+      className={`inline-flex items-center rounded-[3px] border font-mono font-medium uppercase tracking-[0.07em] whitespace-nowrap ${
         variants[variant] || variants.neutral
       } ${sizeStyles} ${className}`}
     >
-      {dot && <span className={`w-1.5 h-1.5 rounded-full ${dots[variant] || dots.neutral}`} />}
+      {dot && <span className={`h-1 w-1 rounded-full ${dots[variant] || dots.neutral}`} />}
       <span>{children}</span>
     </span>
   );

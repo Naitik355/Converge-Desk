@@ -50,7 +50,7 @@ export const TaskCard = ({
                       setMenuOpen(false);
                       onOpenDetails(task);
                     }}
-                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[11.5px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12px] text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     <Edit2 className="h-3 w-3" /> Edit
                   </button>
@@ -59,7 +59,7 @@ export const TaskCard = ({
                       setMenuOpen(false);
                       onDelete(task.id);
                     }}
-                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[11.5px] font-medium text-[var(--error)] hover:bg-[var(--error-soft)] cursor-pointer"
+                    className="flex w-full items-center gap-2 rounded-[6px] px-2 py-1.5 text-left text-[12px] font-medium text-[var(--error)] hover:bg-[var(--error-soft)] cursor-pointer"
                   >
                     <Trash2 className="h-3 w-3" /> Delete
                   </button>
@@ -70,20 +70,20 @@ export const TaskCard = ({
         )}
       </div>
 
-      <h4 className="mt-2.5 font-display text-[12.5px] font-semibold leading-snug text-[var(--text-primary)] line-clamp-2">
+      <h4 className="mt-2.5 font-display text-[13px] font-semibold leading-snug text-[var(--text-primary)] line-clamp-2">
         {task.title}
       </h4>
       {projectName && (
-        <p className="mt-1 truncate text-[10px] text-[var(--text-muted)]">{projectName}</p>
+        <p className="mt-1 truncate text-[11px] text-[var(--text-muted)]">{projectName}</p>
       )}
       {task.description && (
-        <p className="mt-1 text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+        <p className="mt-1 text-[12px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
           {task.description}
         </p>
       )}
 
       {hasBlockingDependencies && task.status !== 'done' && (
-        <div className="mt-2 flex items-center gap-1.5 rounded-[5px] bg-[var(--warning-soft)] px-1.5 py-1 text-[9.5px] font-semibold text-[var(--warning)]">
+        <div className="mt-2 flex items-center gap-1.5 rounded-[5px] bg-[var(--warning-soft)] px-1.5 py-1 text-[10.5px] font-semibold text-[var(--warning)]">
           <LinkIcon className="h-2.5 w-2.5 shrink-0" />
           Blocked by prerequisite
         </div>
@@ -91,7 +91,7 @@ export const TaskCard = ({
 
       <div className="mt-3 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2.5">
         <span
-          className={`flex items-center gap-1 text-[10px] ${
+          className={`flex items-center gap-1 text-[11px] ${
             formattedDueDate ? 'text-[var(--text-muted)]' : 'text-[var(--text-muted)]/70'
           }`}
         >
@@ -100,13 +100,13 @@ export const TaskCard = ({
         </span>
         {assigneeName ? (
           <span
-            className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent-soft)] font-display text-[8px] font-bold text-[var(--accent)]"
+            className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent-soft)] font-display text-[10.5px] font-bold text-[var(--accent)]"
             title={assigneeName}
           >
             {initials(assigneeName)}
           </span>
         ) : (
-          <span className="flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[8px] text-[var(--text-muted)]">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full border border-dashed border-[var(--border-strong)] text-[10.5px] text-[var(--text-muted)]">
             —
           </span>
         )}

@@ -8,15 +8,19 @@ export const NotFoundPage = () => {
 
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center p-6 text-center">
-      <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-[12px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)]">
+      <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-[6px] border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--accent)]">
         <Compass className="h-5 w-5" />
       </span>
-      <p className="sx-eyebrow">Error 404</p>
-      <h1 className="mt-2 sx-display-m">This page doesn't exist.</h1>
-      <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[var(--text-muted)]">
+      <p className="sx-eyebrow flex items-center gap-2.5">
+        <span className="h-px w-4 bg-[var(--accent)]" aria-hidden="true" />
+        Error 404
+        <span className="h-px w-4 bg-[var(--accent)]" aria-hidden="true" />
+      </p>
+      <h1 className="mt-3 sx-display-m">This page doesn't exist.</h1>
+      <p className="mt-2.5 max-w-sm text-[14px] leading-relaxed text-[var(--text-muted)]">
         The route may have moved, or the workspace it pointed to is no longer available.
       </p>
-      <div className="mt-6 flex gap-2">
+      <div className="mt-7 flex gap-2">
         <Button onClick={() => navigate('/')} leftIcon={<ArrowLeft className="h-4 w-4" />}>
           Back to dashboard
         </Button>

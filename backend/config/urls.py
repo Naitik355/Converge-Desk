@@ -8,6 +8,8 @@ from django.contrib import admin
 from django.urls import path, include
 from django.http import JsonResponse
 from projects.documents import collaboration_authorization
+from projects.code_execution import run_code
+from board.views import board_collaboration_authorization
 
 def health_check(request):
     return JsonResponse({
@@ -23,6 +25,8 @@ urlpatterns = [
     path('api/ai/', include("assistant.urls")),
     path('api/accounts/', include("accounts.urls")),
     path('api/collaboration/documents/<int:pk>/authorize/', collaboration_authorization, name="collab-authorize"),
+    path('api/collaboration/boards/<int:pk>/authorize/', board_collaboration_authorization, name="board-collab-authorize"),
+    path('api/code/run/', run_code, name="code-run"),
     path('api/', include("tasks.urls")), 
     path('api/', include("board.urls")),
 ]

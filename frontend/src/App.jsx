@@ -25,7 +25,7 @@ const HomeRoute = () => {
 
   if (isLoading) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-[var(--surface-canvas)]">
+      <div className="flex h-dvh w-full items-center justify-center bg-[var(--surface-canvas)]">
         <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--accent)] border-t-transparent" />
       </div>
     );

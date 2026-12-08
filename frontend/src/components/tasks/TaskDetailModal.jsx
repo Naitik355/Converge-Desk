@@ -179,12 +179,12 @@ export const TaskDetailModal = ({
           <StatusBadge status={status} />
           <PriorityBadge priority={priority} />
           {dueDate && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-inset)] px-2.5 py-1 text-[10.5px] text-[var(--text-muted)]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--surface-inset)] px-2.5 py-1 text-[11px] text-[var(--text-muted)]">
               <CalendarDays className="h-3 w-3" />
               {new Date(dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
             </span>
           )}
-          <span className="ml-auto inline-flex items-center gap-1.5 text-[10.5px] text-[var(--text-muted)]">
+          <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
             <Flag className="h-3 w-3" /> {dependencies.length} prerequisite
             {dependencies.length === 1 ? '' : 's'}
           </span>
@@ -262,18 +262,18 @@ export const TaskDetailModal = ({
 
         <div className="border-t border-[var(--border-subtle)] pt-4">
           <div className="mb-3 flex items-center justify-between">
-            <h4 className="flex items-center gap-2 font-display text-[12px] font-semibold text-[var(--text-primary)]">
+            <h4 className="flex items-center gap-2 font-display text-[13px] font-semibold text-[var(--text-primary)]">
               <Link2 className="h-3.5 w-3.5 text-[var(--accent)]" /> Dependencies
             </h4>
-            <span className="text-[10.5px] text-[var(--text-muted)]">
+            <span className="text-[11px] text-[var(--text-muted)]">
               {dependencies.length} linked
             </span>
           </div>
 
           {isLoadingDeps ? (
-            <p className="py-2 text-[11.5px] text-[var(--text-muted)]">Loading dependencies…</p>
+            <p className="py-2 text-[12px] text-[var(--text-muted)]">Loading dependencies…</p>
           ) : dependencies.length === 0 ? (
-            <p className="rounded-[9px] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-4 text-[11.5px] text-[var(--text-muted)]">
+            <p className="rounded-[9px] border border-dashed border-[var(--border-subtle)] bg-[var(--surface-inset)] px-3 py-4 text-[12px] text-[var(--text-muted)]">
               No prerequisites — this task can start immediately.
             </p>
           ) : (
@@ -293,7 +293,7 @@ export const TaskDetailModal = ({
                       }}
                       title={dep.is_blocking ? 'Blocking' : 'Completed'}
                     />
-                    <span className="truncate text-[11.5px] font-medium text-[var(--text-primary)]">
+                    <span className="truncate text-[12px] font-medium text-[var(--text-primary)]">
                       #{dep.depends_on} · {dep.title}
                     </span>
                     <StatusBadge status={dep.status} />
@@ -317,7 +317,7 @@ export const TaskDetailModal = ({
               <select
                 value={selectedPrereqId}
                 onChange={(e) => setSelectedPrereqId(e.target.value)}
-                className="h-9 flex-1 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-[11.5px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="h-9 flex-1 cursor-pointer rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-[12px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
               >
                 <option value="">Select prerequisite task…</option>
                 {availablePrereqs.map((prereq) => (
