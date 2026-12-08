@@ -19,7 +19,7 @@ export const Select = React.forwardRef(
           <select
             id={selectId}
             ref={ref}
-            className={`neu-field w-full h-11 appearance-none bg-[var(--surface)] text-[var(--text-primary)] text-[13px] rounded-[var(--radius-control)] border pl-3 pr-9 transition-all duration-150 font-sans focus:outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-soft)] cursor-pointer ${
+            className={`neu-field w-full h-11 appearance-none bg-[var(--surface)] text-[var(--text-primary)] text-[14px] rounded-[var(--radius-control)] border pl-3 pr-9 transition-all duration-150 font-sans focus:outline-none focus:border-[var(--accent)] focus:ring-[3px] focus:ring-[var(--accent-soft)] cursor-pointer ${
               error
                 ? 'border-[var(--error)]'
                 : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)]'

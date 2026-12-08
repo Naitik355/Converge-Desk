@@ -139,7 +139,7 @@ export const WhiteboardsPage = () => {
               placeholder="Search canvases…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+              className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
             />
             {search && (
               <button
@@ -152,7 +152,7 @@ export const WhiteboardsPage = () => {
             )}
           </div>
         </div>
-        <p className="text-[12px] text-[var(--text-muted)]">
+        <p className="text-[13px] text-[var(--text-muted)]">
           New canvases are created inside a project.
         </p>
       </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const SegmentedControl = ({ options, value, onChange, size = 'md', className = '' }) => {
-  const heights = size === 'sm' ? 'h-8 px-3.5 text-[12px]' : 'h-10 px-4 text-[13px]';
+  const heights = size === 'sm' ? 'h-7 text-[13px]' : 'h-9 text-xs';
 
   return (
     <div
@@ -18,7 +18,7 @@ export const SegmentedControl = ({ options, value, onChange, size = 'md', classN
             aria-selected={active}
             type="button"
             onClick={() => onChange(option.value)}
-            className={`inline-flex items-center gap-1.5 rounded-[4px] font-display font-semibold transition-all duration-150 cursor-pointer ${heights} ${
+            className={`inline-flex items-center gap-1.5 rounded-[7px] px-3 font-display font-semibold transition-all duration-150 cursor-pointer ${heights} ${
               active
                 ? 'bg-[var(--surface)] text-[var(--text-primary)] shadow-[var(--shadow-xs)]'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'

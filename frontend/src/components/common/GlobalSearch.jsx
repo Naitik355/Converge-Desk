@@ -127,7 +127,7 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
                 <X className="h-4 w-4" />
               </button>
             )}
-            <kbd className="hidden shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] sm:block">
+            <kbd className="hidden shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--text-muted)] sm:block">
               ESC
             </kbd>
           </div>
@@ -199,7 +199,7 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] font-display text-[12px] font-bold text-[var(--accent)]">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface-inset)] font-display text-[13px] font-bold text-[var(--accent)]">
                               {(project?.name?.[0] || 'P').toUpperCase()}
                             </span>
                             <span className="min-w-0">
@@ -207,13 +207,13 @@ export const GlobalSearch = ({ isOpen, onClose }) => {
                                 {project.name}
                               </span>
                               {project.description && (
-                                <span className="block truncate text-[12px] text-[var(--text-muted)]">
+                                <span className="block truncate text-[13px] text-[var(--text-muted)]">
                                   {project.description}
                                 </span>
                               )}
                             </span>
                           </span>
-                          <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2 py-0.5 text-[11px] font-medium capitalize text-[var(--text-muted)]">
+                          <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-inset)] px-2 py-0.5 text-[12px] font-medium capitalize text-[var(--text-muted)]">
                             {project.role || 'member'}
                           </span>
                         </button>

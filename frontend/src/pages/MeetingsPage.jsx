@@ -185,7 +185,7 @@ export const MeetingsPage = () => {
               <p className="font-display text-[14px] font-semibold text-[var(--text-primary)]">
                 In a meeting · {meeting.title}
               </p>
-              <p className="mt-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+              <p className="mt-0.5 font-mono text-[12.5px] text-[var(--text-muted)]">
                 {meeting.roomName}
               </p>
             </div>
@@ -219,7 +219,7 @@ export const MeetingsPage = () => {
                 <div className="col-span-full rounded-[10px] border border-dashed border-[var(--border-strong)] bg-[var(--surface-inset)] px-4 py-10 text-center md:col-span-2">
                   <Video className="mx-auto mb-2 h-5 w-5 text-[var(--text-muted)]" />
                   <p className="font-display text-[14px] font-semibold">No rooms in this project</p>
-                  <p className="mt-1 text-[12px] text-[var(--text-muted)]">
+                  <p className="mt-1 text-[13px] text-[var(--text-muted)]">
                     Create a room and invite the project members.
                   </p>
                 </div>
@@ -234,17 +234,17 @@ export const MeetingsPage = () => {
                         <span className="flex h-8 w-8 items-center justify-center rounded-[8px] bg-[var(--accent-soft)] text-[var(--accent)]">
                           <Video className="h-4 w-4" />
                         </span>
-                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 text-[10.5px] font-semibold text-[var(--text-muted)]">
+                        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-0.5 text-[11.5px] font-semibold text-[var(--text-muted)]">
                           {item.time}
                         </span>
                       </div>
                       <h3 className="mt-3 font-display text-[14px] font-semibold leading-snug">
                         {item.title}
                       </h3>
-                      <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-[var(--text-muted)]">
                         <Users className="h-3 w-3" /> {item.attendees}
                       </p>
-                      <p className="mt-2.5 truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-1 font-mono text-[11px] text-[var(--text-muted)]">
+                      <p className="mt-2.5 truncate rounded-[5px] border border-[var(--border-subtle)] bg-[var(--surface)] px-2 py-1 font-mono text-[12px] text-[var(--text-muted)]">
                         {item.roomName}
                       </p>
                     </div>
@@ -287,7 +287,7 @@ export const MeetingsPage = () => {
             <select
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="h-10 w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-[13px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+              className="h-10 w-full cursor-pointer rounded-[var(--radius-control)] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 text-[13.5px] text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
             >
               {projects.length === 0 && <option value="">No projects</option>}
               {projects.map((project) => (
@@ -300,21 +300,21 @@ export const MeetingsPage = () => {
             <p className="sx-eyebrow mt-4">Members · {members.length}</p>
             <div className="mt-2 space-y-1">
               {members.length === 0 ? (
-                <p className="text-[12px] text-[var(--text-muted)]">No members loaded.</p>
+                <p className="text-[13px] text-[var(--text-muted)]">No members loaded.</p>
               ) : (
                 members.slice(0, 6).map((member) => {
                   const id = member.user_id ?? member.id;
                   const name = member.username || member.email || `Member ${id}`;
                   return (
                     <div key={id} className="flex items-center gap-2 rounded-[7px] px-1 py-1.5">
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-soft)] font-display text-[10.5px] font-bold text-[var(--accent)]">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent-soft)] font-display text-[11px] font-bold text-[var(--accent)]">
                         {name[0]?.toUpperCase()}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-[12px] font-medium text-[var(--text-primary)]">
+                        <p className="truncate text-[13px] font-medium text-[var(--text-primary)]">
                           {name}
                         </p>
-                        <p className="text-[10.5px] capitalize text-[var(--text-muted)]">
+                        <p className="text-[11.5px] capitalize text-[var(--text-muted)]">
                           {member.role || 'member'}
                         </p>
                       </div>
@@ -327,7 +327,7 @@ export const MeetingsPage = () => {
 
           <div className="rounded-[var(--radius-card)] border border-[var(--border-subtle)] bg-[var(--surface-raised)] p-4">
             <p className="sx-eyebrow">Good to know</p>
-            <ul className="mt-2.5 space-y-2.5 text-[12px] leading-relaxed text-[var(--text-muted)]">
+            <ul className="mt-2.5 space-y-2.5 text-[13px] leading-relaxed text-[var(--text-muted)]">
               <li className="flex gap-2">
                 <MonitorUp className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                 Share your screen and keep the meeting pinned while you work.
@@ -394,7 +394,7 @@ export const MeetingsPage = () => {
               Invite project members
             </p>
             {members.length === 0 ? (
-              <p className="rounded-[8px] border border-dashed border-[var(--border-subtle)] px-3 py-3 text-[12px] text-[var(--text-muted)]">
+              <p className="rounded-[8px] border border-dashed border-[var(--border-subtle)] px-3 py-3 text-[13px] text-[var(--text-muted)]">
                 No project members found.
               </p>
             ) : (
@@ -406,7 +406,7 @@ export const MeetingsPage = () => {
                   return (
                     <label
                       key={memberId}
-                      className="flex cursor-pointer items-center gap-2 rounded-[6px] px-2 py-1.5 text-[12px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface)]"
+                      className="flex cursor-pointer items-center gap-2 rounded-[6px] px-2 py-1.5 text-[13px] text-[var(--text-secondary)] transition-colors hover:bg-[var(--surface)]"
                     >
                       <input
                         type="checkbox"

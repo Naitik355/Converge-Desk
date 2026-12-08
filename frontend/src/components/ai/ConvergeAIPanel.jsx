@@ -61,7 +61,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
       title="Converge AI"
       description="Answers are grounded in this project's documents."
       actions={
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-muted)]">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] px-2.5 py-1 text-[12.5px] font-semibold text-[var(--text-muted)]">
           <Sparkles className="h-3 w-3" /> RAG
         </span>
       }
@@ -83,7 +83,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
                     key={suggestion}
                     type="button"
                     onClick={() => ask(suggestion)}
-                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 py-1.5 text-left text-[12px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+                    className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-3 py-1.5 text-left text-[13px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
                   >
                     {suggestion}
                   </button>
@@ -108,7 +108,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
               )}
 
               <div
-                className={`max-w-[85%] rounded-[12px] px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap ${
+                className={`max-w-[85%] rounded-[12px] px-3.5 py-2.5 text-[14px] leading-relaxed whitespace-pre-wrap ${
                   message.role === 'user'
                     ? 'bg-[var(--accent)] text-[var(--accent-contrast,white)]'
                     : message.role === 'error'
@@ -124,7 +124,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
                     {message.sources.map((source) => (
                       <p
                         key={source.document_id}
-                        className="flex items-center gap-1.5 text-[12px] text-[var(--text-muted)]"
+                        className="flex items-center gap-1.5 text-[13px] text-[var(--text-muted)]"
                       >
                         <FileText className="h-3 w-3 shrink-0" />
                         <span className="truncate">{source.title}</span>
@@ -137,7 +137,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
           ))}
 
           {isAsking && (
-            <p className="flex items-center gap-2 text-[12px] text-[var(--text-muted)]">
+            <p className="flex items-center gap-2 text-[13px] text-[var(--text-muted)]">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               Searching project documents…
             </p>
@@ -153,7 +153,7 @@ export const ConvergeAIPanel = ({ projectId }) => {
             onChange={(event) => setQuestion(event.target.value)}
             placeholder="Ask about this project…"
             maxLength={2000}
-            className="min-w-0 flex-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2 text-[13px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)]"
+            className="min-w-0 flex-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--surface)] px-3 py-2 text-[14px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--border-strong)]"
           />
           <Button
             type="submit"

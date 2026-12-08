@@ -41,7 +41,7 @@ export const BoardViewPage = () => {
     return (
       <div className="flex h-full min-h-0 flex-col items-center justify-center gap-3 bg-[var(--canvas)]">
         <RefreshCw className="h-6 w-6 animate-spin text-[var(--accent)]" />
-        <p className="text-[13px] text-[var(--text-muted)]">Connecting to the canvas room…</p>
+        <p className="text-[14px] text-[var(--text-muted)]">Connecting to the canvas room…</p>
       </div>
     );
   }
@@ -51,10 +51,10 @@ export const BoardViewPage = () => {
       <div className="mx-auto max-w-xl space-y-4 p-8 pt-16 text-center">
         <div className="rounded-[var(--radius-panel)] border border-[var(--error)]/30 bg-[var(--error-soft)] p-8">
           <AlertCircle className="mx-auto mb-3 h-6 w-6 text-[var(--error)]" />
-          <p className="font-display text-[15px] font-semibold text-[var(--error)]">
+          <p className="font-display text-[16px] font-semibold text-[var(--error)]">
             Could not open this canvas
           </p>
-          <p className="mt-1 text-[13px] text-[var(--text-muted)]">
+          <p className="mt-1 text-[13.5px] text-[var(--text-muted)]">
             {error || 'Whiteboard could not be found.'}
           </p>
         </div>
@@ -87,14 +87,14 @@ export const BoardViewPage = () => {
             <h1 className="truncate font-display text-[14px] font-semibold text-[var(--text-primary)]">
               {board.title}
             </h1>
-            <p className="truncate font-mono text-[11px] text-[var(--text-muted)]">
+            <p className="truncate font-mono text-[12px] text-[var(--text-muted)]">
               Canvas · {board.room_id}
             </p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 py-1 text-[11px] text-[var(--text-muted)] sm:flex">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-2.5 py-1 text-[12.5px] text-[var(--text-muted)] sm:flex">
             <Users className="h-3 w-3" /> Multiplayer
           </span>
         </div>

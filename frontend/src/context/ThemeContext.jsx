@@ -8,7 +8,7 @@ export function ThemeProvider({ children }) {
     if (saved === 'light' || saved === 'dark') {
       return saved;
     }
-    return 'light';
+    return 'dark';
   });
 
   useEffect(() => {

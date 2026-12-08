@@ -50,11 +50,11 @@ export const ExcalidrawWrapper = ({ board, onOpenAiAssistant }) => {
               connection.status === 'connected' ? 'bg-[var(--success)]' : 'bg-[var(--warning)]'
             }`}
           />
-          <span className="font-display text-[11px] font-semibold text-[var(--text-secondary)]">
+          <span className="font-display text-[12.5px] font-semibold text-[var(--text-secondary)]">
             {statusLabel}
           </span>
           <span className="h-3 w-px bg-[var(--border-subtle)]" />
-          <span className="font-mono text-[11px] text-[var(--text-muted)]">{board.room_id}</span>
+          <span className="font-mono text-[12px] text-[var(--text-muted)]">{board.room_id}</span>
         </div>
       </div>
 

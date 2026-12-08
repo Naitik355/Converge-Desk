@@ -70,10 +70,10 @@ export const ProjectsPage = () => {
         description="Every shared workspace you belong to, with its tasks, documents, canvases and code in one place."
         meta={
           <>
-            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[12px] text-[var(--text-muted)]">
+            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[13px] text-[var(--text-muted)]">
               {projects.length} {projects.length === 1 ? 'project' : 'projects'}
             </span>
-            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[12px] text-[var(--text-muted)]">
+            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-1 text-[13px] text-[var(--text-muted)]">
               {counts.owner} owned
             </span>
           </>
@@ -104,7 +104,7 @@ export const ProjectsPage = () => {
         <div className="flex items-start gap-3 rounded-[var(--radius-card)] border border-[var(--error)]/30 bg-[var(--error-soft)] p-4 text-[var(--error)]">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="flex flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <span className="text-[13px]">{error}</span>
+            <span className="text-[14px]">{error}</span>
             <Button size="sm" variant="outline" onClick={fetchProjects}>
               Try again
             </Button>
@@ -121,7 +121,7 @@ export const ProjectsPage = () => {
             placeholder="Search projects…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
+            className="h-10 w-full rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] pl-9 pr-9 text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)]"
           />
           {search && (
             <button
@@ -139,7 +139,7 @@ export const ProjectsPage = () => {
             <button
               key={filter.value}
               onClick={() => setRoleFilter(filter.value)}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 font-display text-[12px] font-semibold transition-colors cursor-pointer ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 font-display text-[13px] font-semibold transition-colors cursor-pointer ${
                 roleFilter === filter.value
                   ? 'border-[var(--ink)] bg-[var(--ink)] text-[var(--on-ink)]'
                   : 'border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
@@ -147,7 +147,7 @@ export const ProjectsPage = () => {
             >
               {filter.label}
               <span
-                className={`text-[11px] ${
+                className={`text-[12px] ${
                   roleFilter === filter.value ? 'opacity-70' : 'text-[var(--text-muted)]'
                 }`}
               >
